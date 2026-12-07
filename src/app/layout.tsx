@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Lora } from "next/font/google";
+import { getBaseUrl } from "@/lib/cms";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -15,16 +16,19 @@ const lora = Lora({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://greenapplemovers.ca"),
-  icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/assets/images/logo.png", type: "image/png" },
-    ],
-    apple: "/assets/images/logo.png",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const baseUrl = await getBaseUrl();
+  return {
+    metadataBase: new URL(baseUrl),
+    icons: {
+      icon: [
+        { url: "/favicon.ico" },
+        { url: "/assets/images/logo.png", type: "image/png" },
+      ],
+      apple: "/assets/images/logo.png",
+    },
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

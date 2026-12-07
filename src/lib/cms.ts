@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import type { RowDataPacket } from "mysql2/promise";
 import { ensureDb } from "./db";
 
@@ -224,13 +225,52 @@ const DEFAULT_SETTINGS: SiteSettings = {
   whatsappFloatHtml: "",
 };
 
+export async function getBaseUrl(): Promise<string> {
+  try {
+    const h = await headers();
+    const rawHost = h.get("x-forwarded-host") || h.get("host");
+    if (rawHost) {
+      const host = rawHost.split(",")[0].trim();
+      const rawProto = h.get("x-forwarded-proto");
+      const isLocal =
+        host.startsWith("localhost") ||
+        host.startsWith("127.0.0.1") ||
+        host.startsWith("[::1]");
+      const proto = rawProto ? rawProto.split(",")[0].trim() : isLocal ? "http" : "https";
+      return `${proto}://${host}`;
+    }
+  } catch {
+    // Outside request scope (e.g. static build/CLI)
+  }
+  const envUrl = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL;
+  if (envUrl) return envUrl.replace(/\/+$/, "");
+  return DEFAULT_SETTINGS.baseUrl;
+}
+
+export function rebaseUrl(url: string, baseUrl: string): string {
+  if (!url) return "";
+  const cleanBase = baseUrl.replace(/\/+$/, "");
+  if (url.startsWith("/")) return `${cleanBase}${url}`;
+  if (url.startsWith("https://greenapplemovers.ca")) {
+    return `${cleanBase}${url.slice("https://greenapplemovers.ca".length)}`;
+  }
+  if (url.startsWith("http://greenapplemovers.ca")) {
+    return `${cleanBase}${url.slice("http://greenapplemovers.ca".length)}`;
+  }
+  return url;
+}
+
 export async function getSettings(): Promise<SiteSettings> {
   const pool = await ensureDb();
   const [rows] = await pool.query<RowDataPacket[]>(
     "SELECT setting_value FROM site_settings WHERE setting_key = 'site_config' LIMIT 1"
   );
-  if (!rows[0]?.setting_value) return DEFAULT_SETTINGS;
-  return parseJsonField<SiteSettings>(rows[0].setting_value, DEFAULT_SETTINGS);
+  const dynamicBase = await getBaseUrl();
+  if (!rows[0]?.setting_value) {
+    return { ...DEFAULT_SETTINGS, baseUrl: dynamicBase };
+  }
+  const parsed = parseJsonField<SiteSettings>(rows[0].setting_value, DEFAULT_SETTINGS);
+  return { ...parsed, baseUrl: dynamicBase };
 }
 
 export async function getAllSeo(): Promise<Record<string, SeoEntry>> {
@@ -577,21 +617,21 @@ export async function buildNextMetadata(
   route: string,
   fallback?: { title?: string; description?: string; image?: string; type?: "website" | "article" }
 ): Promise<Metadata> {
-  const [seo, settings] = await Promise.all([getSeoForRoute(route), getSettings()]);
-  const baseUrl = settings.baseUrl.replace(/\/$/, "");
+  const [seo, settings, baseUrl] = await Promise.all([
+    getSeoForRoute(route),
+    getSettings(),
+    getBaseUrl(),
+  ]);
   const norm = normalizeRoute(route);
 
   const title = seo?.title || fallback?.title || settings.siteName;
   const description = seo?.description || fallback?.description || "";
-  const canonical = seo?.canonical || `${baseUrl}${norm === "/" ? "/" : `${norm}/`}`;
+  const rawCanonical = seo?.canonical || `${baseUrl}${norm === "/" ? "/" : `${norm}/`}`;
+  const canonical = rebaseUrl(rawCanonical, baseUrl);
   const rawImg = seo?.ogImage || fallback?.image || settings.defaultOgImage;
-  const ogImg = rawImg.startsWith("http")
-    ? rawImg
-    : `${baseUrl}${rawImg.startsWith("/") ? "" : "/"}${rawImg}`;
+  const ogImg = rebaseUrl(rawImg, baseUrl);
   const rawTwImg = seo?.twitterImage || rawImg;
-  const twImg = rawTwImg.startsWith("http")
-    ? rawTwImg
-    : `${baseUrl}${rawTwImg.startsWith("/") ? "" : "/"}${rawTwImg}`;
+  const twImg = rebaseUrl(rawTwImg, baseUrl);
 
   const robotsStr = (seo?.robots || "index, follow").toLowerCase();
   const noIndex = robotsStr.includes("noindex");
@@ -674,11 +714,10 @@ export async function saveSeoFilesConfig(cfg: Partial<SeoFilesConfig>): Promise<
 }
 
 export async function buildRobotsTxt(): Promise<{ content: string; config: SeoFilesConfig }> {
-  const [settings, config] = await Promise.all([getSettings(), getSeoFilesConfig()]);
+  const [baseUrl, config] = await Promise.all([getBaseUrl(), getSeoFilesConfig()]);
   if (config.robotsTxtMode === "custom" && config.customRobotsTxt.trim()) {
     return { content: config.customRobotsTxt, config };
   }
-  const baseUrl = settings.baseUrl.replace(/\/$/, "");
   const content = [
     "User-agent: *",
     "Allow: /",
@@ -694,8 +733,9 @@ export async function buildRobotsTxt(): Promise<{ content: string; config: SeoFi
 }
 
 export async function buildLlmsTxt(): Promise<{ content: string; config: SeoFilesConfig }> {
-  const [settings, seoAll, blogs, faqs, config] = await Promise.all([
+  const [settings, baseUrl, seoAll, blogs, faqs, config] = await Promise.all([
     getSettings(),
+    getBaseUrl(),
     getAllSeo(),
     getAllBlogs(false),
     getAllFaqs(true),
@@ -706,7 +746,6 @@ export async function buildLlmsTxt(): Promise<{ content: string; config: SeoFile
     return { content: config.customLlmsTxt, config };
   }
 
-  const baseUrl = settings.baseUrl.replace(/\/$/, "");
   const lines: string[] = [
     `# ${settings.siteName}`,
     "",

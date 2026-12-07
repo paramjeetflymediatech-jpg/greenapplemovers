@@ -4,6 +4,7 @@ import {
   SeoEntry,
   deleteSeoEntry,
   getAllSeo,
+  getBaseUrl,
   normalizeRoute,
   upsertSeoEntry,
 } from "@/lib/cms";
@@ -29,7 +30,7 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json({ error: "Route is required" }, { status: 400 });
     }
     const route = normalizeRoute(body.route);
-    const all = await getAllSeo();
+    const [all, baseUrl] = await Promise.all([getAllSeo(), getBaseUrl()]);
     const existing = all[route];
     const saved = await upsertSeoEntry({
       route,
@@ -38,7 +39,7 @@ export async function PUT(req: NextRequest) {
       description: body.description ?? existing?.description ?? "",
       keywords: body.keywords ?? existing?.keywords ?? "",
       robots: body.robots ?? existing?.robots ?? "index, follow",
-      canonical: body.canonical ?? existing?.canonical ?? `https://greenapplemovers.ca${route === "/" ? "/" : `${route}/`}`,
+      canonical: body.canonical ?? existing?.canonical ?? `${baseUrl}${route === "/" ? "/" : `${route}/`}`,
       ogTitle: body.ogTitle ?? existing?.ogTitle ?? body.title ?? "",
       ogDescription: body.ogDescription ?? existing?.ogDescription ?? body.description ?? "",
       ogImage: body.ogImage ?? existing?.ogImage ?? "/assets/images/logo.png",

@@ -631,7 +631,7 @@ export function AdminDashboardClient({
                       description: "",
                       keywords: "",
                       robots: "index, follow",
-                      canonical: "https://greenapplemovers.ca/",
+                      canonical: `${typeof window !== "undefined" ? window.location.origin : ""}/`,
                       ogTitle: "",
                       ogDescription: "",
                       ogImage: "/assets/images/logo.png",

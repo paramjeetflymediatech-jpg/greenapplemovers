@@ -1,15 +1,14 @@
 import type { MetadataRoute } from "next";
-import { getAllBlogs, getAllSeo, getSettings } from "@/lib/cms";
+import { getAllBlogs, getAllSeo, getBaseUrl } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [seoAll, blogs, settings] = await Promise.all([
+  const [seoAll, blogs, baseUrl] = await Promise.all([
     getAllSeo(),
     getAllBlogs(false),
-    getSettings(),
+    getBaseUrl(),
   ]);
-  const baseUrl = settings.baseUrl.replace(/\/$/, "");
   const publishedBlogRoutes = new Set(blogs.map((b) => `/${b.slug}`));
 
   const entries: MetadataRoute.Sitemap = [];

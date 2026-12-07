@@ -94,7 +94,10 @@ export function SeoEditorDialog({
             <div>
               <div className="adm-label">Live Google Search Preview</div>
               <div className="adm-serp-preview">
-                <div className="adm-serp-url">{form.canonical || `https://greenapplemovers.ca${form.route}`}</div>
+                <div className="adm-serp-url">
+                  {form.canonical ||
+                    `${typeof window !== "undefined" ? window.location.origin : ""}${form.route}`}
+                </div>
                 <div className="adm-serp-title">{form.title || "Page Title Preview"}</div>
                 <p className="adm-serp-desc">
                   {form.description || "Meta description preview will appear here as searchers see it."}
@@ -122,7 +125,9 @@ export function SeoEditorDialog({
                   style={{ width: 92, height: 68, objectFit: "cover", borderRadius: 8, background: "#f1f5f9", flexShrink: 0 }}
                 />
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: "0.7rem", color: "#64748b", textTransform: "uppercase" }}>greenapplemovers.ca</div>
+                  <div style={{ fontSize: "0.7rem", color: "#64748b", textTransform: "uppercase" }}>
+                    {typeof window !== "undefined" ? window.location.host : ""}
+                  </div>
                   <div
                     style={{
                       fontSize: "0.86rem",

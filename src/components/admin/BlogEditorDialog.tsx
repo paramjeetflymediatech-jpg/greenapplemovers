@@ -405,7 +405,7 @@ export function BlogEditorDialog({
           {tab === "seo" && (
             <div>
               <div className="adm-serp-preview" style={{ marginBottom: 18 }}>
-                <div className="adm-serp-url">{`https://greenapplemovers.ca/${slug || "post-slug"}/`}</div>
+                <div className="adm-serp-url">{`${typeof window !== "undefined" ? window.location.origin : ""}/${slug || "post-slug"}/`}</div>
                 <div className="adm-serp-title">{seoTitle || title}</div>
                 <p className="adm-serp-desc">{seoDesc || excerpt}</p>
               </div>
