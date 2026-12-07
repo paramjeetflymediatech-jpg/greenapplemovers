@@ -1,0 +1,626 @@
+/* ==========================================================================
+   GREEN APPLE MOVERS LTD. — ABOUT US PAGE STYLES
+   Design System: Lora (Headings 500/600), DM Sans (Body/Nav 400/500)
+   ========================================================================== */
+
+/* 1. COMPACT & STYLISH PAGE HEADER */
+.about-page-header {
+  position: relative;
+  padding: 42px 0 54px;
+  background: 
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(0, 168, 89, 0.14) 0%, transparent 65%),
+    radial-gradient(circle at 10% 40%, rgba(16, 185, 129, 0.06) 0%, transparent 40%),
+    #F8FAF9;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  text-align: center;
+  overflow: hidden;
+}
+
+.about-header-breadcrumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #64748B;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.about-header-breadcrumbs a {
+  color: #334155;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.about-header-breadcrumbs a:hover {
+  color: var(--color-brand);
+}
+
+.about-header-breadcrumbs span.sep {
+  color: #CBD5E1;
+}
+
+.about-header-breadcrumbs span.current {
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+.about-title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 168, 89, 0.1);
+  color: #008f4c;
+  border: 1px solid rgba(0, 168, 89, 0.25);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.725rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.about-header-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 500;
+  color: var(--color-dark);
+  line-height: 1.22;
+  margin-bottom: 12px;
+  letter-spacing: -0.015em;
+}
+
+.about-header-title em {
+  font-style: italic;
+  color: var(--color-brand);
+}
+
+.about-header-sub {
+  font-size: 1.05rem;
+  color: #475569;
+  max-width: 680px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
+}
+
+.about-header-metrics-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.about-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.about-metric-pill svg {
+  color: var(--color-brand);
+}
+
+/* 2. COMPANY INTRODUCTION SECTION */
+.about-intro-section {
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(36px, 5vw, 64px);
+  align-items: center;
+}
+
+.about-intro-content {
+  text-align: left;
+}
+
+.about-intro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.725rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #008f4c;
+  background: rgba(0, 168, 89, 0.08);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 16px;
+}
+
+.about-intro-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+  font-weight: 500;
+  color: var(--color-dark);
+  line-height: 1.25;
+  margin-bottom: 18px;
+  letter-spacing: -0.015em;
+}
+
+.about-intro-heading em {
+  font-style: italic;
+  color: var(--color-brand);
+}
+
+.about-intro-p {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.about-photo-wrap {
+  position: relative;
+}
+
+.about-photo-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 48px -10px rgba(13, 31, 26, 0.12);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #FFFFFF;
+  position: relative;
+}
+
+.about-photo-img {
+  width: 100%;
+  height: clamp(340px, 38vw, 480px);
+  object-fit: cover;
+  display: block;
+}
+
+.about-photo-overlay-card {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 168, 89, 0.25);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* 3. DUAL MISSION & VISION SECTION */
+.about-mission-section {
+  padding: clamp(56px, 6.5vw, 84px) 0;
+  background: #F2F6F4;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.about-mv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-mv-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 4vw, 40px);
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(13, 31, 26, 0.03);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.25s ease;
+}
+
+.about-mv-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 168, 89, 0.35);
+  box-shadow: 0 20px 48px -10px rgba(0, 168, 89, 0.16);
+}
+
+.about-mv-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 168, 89, 0.1);
+  color: var(--color-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.about-mv-title {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: var(--color-dark);
+  margin-bottom: 14px;
+}
+
+.about-mv-desc {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* 4. CANADIAN COVERAGE WITH SECOND IMAGE */
+.about-coverage-section {
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.about-coverage-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(36px, 5vw, 64px);
+  align-items: center;
+}
+
+.about-coverage-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 48px -10px rgba(13, 31, 26, 0.12);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #FFFFFF;
+}
+
+.about-coverage-img {
+  width: 100%;
+  height: clamp(320px, 36vw, 440px);
+  object-fit: cover;
+  display: block;
+}
+
+/* 5. TOP CHALLENGES SECTION */
+.about-challenges-section {
+  padding: clamp(64px, 7.5vw, 96px) 0;
+  background: #F2F6F4;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  text-align: center;
+}
+
+.challenges-header-wrap {
+  max-width: 760px;
+  margin: 0 auto clamp(36px, 4.5vw, 52px);
+}
+
+.challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1140px;
+  margin: 0 auto clamp(36px, 4.5vw, 48px);
+}
+
+.challenge-item-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-md);
+  padding: 32px 26px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 18px rgba(13, 31, 26, 0.03);
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.challenge-item-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(239, 68, 68, 0.35);
+  box-shadow: 0 16px 36px -6px rgba(239, 68, 68, 0.12);
+}
+
+.challenge-badge-num {
+  font-size: 0.725rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #DC2626;
+  background: rgba(239, 68, 68, 0.08);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.challenge-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--color-dark);
+  margin-bottom: 12px;
+}
+
+.challenge-card-desc {
+  font-size: 0.925rem;
+  color: #475569;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.challenge-solution-row {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #008f4c;
+}
+
+.challenge-cta-banner {
+  background: linear-gradient(135deg, #05140e 0%, #0b241a 50%, #061912 100%);
+  border: 1px solid rgba(0, 168, 89, 0.35);
+  border-radius: var(--radius-lg);
+  padding: clamp(32px, 4.5vw, 44px);
+  max-width: 1040px;
+  margin: 0 auto;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  text-align: left;
+  box-shadow: 0 24px 60px -12px rgba(0, 168, 89, 0.22), 0 12px 30px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.challenge-cta-banner::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -15%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(0, 200, 83, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.challenge-cta-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.challenge-cta-sub {
+  font-size: 0.925rem;
+  color: #CBD5E1;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.challenge-cta-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* Primary Impressive CTA Button */
+.btn-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #00C853 0%, #008f4c 100%);
+  color: #FFFFFF !important;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 200, 83, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: nowrap;
+}
+
+.btn-cta-primary:hover {
+  background: linear-gradient(135deg, #00E676 0%, #00A859 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 200, 83, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  color: #FFFFFF !important;
+}
+
+/* Secondary Glassmorphism Call Button */
+.btn-cta-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF !important;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 12px 22px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: nowrap;
+}
+
+.btn-cta-call:hover {
+  background: #FFFFFF;
+  color: #071F16 !important;
+  border-color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.3);
+}
+
+.btn-cta-call svg {
+  color: #34D399;
+  transition: color 0.25s ease;
+}
+
+.btn-cta-call:hover svg {
+  color: #00A859;
+}
+
+/* About Intro Phone Call Button (On Light Background) */
+.btn-intro-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #FFFFFF;
+  color: #0F172A !important;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 12px 22px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(0, 168, 89, 0.3);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-intro-call:hover {
+  background: #F0FDF4;
+  border-color: #00A859;
+  color: #008746 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 168, 89, 0.18);
+}
+
+.btn-intro-call svg {
+  color: #00A859;
+}
+
+/* 6. FAQ ACCORDION SECTION (12 Questions) */
+.about-faq-section {
+  padding: clamp(64px, 7.5vw, 96px) 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.about-faq-accordion-wrap {
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+.about-faq-item {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.about-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 10px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  color: var(--color-dark);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  gap: 16px;
+}
+
+.about-faq-trigger:hover {
+  color: var(--color-brand);
+}
+
+.about-faq-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  color: var(--color-dark);
+}
+
+.about-faq-item.active .about-faq-icon {
+  background: var(--color-brand);
+  color: #FFFFFF;
+  transform: rotate(45deg);
+}
+
+.about-faq-drawer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.about-faq-body {
+  padding: 0 10px 24px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .about-intro-grid,
+  .about-coverage-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .about-mv-grid {
+    grid-template-columns: 1fr;
+  }
+  .challenges-grid {
+    grid-template-columns: 1fr;
+  }
+  .challenge-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .challenge-cta-buttons {
+    width: 100%;
+    margin-top: 8px;
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "faq-01",
+    "question": "Which is the best for house removal?",
+    "answer": "Our experts will suggest the best days based on the weather conditions, road traffic and peak hours.",
+    "category": "General Moving",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351644+00:00"
+  },
+  {
+    "id": "faq-02",
+    "question": "Can you help me with complete moving solutions?",
+    "answer": "Our moving services are excellent and customized. From using premium packing materials to using reliable trucks, we are your one-stop solution.",
+    "category": "General Moving",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351649+00:00"
+  },
+  {
+    "id": "faq-03",
+    "question": "Do you offer moving insurance?",
+    "answer": "For the safety of your items, we offer moving insurance to cover any risk of damage done by us.",
+    "category": "Insurance & Safety",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351651+00:00"
+  },
+  {
+    "id": "faq-04",
+    "question": "When should I book a moving company?",
+    "answer": "The ideal time to book is at least 2 to 4 weeks in advance. However, we also offer you last-minute booking services.",
+    "category": "Booking & Pricing",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351652+00:00"
+  },
+  {
+    "id": "faq-05",
+    "question": "Are there any extra fees?",
+    "answer": "At Green Apple Movers Ltd, we keep our charges transparent without any hidden costs. To know more, contact us anytime.",
+    "category": "Booking & Pricing",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351654+00:00"
+  },
+  {
+    "id": "faq-06",
+    "question": "What is included in the storage services?",
+    "answer": "The provided storage services in Canada offer temperature-controlled rooms for both residential and commercial valuables and for both long and short-term storage.",
+    "category": "Booking & Pricing",
+    "order": 6,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351656+00:00"
+  },
+  {
+    "id": "faq-07",
+    "question": "Do professional movers handle long-distance travelling?",
+    "answer": "Yes, professional movers in Canada handle long-distance relocations covering all the provinces and cities. They have the trucks and the team to handle assets, and they also provide GPS trucking and live update services to ensure that the assets arrive at their destination safely.",
+    "category": "Services & Fleet",
+    "order": 7,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351658+00:00"
+  },
+  {
+    "id": "faq-08",
+    "question": "Do professional movers provide trucks?",
+    "answer": "Yes, professional movers provide trucks depending on the volume of the assets.",
+    "category": "Services & Fleet",
+    "order": 8,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351660+00:00"
+  },
+  {
+    "id": "faq-09",
+    "question": "What type of trucks do professional movers provide?",
+    "answer": "They have a variety of trucks based on the volume of the clients’ preferences.",
+    "category": "Services & Fleet",
+    "order": 9,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351662+00:00"
+  },
+  {
+    "id": "faq-10",
+    "question": "Are professional movers insured?",
+    "answer": "Yes, professional movers are insured; their insurance covers theft or loss of the valuables, damage to the valuables and coverage of liability of the client and the movers.",
+    "category": "Insurance & Safety",
+    "order": 10,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351664+00:00"
+  },
+  {
+    "id": "faq-11",
+    "question": "Can professional movers handle junk removal?",
+    "answer": "Yes, professional movers in Canada handle junk removal; they offer moving day clutter services, debris decluttering, and eco-friendly disposal services.",
+    "category": "Services & Fleet",
+    "order": 11,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351666+00:00"
+  },
+  {
+    "id": "faq-12",
+    "question": "How can I successfully move my stemware?",
+    "answer": "When moving stemware, ensure that the stemware is categorically organised by design size and the level of its fragility. Clean the stemware, wrap each stemware, pack it in a high-quality box of the right size, fill in the void with either packing paper, if stacking, ensure to provide a layer of glass on each layer, this prevents friction. In case of complicated stemware, hire professional movers who can help you get the job done safely.",
+    "category": "Packing & Specialty",
+    "order": 12,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351668+00:00"
+  },
+  {
+    "id": "faq-13",
+    "question": "How can I safely move my heavy furniture?",
+    "answer": "When moving furniture, depending on the design and the complexity of the space, ensure that the furniture is disassembled, cover the furniture with moving blankets to protect its quality and hire professional moving services in Canada who can handle heavy valuables and complicated spaces.",
+    "category": "Packing & Specialty",
+    "order": 13,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351669+00:00"
+  },
+  {
+    "id": "faq-14",
+    "question": "What do white-glove services include?",
+    "answer": "White glove services in Canada specially handle fragile or complicated valuables. The services include loading and unloading, installations, packing and specialised handling.",
+    "category": "Packing & Specialty",
+    "order": 14,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351672+00:00"
+  },
+  {
+    "id": "faq-15",
+    "question": "What should I do when planning to relocate my piano?",
+    "answer": "When planning on moving a piano, ensure to get professional moving services in Canada that can help with manpower and safely move it to its destination.",
+    "category": "Packing & Specialty",
+    "order": 15,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351673+00:00"
+  },
+  {
+    "id": "faq-16",
+    "question": "Are professional movers insured to handle art and antiques?",
+    "answer": "Yes, professional movers are insured to handle art and antiques; their insurance covers damage to valuables, theft and loss of valuables, coverage of liability of the client and the movers.",
+    "category": "Insurance & Safety",
+    "order": 16,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351674+00:00"
+  },
+  {
+    "id": "faq-17",
+    "question": "What should I consider when planning a commercial relocation?",
+    "answer": "When planning on making a commercial relocation, create an inventory of the valuables, ensure that the valuables are clean, strategically plan the day of relocation, get high-quality moving essentials and hire professional movers who can make the job easier for you by handling the entire relocation operation.",
+    "category": "Services & Fleet",
+    "order": 17,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351677+00:00"
+  },
+  {
+    "id": "faq-18",
+    "question": "What types of packing materials should I get when planning to move?",
+    "answer": "When planning on relocating, get high-quality cardboard and containers, packing papers, bubble wraps, cover blankets and cellotape markers. These materials can be purchased from professional movers in Canada.",
+    "category": "Packing & Specialty",
+    "order": 18,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351679+00:00"
+  },
+  {
+    "id": "faq-19",
+    "question": "What's the best way to provide cushioning for my mirror?",
+    "answer": "When planning on moving a mirror, apply painters tape in an “X” form, secure the corners, protect the corners, apply the first wrapping layer and then apply cushioning, apply a cardboard of the exact size of the mirror at the back and the front and then seal it with tape.",
+    "category": "Packing & Specialty",
+    "order": 19,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351680+00:00"
+  },
+  {
+    "id": "faq-20",
+    "question": "What should I do when planning on relocating heavy items?",
+    "answer": "When planning on moving heavy items, firstly, strategically plan how the item is going to be moved out. It is possible to disassemble the item, pack it in firm boxes, or you can also hire professional movers to help you handle the heavy lifting and the disassembling.",
+    "category": "Packing & Specialty",
+    "order": 20,
+    "published": true,
+    "updatedAt": "2026-12-07T12:00:54.351682+00:00"
+  }
+]

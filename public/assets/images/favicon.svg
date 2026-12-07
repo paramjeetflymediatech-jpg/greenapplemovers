@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="appleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d060"/>
+      <stop offset="100%" stop-color="#008a46"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <!-- Apple Body -->
+  <path d="M32 18 C25 10 8 13 8 32 C8 48 22 60 32 60 C42 60 56 48 56 32 C56 13 39 10 32 18 Z" fill="url(#appleGrad)"/>
+  <!-- Highlight Curve -->
+  <path d="M19 22 C14 25 12 32 12 38 C12 46 18 53 26 56 C18 53 14 45 14 38 C14 32 16 26 19 22 Z" fill="#ffffff" opacity="0.3"/>
+  <!-- Leaf -->
+  <path d="M32 18 C33 9 43 4 48 5 C47 13 40 17 32 18 Z" fill="url(#leafGrad)"/>
+  <!-- Stem -->
+  <path d="M30 18 Q31 11 26 7" stroke="#14532d" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>
