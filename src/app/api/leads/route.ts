@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createLead } from "@/lib/cms";
 import { sendLeadEmails } from "@/lib/mailer";
+import { verifyTurnstileForRequest } from "@/lib/turnstile";
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,6 +19,20 @@ export async function POST(req: NextRequest) {
 
     if (payload.website_url || payload.company_name_verify) {
       return NextResponse.json({ ok: true, message: "Thank you!" });
+    }
+
+    const remoteIp =
+      req.headers.get("cf-connecting-ip") ||
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      "";
+    const turnstileToken =
+      payload["cf-turnstile-response"] || payload.turnstileToken || "";
+    const turnstileCheck = await verifyTurnstileForRequest(turnstileToken, remoteIp, "lead");
+    if (!turnstileCheck.success) {
+      return NextResponse.json(
+        { error: turnstileCheck.error || "Please complete the Cloudflare security verification." },
+        { status: 400 }
+      );
     }
 
     const name = (payload.name || payload.full_name || "").trim();

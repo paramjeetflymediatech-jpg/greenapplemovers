@@ -6,6 +6,7 @@ import {
   getAdminSession,
   verifyCredentials,
 } from "@/lib/auth";
+import { verifyTurnstileForRequest } from "@/lib/turnstile";
 
 export async function GET() {
   const session = await getAdminSession();
@@ -17,9 +18,27 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json()) as { username?: string; password?: string };
+    const body = (await req.json()) as {
+      username?: string;
+      password?: string;
+      turnstileToken?: string;
+      "cf-turnstile-response"?: string;
+    };
     const username = (body.username || "").trim();
     const password = body.password || "";
+
+    const remoteIp =
+      req.headers.get("cf-connecting-ip") ||
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      "";
+    const turnstileToken = body.turnstileToken || body["cf-turnstile-response"] || "";
+    const turnstileCheck = await verifyTurnstileForRequest(turnstileToken, remoteIp, "admin");
+    if (!turnstileCheck.success) {
+      return NextResponse.json(
+        { error: turnstileCheck.error || "Please complete the security verification check." },
+        { status: 400 }
+      );
+    }
 
     if (!verifyCredentials(username, password)) {
       return NextResponse.json({ error: "Invalid username or password" }, { status: 401 });

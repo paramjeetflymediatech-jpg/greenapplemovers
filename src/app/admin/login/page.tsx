@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
+import type { PublicTurnstileConfig } from "@/lib/turnstile";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -12,16 +14,41 @@ export default function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [turnstile, setTurnstile] = useState<PublicTurnstileConfig | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+
+  useEffect(() => {
+    fetch("/api/turnstile")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { turnstile?: PublicTurnstileConfig } | null) => {
+        if (data?.turnstile) setTurnstile(data.turnstile);
+      })
+      .catch(() => {
+        // ignore config fetch error
+      });
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const requiresTurnstile = Boolean(
+      turnstile?.enabled && turnstile?.protectAdminLogin && turnstile?.siteKey
+    );
+    if (requiresTurnstile && !turnstileToken) {
+      setError("Please complete the security check before signing in.");
+      return;
+    }
     setError("");
     setLoading(true);
     try {
       const res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({
+          username,
+          password,
+          ...(requiresTurnstile ? { turnstileToken } : {}),
+        }),
       });
       const data = (await res.json()) as { authenticated?: boolean; error?: string };
       if (res.ok && data.authenticated) {
@@ -33,6 +60,9 @@ export default function AdminLoginPage() {
     } catch {
       setError("Unable to reach authentication server.");
     } finally {
+      if (requiresTurnstile) {
+        setTurnstileResetKey((k) => k + 1);
+      }
       setLoading(false);
     }
   }
@@ -121,6 +151,17 @@ export default function AdminLoginPage() {
               </button>
             </div>
           </div>
+
+          {turnstile?.enabled && turnstile.protectAdminLogin && turnstile.siteKey && (
+            <div style={{ marginBottom: 14 }}>
+              <TurnstileWidget
+                siteKey={turnstile.siteKey}
+                theme={turnstile.theme}
+                resetKey={turnstileResetKey}
+                onToken={setTurnstileToken}
+              />
+            </div>
+          )}
 
           {error && (
             <div

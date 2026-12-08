@@ -11,6 +11,7 @@ import {
   getStaticPageByRoute,
 } from "@/lib/cms";
 import { injectDynamicPageFaqs } from "@/lib/faq-injector";
+import { getPublicTurnstileConfig } from "@/lib/turnstile";
 import { HeadAssetsSync } from "@/components/HeadAssetsSync";
 import { StaticPageRenderer } from "@/components/StaticPageRenderer";
 import { BlogDetailClient } from "@/components/BlogDetailClient";
@@ -47,10 +48,11 @@ export default async function DynamicSlugPage({ params }: PageProps) {
   // 1. Check dynamic blog post first
   const blog = await getBlogBySlug(slug);
   if (blog && blog.status === "published") {
-    const [allBlogs, headData, viewConfig] = await Promise.all([
+    const [allBlogs, headData, viewConfig, turnstile] = await Promise.all([
       getAllBlogs(false),
       getRouteHeadData(route),
       getBlogViewConfig(),
+      getPublicTurnstileConfig(),
     ]);
     const related = allBlogs.filter((b) => b.slug !== blog.slug).slice(0, 3);
     return (
@@ -61,6 +63,7 @@ export default async function DynamicSlugPage({ params }: PageProps) {
           relatedPosts={related}
           countViews={viewConfig.countViews}
           showViews={viewConfig.showViewsOnPage && blog.showViews !== false}
+          turnstile={turnstile}
         />
       </>
     );

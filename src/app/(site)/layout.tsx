@@ -1,12 +1,16 @@
 import React from "react";
 import Script from "next/script";
 import { getSettings } from "@/lib/cms";
+import { getPublicTurnstileConfig } from "@/lib/turnstile";
 import { LegacySiteRuntime } from "@/components/LegacySiteRuntime";
 
 export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const [settings, turnstile] = await Promise.all([
+    getSettings(),
+    getPublicTurnstileConfig(),
+  ]);
 
   return (
     <>
@@ -28,7 +32,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       {/* Floating WhatsApp */}
       <div dangerouslySetInnerHTML={{ __html: settings.whatsappFloatHtml }} />
 
-      <LegacySiteRuntime />
+      <LegacySiteRuntime turnstile={turnstile} />
 
       {settings.analytics?.gtag && (
         <>

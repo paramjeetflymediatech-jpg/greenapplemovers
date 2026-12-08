@@ -152,6 +152,32 @@ function mapSeoRow(row: RowDataPacket): SeoEntry {
   };
 }
 
+function sanitizeFragmentHtml(html: string): string {
+  if (!html) return "";
+  let result = html;
+  for (const tag of ["div", "section", "article", "main", "aside"]) {
+    let depth = 0;
+    const re = new RegExp(
+      `<(/?)(${tag})(?:\\s+(?:"[^"]*"|'[^']*'|[^'">])*)?>`,
+      "gi"
+    );
+    result = result.replace(re, (full, slash: string) => {
+      if (full.endsWith("/>")) return full;
+      if (slash === "/") {
+        if (depth === 0) return "";
+        depth--;
+        return full;
+      }
+      depth++;
+      return full;
+    });
+    if (depth > 0) {
+      result += `</${tag}>`.repeat(depth);
+    }
+  }
+  return result;
+}
+
 function mapBlogRow(row: RowDataPacket): BlogPost {
   return {
     id: String(row.id),
@@ -163,7 +189,7 @@ function mapBlogRow(row: RowDataPacket): BlogPost {
     readTime: String(row.read_time || "4 min read"),
     excerpt: String(row.excerpt || ""),
     featuredImage: String(row.featured_image || ""),
-    contentHtml: String(row.content_html || ""),
+    contentHtml: sanitizeFragmentHtml(String(row.content_html || "")),
     faqs: parseJsonField<BlogFaq[]>(row.faqs, []),
     status: row.status === "draft" ? "draft" : "published",
     views: Math.max(0, Number(row.views ?? 0) || 0),
@@ -408,7 +434,7 @@ export async function saveBlogPost(
       post.readTime || "4 min read",
       post.excerpt || "",
       post.featuredImage || "",
-      post.contentHtml || "",
+      sanitizeFragmentHtml(post.contentHtml || ""),
       JSON.stringify(post.faqs ?? []),
       post.status === "draft" ? "draft" : "published",
       explicitViews ?? 0,

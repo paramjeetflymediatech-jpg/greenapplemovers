@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import type { BlogPost } from "@/lib/cms";
+import type { PublicTurnstileConfig } from "@/lib/turnstile";
+import { TurnstileWidget } from "./TurnstileWidget";
 
 const recentViewHits = new Map<string, number>();
 
@@ -37,15 +39,19 @@ export function BlogDetailClient({
   relatedPosts,
   countViews = true,
   showViews = true,
+  turnstile,
 }: {
   post: BlogPost;
   relatedPosts: BlogPost[];
   countViews?: boolean;
   showViews?: boolean;
+  turnstile?: PublicTurnstileConfig;
 }) {
   const [views, setViews] = useState<number>(post.views ?? 0);
   const [submitting, setSubmitting] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   useEffect(() => {
     setViews(post.views ?? 0);
@@ -79,12 +85,20 @@ export function BlogDetailClient({
 
   async function handleQuickQuote(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const requiresTurnstile = Boolean(turnstile?.enabled && turnstile.siteKey);
+    if (requiresTurnstile && !turnstileToken) {
+      setStatusMsg({ ok: false, text: "Please complete the security check before submitting." });
+      return;
+    }
     setSubmitting(true);
     setStatusMsg(null);
     const form = e.currentTarget;
     try {
       const fd = new FormData(form);
       fd.set("source", `blog:${post.slug}`);
+      if (requiresTurnstile && turnstileToken) {
+        fd.set("cf-turnstile-response", turnstileToken);
+      }
       const res = await fetch("/api/leads", { method: "POST", body: fd });
       const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
       if (res.ok && data.ok) {
@@ -96,6 +110,9 @@ export function BlogDetailClient({
     } catch {
       setStatusMsg({ ok: false, text: "Network error. Please call +1 (639) 554-4990." });
     } finally {
+      if (requiresTurnstile) {
+        setTurnstileResetKey((k) => k + 1);
+      }
       setSubmitting(false);
     }
   }
@@ -359,6 +376,14 @@ export function BlogDetailClient({
                   <label htmlFor="blog-q-msg" className="blog-field-label">Move Details</label>
                   <textarea id="blog-q-msg" name="message" rows={3} className="blog-field-input" placeholder="Home size, preferred date..." />
                 </div>
+                {turnstile?.enabled && turnstile.siteKey && (
+                  <TurnstileWidget
+                    siteKey={turnstile.siteKey}
+                    theme={turnstile.theme}
+                    resetKey={turnstileResetKey}
+                    onToken={setTurnstileToken}
+                  />
+                )}
                 <button type="submit" disabled={submitting} className="blog-submit-btn">
                   {submitting ? "Sending..." : "Request Free Estimate"}
                 </button>

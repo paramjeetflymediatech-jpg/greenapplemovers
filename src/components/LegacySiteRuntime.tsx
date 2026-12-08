@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { loadTurnstileApi } from "@/lib/turnstile-client";
+import type { PublicTurnstileConfig } from "@/lib/turnstile";
 
 declare global {
   interface Window {
@@ -10,8 +12,11 @@ declare global {
   }
 }
 
-export function LegacySiteRuntime() {
+export function LegacySiteRuntime({ turnstile }: { turnstile?: PublicTurnstileConfig }) {
   const pathname = usePathname();
+  const turnstileEnabled = Boolean(turnstile?.enabled && turnstile?.siteKey);
+  const turnstileSiteKey = turnstile?.siteKey || "";
+  const turnstileTheme = turnstile?.theme || "light";
 
   useEffect(() => {
     if (window.__gamCleanup) {
@@ -43,15 +48,50 @@ export function LegacySiteRuntime() {
       form.setAttribute("data-legacy-bound", "1");
       cleanups.push(() => form.removeAttribute("data-legacy-bound"));
 
-      const handleSubmit = async (e: Event) => {
-        e.preventDefault();
-        const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"], input[type="submit"]');
-        const originalText = submitBtn ? submitBtn.textContent : "";
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          if (submitBtn.tagName === "BUTTON") submitBtn.textContent = "Sending...";
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"], input[type="submit"]');
+      let widgetId: string | null = null;
+      let widgetWrap: HTMLDivElement | null = null;
+
+      if (turnstileEnabled && turnstileSiteKey) {
+        widgetWrap = document.createElement("div");
+        widgetWrap.className = "gam-turnstile-wrap";
+        widgetWrap.style.cssText = "grid-column: 1 / -1; width: 100%; margin: 6px 0 4px;";
+        if (submitBtn && submitBtn.parentElement === form) {
+          form.insertBefore(widgetWrap, submitBtn);
+        } else {
+          form.appendChild(widgetWrap);
         }
 
+        let cancelled = false;
+        loadTurnstileApi()
+          .then((api) => {
+            if (cancelled || !widgetWrap) return;
+            widgetId = api.render(widgetWrap, {
+              sitekey: turnstileSiteKey,
+              theme: turnstileTheme,
+              size: "flexible",
+            });
+          })
+          .catch(() => {
+            // Non-fatal script load fallback
+          });
+
+        cleanups.push(() => {
+          cancelled = true;
+          if (widgetId && window.turnstile) {
+            try {
+              window.turnstile.remove(widgetId);
+            } catch {
+              // ignore cleanup errors
+            }
+          }
+          widgetWrap?.remove();
+        });
+      }
+
+      const handleSubmit = async (e: Event) => {
+        e.preventDefault();
+        const originalText = submitBtn ? submitBtn.textContent : "";
         let statusBox = form.querySelector<HTMLDivElement>(".gam-form-status");
         if (!statusBox) {
           statusBox = document.createElement("div");
@@ -63,8 +103,24 @@ export function LegacySiteRuntime() {
           form.appendChild(statusBox);
         }
 
+        const fd = new FormData(form);
+        if (turnstileEnabled && turnstileSiteKey) {
+          const cfToken = String(fd.get("cf-turnstile-response") || "").trim();
+          if (!cfToken) {
+            statusBox.style.background = "#FEF2F2";
+            statusBox.style.color = "#991B1B";
+            statusBox.style.border = "1px solid #FECACA";
+            statusBox.textContent = "Please complete the security check before submitting.";
+            return;
+          }
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          if (submitBtn.tagName === "BUTTON") submitBtn.textContent = "Sending...";
+        }
+
         try {
-          const fd = new FormData(form);
           fd.set("pageRoute", pathname || "/");
           if (!fd.get("source")) {
             fd.set("source", pathname === "/contact-us" ? "contact-us" : pathname === "/get-a-free-quote" ? "get-a-free-quote" : `page:${pathname}`);
@@ -89,6 +145,13 @@ export function LegacySiteRuntime() {
           statusBox.style.border = "1px solid #FECACA";
           statusBox.textContent = "Network error. Please call us at +1 (639) 554-4990.";
         } finally {
+          if (widgetId && window.turnstile) {
+            try {
+              window.turnstile.reset(widgetId);
+            } catch {
+              // ignore reset error
+            }
+          }
           if (submitBtn) {
             submitBtn.disabled = false;
             if (submitBtn.tagName === "BUTTON" && originalText) submitBtn.textContent = originalText;
@@ -547,7 +610,7 @@ export function LegacySiteRuntime() {
         window.__gamCleanup = undefined;
       }
     };
-  }, [pathname]);
+  }, [pathname, turnstileEnabled, turnstileSiteKey, turnstileTheme]);
 
   return null;
 }

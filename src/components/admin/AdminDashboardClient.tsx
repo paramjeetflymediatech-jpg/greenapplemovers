@@ -23,6 +23,7 @@ import {
   Pencil,
   Plus,
   Search,
+  ShieldCheck,
   Trash2,
   Upload,
 } from "lucide-react";
@@ -81,6 +82,20 @@ export function AdminDashboardClient({
   const [recipAutoReply, setRecipAutoReply] = useState(true);
   const [savingRecips, setSavingRecips] = useState(false);
   const [testingEmail, setTestingEmail] = useState(false);
+  const [turnstileStatus, setTurnstileStatus] = useState<{
+    enabled: boolean;
+    active: boolean;
+    siteKey: string;
+    hasSecretKey: boolean;
+    theme: "light" | "dark" | "auto";
+    protectAdminLogin: boolean;
+  } | null>(null);
+  const [tsEnabled, setTsEnabled] = useState(true);
+  const [tsSiteKey, setTsSiteKey] = useState("");
+  const [tsSecretKey, setTsSecretKey] = useState("");
+  const [tsTheme, setTsTheme] = useState<"light" | "dark" | "auto">("light");
+  const [tsProtectAdmin, setTsProtectAdmin] = useState(false);
+  const [savingTurnstile, setSavingTurnstile] = useState(false);
 
   // Filters
   const [seoSearch, setSeoSearch] = useState("");
@@ -187,24 +202,48 @@ export function AdminDashboardClient({
     if (tab === "seo-files" && !seoFilesConfig) {
       await loadSeoFiles();
     }
-    if (tab === "leads" && !smtpStatus) {
-      const res = await fetch("/api/admin/email");
-      const data = (await res.json()) as {
-        smtp?: {
-          configured: boolean;
-          host: string;
-          port: number;
-          to: string;
-          recipients?: { to: string[]; cc: string[]; bcc: string[]; autoReply: boolean };
+    if (tab === "leads" && (!smtpStatus || !turnstileStatus)) {
+      const [emailRes, tsRes] = await Promise.all([
+        smtpStatus ? Promise.resolve(null) : fetch("/api/admin/email"),
+        turnstileStatus ? Promise.resolve(null) : fetch("/api/admin/turnstile"),
+      ]);
+      if (emailRes) {
+        const data = (await emailRes.json()) as {
+          smtp?: {
+            configured: boolean;
+            host: string;
+            port: number;
+            to: string;
+            recipients?: { to: string[]; cc: string[]; bcc: string[]; autoReply: boolean };
+          };
         };
-      };
-      if (data.smtp) {
-        setSmtpStatus(data.smtp);
-        if (data.smtp.recipients) {
-          setRecipTo(data.smtp.recipients.to.join(", "));
-          setRecipCc(data.smtp.recipients.cc.join(", "));
-          setRecipBcc(data.smtp.recipients.bcc.join(", "));
-          setRecipAutoReply(data.smtp.recipients.autoReply);
+        if (data.smtp) {
+          setSmtpStatus(data.smtp);
+          if (data.smtp.recipients) {
+            setRecipTo(data.smtp.recipients.to.join(", "));
+            setRecipCc(data.smtp.recipients.cc.join(", "));
+            setRecipBcc(data.smtp.recipients.bcc.join(", "));
+            setRecipAutoReply(data.smtp.recipients.autoReply);
+          }
+        }
+      }
+      if (tsRes) {
+        const tsData = (await tsRes.json()) as {
+          turnstile?: {
+            enabled: boolean;
+            active: boolean;
+            siteKey: string;
+            hasSecretKey: boolean;
+            theme: "light" | "dark" | "auto";
+            protectAdminLogin: boolean;
+          };
+        };
+        if (tsData.turnstile) {
+          setTurnstileStatus(tsData.turnstile);
+          setTsEnabled(tsData.turnstile.enabled);
+          setTsSiteKey(tsData.turnstile.siteKey);
+          setTsTheme(tsData.turnstile.theme);
+          setTsProtectAdmin(tsData.turnstile.protectAdminLogin);
         }
       }
     }
@@ -251,6 +290,53 @@ export function AdminDashboardClient({
       showToast("Saved email notification recipients");
     } finally {
       setSavingRecips(false);
+    }
+  }
+
+  async function handleSaveTurnstile(e: React.FormEvent) {
+    e.preventDefault();
+    setSavingTurnstile(true);
+    try {
+      const res = await fetch("/api/admin/turnstile", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          enabled: tsEnabled,
+          siteKey: tsSiteKey,
+          ...(tsSecretKey.trim() ? { secretKey: tsSecretKey.trim() } : {}),
+          theme: tsTheme,
+          protectAdminLogin: tsProtectAdmin,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        turnstile?: {
+          enabled: boolean;
+          active: boolean;
+          siteKey: string;
+          hasSecretKey: boolean;
+          theme: "light" | "dark" | "auto";
+          protectAdminLogin: boolean;
+        };
+      };
+      if (!res.ok || !data.turnstile) {
+        showToast(data.error || "Failed to save Turnstile settings");
+        return;
+      }
+      setTurnstileStatus(data.turnstile);
+      setTsEnabled(data.turnstile.enabled);
+      setTsSiteKey(data.turnstile.siteKey);
+      setTsSecretKey("");
+      setTsTheme(data.turnstile.theme);
+      setTsProtectAdmin(data.turnstile.protectAdminLogin);
+      showToast(
+        data.turnstile.active
+          ? "Cloudflare Turnstile enabled & active on quote forms"
+          : "Saved Cloudflare Turnstile settings"
+      );
+    } finally {
+      setSavingTurnstile(false);
     }
   }
 
@@ -1795,6 +1881,89 @@ export function AdminDashboardClient({
 
                 <button type="submit" disabled={savingRecips} className="adm-btn adm-btn-sm adm-btn-primary">
                   <Check size={14} /> {savingRecips ? "Saving..." : "Save Recipients"}
+                </button>
+              </form>
+            )}
+
+            {turnstileStatus && (
+              <form onSubmit={handleSaveTurnstile} className="adm-card" style={{ marginBottom: 18 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 12 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                    <ShieldCheck size={18} color="#00a859" />
+                    <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "1.08rem", margin: 0 }}>
+                      Cloudflare Turnstile (Form Spam Protection)
+                    </h2>
+                    <span className={`adm-badge ${turnstileStatus.active ? "adm-badge-green" : "adm-badge-amber"}`}>
+                      {turnstileStatus.active ? "Active on Quote Forms" : "Inactive (Add Keys to Activate)"}
+                    </span>
+                  </div>
+                  <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                    <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.84rem", fontWeight: 600 }}>
+                      <input
+                        type="checkbox"
+                        checked={tsEnabled}
+                        onChange={(e) => setTsEnabled(e.target.checked)}
+                      />
+                      Enable Turnstile
+                    </label>
+                    <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.84rem", fontWeight: 600 }}>
+                      <input
+                        type="checkbox"
+                        checked={tsProtectAdmin}
+                        onChange={(e) => setTsProtectAdmin(e.target.checked)}
+                      />
+                      Protect Admin Login
+                    </label>
+                  </div>
+                </div>
+
+                <div className="adm-grid-2">
+                  <div className="adm-field" style={{ marginBottom: 10 }}>
+                    <label htmlFor="ts-site-key" className="adm-label">Cloudflare Site Key</label>
+                    <input
+                      id="ts-site-key"
+                      className="adm-input"
+                      value={tsSiteKey}
+                      onChange={(e) => setTsSiteKey(e.target.value)}
+                      placeholder="0x4AAAAAAA..."
+                    />
+                  </div>
+                  <div className="adm-grid-2" style={{ gap: 10 }}>
+                    <div className="adm-field" style={{ marginBottom: 10 }}>
+                      <label htmlFor="ts-secret-key" className="adm-label">
+                        Secret Key {turnstileStatus.hasSecretKey ? "(Saved)" : ""}
+                      </label>
+                      <input
+                        id="ts-secret-key"
+                        type="password"
+                        className="adm-input"
+                        value={tsSecretKey}
+                        onChange={(e) => setTsSecretKey(e.target.value)}
+                        placeholder={
+                          turnstileStatus.hasSecretKey
+                            ? "Saved — enter new key to replace"
+                            : "0x4AAAAAAA..."
+                        }
+                      />
+                    </div>
+                    <div className="adm-field" style={{ marginBottom: 10 }}>
+                      <label htmlFor="ts-theme" className="adm-label">Widget Theme</label>
+                      <select
+                        id="ts-theme"
+                        className="adm-select"
+                        value={tsTheme}
+                        onChange={(e) => setTsTheme(e.target.value as "light" | "dark" | "auto")}
+                      >
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="auto">Auto</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" disabled={savingTurnstile} className="adm-btn adm-btn-sm adm-btn-primary">
+                  <Check size={14} /> {savingTurnstile ? "Saving..." : "Save Turnstile Settings"}
                 </button>
               </form>
             )}
