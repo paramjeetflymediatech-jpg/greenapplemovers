@@ -136,9 +136,16 @@ export function LegacySiteRuntime() {
             }
           });
         },
-        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+        { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
       );
-      revealElements.forEach((el) => revealObserver.observe(el));
+      revealElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 120) {
+          el.classList.add("is-revealed");
+        } else {
+          revealObserver.observe(el);
+        }
+      });
       cleanups.push(() => revealObserver.disconnect());
     } else {
       revealElements.forEach((el) => el.classList.add("is-revealed"));
@@ -330,27 +337,34 @@ export function LegacySiteRuntime() {
       });
     });
 
-    // 7. Home FAQ accordion rows
-    const faqRows = document.querySelectorAll(".faq-item-row");
-    faqRows.forEach((row) => {
-      const trigger = row.querySelector<HTMLElement>(".faq-trigger-btn");
-      const drawer = row.querySelector<HTMLElement>(".faq-body-drawer");
-      if (!trigger || !drawer) return;
-      addListener(trigger, "click", () => {
-        const isActive = row.classList.contains("active");
-        faqRows.forEach((other) => {
-          other.classList.remove("active");
-          other.querySelector(".faq-trigger-btn")?.setAttribute("aria-expanded", "false");
-          const od = other.querySelector<HTMLElement>(".faq-body-drawer");
-          if (od) od.style.maxHeight = "";
-        });
-        if (!isActive) {
-          row.classList.add("active");
-          trigger.setAttribute("aria-expanded", "true");
+    // 7. Home & About FAQ accordion rows
+    const bindAccordionGroup = (rowSel: string, triggerSel: string, drawerSel: string) => {
+      const rows = document.querySelectorAll(rowSel);
+      rows.forEach((row) => {
+        const trigger = row.querySelector<HTMLElement>(triggerSel);
+        const drawer = row.querySelector<HTMLElement>(drawerSel);
+        if (!trigger || !drawer) return;
+        if (row.classList.contains("active")) {
           drawer.style.maxHeight = `${drawer.scrollHeight}px`;
         }
+        addListener(trigger, "click", () => {
+          const isActive = row.classList.contains("active");
+          rows.forEach((other) => {
+            other.classList.remove("active");
+            other.querySelector(triggerSel)?.setAttribute("aria-expanded", "false");
+            const od = other.querySelector<HTMLElement>(drawerSel);
+            if (od) od.style.maxHeight = "";
+          });
+          if (!isActive) {
+            row.classList.add("active");
+            trigger.setAttribute("aria-expanded", "true");
+            drawer.style.maxHeight = `${drawer.scrollHeight}px`;
+          }
+        });
       });
-    });
+    };
+    bindAccordionGroup(".faq-item-row", ".faq-trigger-btn", ".faq-body-drawer");
+    bindAccordionGroup(".about-faq-item", ".about-faq-trigger", ".about-faq-drawer");
 
     // 8. Sticky header & Mobile drawer
     const header = document.querySelector(".site-header");

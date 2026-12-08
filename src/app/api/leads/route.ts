@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createLead } from "@/lib/cms";
+import { sendLeadEmails } from "@/lib/mailer";
 
 export async function POST(req: NextRequest) {
   try {
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await createLead({
+    const savedLead = await createLead({
       id: `lead-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       source: payload.source || payload.pageRoute || "website-form",
       name: name || "Website Visitor",
@@ -45,8 +46,11 @@ export async function POST(req: NextRequest) {
       status: "new",
     });
 
+    const emailResult = await sendLeadEmails(savedLead);
+
     return NextResponse.json({
       ok: true,
+      emailSent: emailResult.notified,
       message: "Thank you! Our 24/7 Regina dispatch team has received your request and will contact you shortly.",
     });
   } catch {

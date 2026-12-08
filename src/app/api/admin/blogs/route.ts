@@ -2,11 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import {
   BlogPost,
+  BlogViewConfig,
   SeoEntry,
   deleteBlogPost,
   getAllBlogs,
   getAllSeo,
+  getBlogViewConfig,
   saveBlogPost,
+  saveBlogViewConfig,
   slugify,
 } from "@/lib/cms";
 
@@ -15,12 +18,16 @@ export async function GET() {
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const [blogs, seoAll] = await Promise.all([getAllBlogs(true), getAllSeo()]);
+  const [blogs, seoAll, viewConfig] = await Promise.all([
+    getAllBlogs(true),
+    getAllSeo(),
+    getBlogViewConfig(),
+  ]);
   const enriched = blogs.map((b) => ({
     ...b,
     seo: seoAll[`/${b.slug}`] ?? null,
   }));
-  return NextResponse.json({ blogs: enriched });
+  return NextResponse.json({ blogs: enriched, viewConfig });
 }
 
 export async function POST(req: NextRequest) {
@@ -62,6 +69,11 @@ export async function POST(req: NextRequest) {
         contentHtml: body.contentHtml || "",
         faqs: Array.isArray(body.faqs) ? body.faqs : [],
         status: body.status === "draft" ? "draft" : "published",
+        views:
+          typeof body.views === "number" && Number.isFinite(body.views) && body.views >= 0
+            ? Math.floor(body.views)
+            : undefined,
+        showViews: body.showViews !== false,
       },
       body.previousSlug,
       body.seo
@@ -76,6 +88,25 @@ export async function POST(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
   return POST(req);
+}
+
+export async function PATCH(req: NextRequest) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  try {
+    const body = (await req.json()) as Partial<BlogViewConfig>;
+    const saved = await saveBlogViewConfig({
+      ...(typeof body.countViews === "boolean" ? { countViews: body.countViews } : {}),
+      ...(typeof body.showViewsOnPage === "boolean"
+        ? { showViewsOnPage: body.showViewsOnPage }
+        : {}),
+    });
+    return NextResponse.json({ viewConfig: saved });
+  } catch (err) {
+    return NextResponse.json({ error: String(err) }, { status: 400 });
+  }
 }
 
 export async function DELETE(req: NextRequest) {

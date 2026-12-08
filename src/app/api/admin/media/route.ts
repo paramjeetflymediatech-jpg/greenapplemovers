@@ -3,11 +3,19 @@ import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 
-const IMAGES_DIR = path.join(process.cwd(), "public", "assets", "images");
+const IMAGES_DIR = path.resolve(process.cwd(), "public", "assets", "images");
 const IMAGE_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".svg"]);
+const ALLOWED_UPLOAD_FOLDERS = new Set(["uploads", "gallery", "blog"]);
 
-async function listImagesRecursive(dir: string, relBase = "/assets/images"): Promise<{ url: string; name: string; folder: string; size: number }[]> {
-  const items: { url: string; name: string; folder: string; size: number }[] = [];
+export interface MediaItem {
+  url: string;
+  name: string;
+  folder: string;
+  size: number;
+}
+
+async function listImagesRecursive(dir: string, relBase = "/assets/images"): Promise<MediaItem[]> {
+  const items: MediaItem[] = [];
   let entries;
   try {
     entries = await fs.readdir(dir, { withFileTypes: true });
@@ -36,6 +44,18 @@ async function listImagesRecursive(dir: string, relBase = "/assets/images"): Pro
   return items;
 }
 
+function resolveSafeImagePath(urlPath: string): string | null {
+  const clean = urlPath.split("?")[0].trim();
+  if (!clean.startsWith("/assets/images/")) return null;
+  const rel = clean.slice("/assets/images/".length);
+  if (!rel || rel.includes("\0")) return null;
+  const resolved = path.resolve(IMAGES_DIR, rel);
+  if (!resolved.startsWith(IMAGES_DIR + path.sep)) return null;
+  const ext = path.extname(resolved).toLowerCase();
+  if (!IMAGE_EXTS.has(ext)) return null;
+  return resolved;
+}
+
 export async function GET() {
   const session = await getAdminSession();
   if (!session) {
@@ -53,32 +73,108 @@ export async function POST(req: NextRequest) {
   }
   try {
     const formData = await req.formData();
-    const file = formData.get("file");
-    if (!(file instanceof File)) {
-      return NextResponse.json({ error: "File is required" }, { status: 400 });
+    const rawFolder = String(formData.get("folder") || "uploads").trim().replace(/^\/+|\/+$/g, "");
+    const targetFolder = ALLOWED_UPLOAD_FOLDERS.has(rawFolder) ? rawFolder : "uploads";
+
+    const rawFiles = [
+      ...formData.getAll("files"),
+      ...formData.getAll("file"),
+    ].filter((f): f is File => f instanceof File && f.size > 0);
+
+    if (rawFiles.length === 0) {
+      return NextResponse.json({ error: "At least one image file is required" }, { status: 400 });
     }
-    const ext = path.extname(file.name).toLowerCase();
-    if (!IMAGE_EXTS.has(ext)) {
-      return NextResponse.json({ error: "Unsupported image format" }, { status: 400 });
-    }
-    const safeName = file.name
-      .replace(/\.[^.]+$/, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9_-]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-    const filename = `${safeName || "upload"}-${Date.now()}${ext}`;
-    const uploadsDir = path.join(IMAGES_DIR, "uploads");
-    await fs.mkdir(uploadsDir, { recursive: true });
-    const bytes = Buffer.from(await file.arrayBuffer());
-    await fs.writeFile(path.join(uploadsDir, filename), bytes);
-    return NextResponse.json({
-      file: {
-        url: `/assets/images/uploads/${filename}`,
+
+    const destDir = path.join(IMAGES_DIR, targetFolder);
+    await fs.mkdir(destDir, { recursive: true });
+
+    const uploaded: MediaItem[] = [];
+    const skipped: Array<{ name: string; reason: string }> = [];
+    const stamp = Date.now();
+
+    for (let i = 0; i < rawFiles.length; i++) {
+      const file = rawFiles[i];
+      const ext = path.extname(file.name).toLowerCase();
+      if (!IMAGE_EXTS.has(ext)) {
+        skipped.push({ name: file.name, reason: "Unsupported image format" });
+        continue;
+      }
+      const safeName = file.name
+        .replace(/\.[^.]+$/, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      const suffix = rawFiles.length > 1 ? `-${stamp}-${i + 1}` : `-${stamp}`;
+      const filename = `${safeName || "upload"}${suffix}${ext}`;
+      const bytes = Buffer.from(await file.arrayBuffer());
+      await fs.writeFile(path.join(destDir, filename), bytes);
+      uploaded.push({
+        url: `/assets/images/${targetFolder}/${filename}`,
         name: filename,
-        folder: "/uploads",
+        folder: `/${targetFolder}`,
         size: bytes.length,
-      },
+      });
+    }
+
+    if (uploaded.length === 0) {
+      return NextResponse.json(
+        { error: skipped[0]?.reason || "No valid image files uploaded", skipped },
+        { status: 400 }
+      );
+    }
+
+    return NextResponse.json({
+      file: uploaded[0],
+      files: uploaded,
+      skipped,
     });
+  } catch (err) {
+    return NextResponse.json({ error: String(err) }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  try {
+    let urls: string[] = [];
+    const urlParam = req.nextUrl.searchParams.get("url");
+    if (urlParam) {
+      urls = [urlParam];
+    } else {
+      const body = (await req.json().catch(() => ({}))) as { urls?: string[] };
+      if (Array.isArray(body.urls)) {
+        urls = body.urls.filter((u): u is string => typeof u === "string");
+      }
+    }
+
+    if (urls.length === 0) {
+      return NextResponse.json({ error: "Image url(s) required" }, { status: 400 });
+    }
+
+    const deleted: string[] = [];
+    const failed: Array<{ url: string; reason: string }> = [];
+
+    for (const u of urls) {
+      const target = resolveSafeImagePath(u);
+      if (!target) {
+        failed.push({ url: u, reason: "Invalid or protected path" });
+        continue;
+      }
+      try {
+        await fs.unlink(target);
+        deleted.push(u);
+      } catch (err) {
+        failed.push({
+          url: u,
+          reason: err instanceof Error ? err.message : "Delete failed",
+        });
+      }
+    }
+
+    return NextResponse.json({ deleted, failed });
   } catch (err) {
     return NextResponse.json({ error: String(err) }, { status: 500 });
   }

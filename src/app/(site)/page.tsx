@@ -1,7 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
-import { buildNextMetadata, getSeoForRoute, getStaticPageByRoute } from "@/lib/cms";
-import { JsonLdScript } from "@/components/JsonLdScript";
+import {
+  buildNextMetadata,
+  getAllFaqs,
+  getRouteHeadData,
+  getStaticPageByRoute,
+} from "@/lib/cms";
+import { injectDynamicPageFaqs } from "@/lib/faq-injector";
 import { StaticPageRenderer } from "@/components/StaticPageRenderer";
 
 export const dynamic = "force-dynamic";
@@ -11,9 +16,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [page, seo] = await Promise.all([
+  const [page, headData, faqs] = await Promise.all([
     getStaticPageByRoute("/"),
-    getSeoForRoute("/"),
+    getRouteHeadData("/"),
+    getAllFaqs(true, "/"),
   ]);
 
   if (!page) {
@@ -25,15 +31,15 @@ export default async function HomePage() {
     );
   }
 
+  const { html } = injectDynamicPageFaqs("/", page.mainHtml, headData.jsonLd, faqs);
+
   return (
-    <>
-      <JsonLdScript blocks={seo?.jsonLd} />
-      <StaticPageRenderer
-        stylesheets={page.stylesheets}
-        inlineStyles={page.inlineStyles}
-        inlineScripts={page.inlineScripts}
-        mainHtml={page.mainHtml}
-      />
-    </>
+    <StaticPageRenderer
+      stylesheets={page.stylesheets}
+      inlineStyles={page.inlineStyles}
+      inlineScripts={page.inlineScripts}
+      mainHtml={html}
+      jsonLd={headData.jsonLd}
+    />
   );
 }

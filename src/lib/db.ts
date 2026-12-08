@@ -10,32 +10,52 @@ interface DbConfig {
   user: string;
   password: string;
   database: string;
+  allowPublicKeyRetrieval: boolean;
+  ssl?: { rejectUnauthorized: boolean };
 }
 
 function resolveDbConfig(): DbConfig {
   const dbUrl = process.env.DATABASE_URL;
+  let host = process.env.MYSQL_HOST || "127.0.0.1";
+  let port = Number(process.env.MYSQL_PORT || 3306);
+  let user = process.env.MYSQL_USER || "root";
+  let password = process.env.MYSQL_PASSWORD || "";
+  let database = process.env.MYSQL_DATABASE || "greenapplemovers";
+
   if (dbUrl) {
     const parsed = new URL(dbUrl);
-    return {
-      host: parsed.hostname || "127.0.0.1",
-      port: Number(parsed.port || 3306),
-      user: decodeURIComponent(parsed.username || "root"),
-      password: decodeURIComponent(parsed.password || ""),
-      database: parsed.pathname.replace(/^\/+/, "") || "greenapplemovers",
-    };
+    host = parsed.hostname || "127.0.0.1";
+    port = Number(parsed.port || 3306);
+    user = decodeURIComponent(parsed.username || "root");
+    password = decodeURIComponent(parsed.password || "");
+    database = parsed.pathname.replace(/^\/+/, "") || "greenapplemovers";
   }
+
+  const useSsl = process.env.MYSQL_SSL === "true";
+  const isLocalHost = host === "127.0.0.1" || host === "localhost" || host === "::1";
+  const allowPublicKeyRetrieval =
+    process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL === "true" ||
+    (!useSsl && isLocalHost && process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL !== "false");
+
   return {
-    host: process.env.MYSQL_HOST || "127.0.0.1",
-    port: Number(process.env.MYSQL_PORT || 3306),
-    user: process.env.MYSQL_USER || "root",
-    password: process.env.MYSQL_PASSWORD || "",
-    database: process.env.MYSQL_DATABASE || "greenapplemovers",
+    host,
+    port,
+    user,
+    password,
+    database,
+    allowPublicKeyRetrieval,
+    ssl: useSsl
+      ? { rejectUnauthorized: process.env.MYSQL_SSL_REJECT_UNAUTHORIZED !== "false" }
+      : undefined,
   };
 }
+
+const SCHEMA_VERSION = 2;
 
 declare global {
   var __gamMysqlPool: Pool | undefined;
   var __gamMysqlInitPromise: Promise<void> | undefined;
+  var __gamMysqlSchemaVersion: number | undefined;
 }
 
 export function getPool(): Pool {
@@ -47,6 +67,8 @@ export function getPool(): Pool {
       user: cfg.user,
       password: cfg.password,
       database: cfg.database,
+      allowPublicKeyRetrieval: cfg.allowPublicKeyRetrieval,
+      ssl: cfg.ssl,
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0,
@@ -93,6 +115,8 @@ const TABLE_DDL = [
     \`content_html\` LONGTEXT NOT NULL,
     \`faqs\` JSON NOT NULL,
     \`status\` VARCHAR(32) NOT NULL DEFAULT 'published',
+    \`views\` INT UNSIGNED NOT NULL DEFAULT 0,
+    \`show_views\` TINYINT(1) NOT NULL DEFAULT 1,
     \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
     PRIMARY KEY (\`id\`),
     UNIQUE KEY \`uniq_blogs_slug\` (\`slug\`),
@@ -100,6 +124,7 @@ const TABLE_DDL = [
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   `CREATE TABLE IF NOT EXISTS \`faqs\` (
     \`id\` VARCHAR(128) NOT NULL,
+    \`page_route\` VARCHAR(255) NOT NULL DEFAULT '/faqs',
     \`question\` TEXT NOT NULL,
     \`answer\` LONGTEXT NOT NULL,
     \`category\` VARCHAR(128) NOT NULL DEFAULT 'General Moving',
@@ -107,7 +132,8 @@ const TABLE_DDL = [
     \`published\` TINYINT(1) NOT NULL DEFAULT 1,
     \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
     PRIMARY KEY (\`id\`),
-    KEY \`idx_faqs_order\` (\`sort_order\`)
+    KEY \`idx_faqs_order\` (\`sort_order\`),
+    KEY \`idx_faqs_route_order\` (\`page_route\`, \`sort_order\`)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   `CREATE TABLE IF NOT EXISTS \`static_pages\` (
     \`route\` VARCHAR(255) NOT NULL,
@@ -161,6 +187,8 @@ async function initializeMysqlAndSeed(): Promise<void> {
     port: cfg.port,
     user: cfg.user,
     password: cfg.password,
+    allowPublicKeyRetrieval: cfg.allowPublicKeyRetrieval,
+    ssl: cfg.ssl,
     charset: "utf8mb4",
   });
   try {
@@ -175,6 +203,34 @@ async function initializeMysqlAndSeed(): Promise<void> {
   const pool = getPool();
   for (const ddl of TABLE_DDL) {
     await pool.query(ddl);
+  }
+
+  // Ensure page_route column exists for existing installations
+  const [colRows] = await pool.query<RowDataPacket[]>(
+    `SELECT COUNT(*) AS cnt FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'faqs' AND COLUMN_NAME = 'page_route'`
+  );
+  if ((colRows[0]?.cnt ?? 0) === 0) {
+    await pool.query(
+      `ALTER TABLE faqs ADD COLUMN page_route VARCHAR(255) NOT NULL DEFAULT '/faqs' AFTER id, ADD KEY idx_faqs_route_order (page_route, sort_order)`
+    );
+  }
+
+  // Ensure blog view tracking columns exist for existing installations
+  const [blogColRows] = await pool.query<RowDataPacket[]>(
+    `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'blogs' AND COLUMN_NAME IN ('views', 'show_views')`
+  );
+  const existingBlogCols = new Set(blogColRows.map((r) => String(r.COLUMN_NAME)));
+  if (!existingBlogCols.has("views")) {
+    await pool.query(
+      `ALTER TABLE blogs ADD COLUMN views INT UNSIGNED NOT NULL DEFAULT 0 AFTER status`
+    );
+  }
+  if (!existingBlogCols.has("show_views")) {
+    await pool.query(
+      `ALTER TABLE blogs ADD COLUMN show_views TINYINT(1) NOT NULL DEFAULT 1 AFTER views`
+    );
   }
 
   // Seed automatically from cms-data/*.json if tables are empty
@@ -242,10 +298,11 @@ async function initializeMysqlAndSeed(): Promise<void> {
     for (let i = 0; i < faqs.length; i++) {
       const f = faqs[i];
       await pool.query(
-        `INSERT IGNORE INTO faqs (id, question, answer, category, sort_order, published)
-         VALUES (?, ?, ?, ?, ?, ?)`,
+        `INSERT IGNORE INTO faqs (id, page_route, question, answer, category, sort_order, published)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
         [
           String(f.id || `faq-${i + 1}`),
+          String(f.pageRoute || "/faqs"),
           String(f.question || ""),
           String(f.answer || ""),
           String(f.category || "General Moving"),
@@ -290,9 +347,14 @@ async function initializeMysqlAndSeed(): Promise<void> {
 }
 
 export async function ensureDb(): Promise<Pool> {
-  if (!globalThis.__gamMysqlInitPromise) {
+  if (
+    !globalThis.__gamMysqlInitPromise ||
+    globalThis.__gamMysqlSchemaVersion !== SCHEMA_VERSION
+  ) {
+    globalThis.__gamMysqlSchemaVersion = SCHEMA_VERSION;
     globalThis.__gamMysqlInitPromise = initializeMysqlAndSeed().catch((err) => {
       globalThis.__gamMysqlInitPromise = undefined;
+      globalThis.__gamMysqlSchemaVersion = undefined;
       throw err;
     });
   }

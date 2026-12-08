@@ -4,11 +4,14 @@ import { notFound } from "next/navigation";
 import {
   buildNextMetadata,
   getAllBlogs,
+  getAllFaqs,
   getBlogBySlug,
-  getSeoForRoute,
+  getBlogViewConfig,
+  getRouteHeadData,
   getStaticPageByRoute,
 } from "@/lib/cms";
-import { JsonLdScript } from "@/components/JsonLdScript";
+import { injectDynamicPageFaqs } from "@/lib/faq-injector";
+import { HeadAssetsSync } from "@/components/HeadAssetsSync";
 import { StaticPageRenderer } from "@/components/StaticPageRenderer";
 import { BlogDetailClient } from "@/components/BlogDetailClient";
 
@@ -44,38 +47,50 @@ export default async function DynamicSlugPage({ params }: PageProps) {
   // 1. Check dynamic blog post first
   const blog = await getBlogBySlug(slug);
   if (blog && blog.status === "published") {
-    const [allBlogs, seo] = await Promise.all([
+    const [allBlogs, headData, viewConfig] = await Promise.all([
       getAllBlogs(false),
-      getSeoForRoute(route),
+      getRouteHeadData(route),
+      getBlogViewConfig(),
     ]);
     const related = allBlogs.filter((b) => b.slug !== blog.slug).slice(0, 3);
     return (
       <>
-        <JsonLdScript blocks={seo?.jsonLd} />
-        <BlogDetailClient post={blog} relatedPosts={related} />
+        <HeadAssetsSync jsonLd={headData.jsonLd} stylesheets={headData.stylesheets} />
+        <BlogDetailClient
+          post={blog}
+          relatedPosts={related}
+          countViews={viewConfig.countViews}
+          showViews={viewConfig.showViewsOnPage && blog.showViews !== false}
+        />
       </>
     );
   }
 
   // 2. Check static/service/location/core page
-  const [staticPage, seo] = await Promise.all([
+  const [staticPage, headData, pageFaqs] = await Promise.all([
     getStaticPageByRoute(route),
-    getSeoForRoute(route),
+    getRouteHeadData(route),
+    getAllFaqs(true, route),
   ]);
 
   if (!staticPage) {
     notFound();
   }
 
+  const { html } = injectDynamicPageFaqs(
+    route,
+    staticPage.mainHtml,
+    headData.jsonLd,
+    pageFaqs
+  );
+
   return (
-    <>
-      <JsonLdScript blocks={seo?.jsonLd} />
-      <StaticPageRenderer
-        stylesheets={staticPage.stylesheets}
-        inlineStyles={staticPage.inlineStyles}
-        inlineScripts={staticPage.inlineScripts}
-        mainHtml={staticPage.mainHtml}
-      />
-    </>
+    <StaticPageRenderer
+      stylesheets={staticPage.stylesheets}
+      inlineStyles={staticPage.inlineStyles}
+      inlineScripts={staticPage.inlineScripts}
+      mainHtml={html}
+      jsonLd={headData.jsonLd}
+    />
   );
 }

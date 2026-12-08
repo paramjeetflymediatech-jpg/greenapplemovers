@@ -1,8 +1,28 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { Check, Eye, Image as ImageIcon, Plus, Trash2, X } from "lucide-react";
+import type { ClassicEditor } from "ckeditor5";
 import type { BlogFaq, BlogPost, SeoEntry } from "@/lib/cms";
+
+const CkEditorField = dynamic(() => import("./CkEditorField"), {
+  ssr: false,
+  loading: () => (
+    <div
+      style={{
+        border: "1px solid #cbd5e1",
+        borderRadius: 10,
+        padding: 24,
+        minHeight: 320,
+        background: "#f8fafc",
+        color: "#64748b",
+      }}
+    >
+      Loading CKEditor 5...
+    </div>
+  ),
+});
 
 export type AdminBlogRecord = BlogPost & { seo?: SeoEntry | null };
 
@@ -29,7 +49,7 @@ export function BlogEditorDialog({
   onPickImage: (cb: (url: string) => void) => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const contentRef = useRef<HTMLTextAreaElement>(null);
+  const ckEditorRef = useRef<ClassicEditor | null>(null);
 
   const [tab, setTab] = useState<"content" | "faqs" | "seo">("content");
   const [previewMode, setPreviewMode] = useState(false);
@@ -46,6 +66,8 @@ export function BlogEditorDialog({
   const [excerpt, setExcerpt] = useState("");
   const [contentHtml, setContentHtml] = useState("");
   const [faqs, setFaqs] = useState<BlogFaq[]>([]);
+  const [views, setViews] = useState(0);
+  const [showViews, setShowViews] = useState(true);
 
   // SEO fields
   const [seoTitle, setSeoTitle] = useState("");
@@ -68,6 +90,8 @@ export function BlogEditorDialog({
     setExcerpt(blog.excerpt || "");
     setContentHtml(blog.contentHtml || "");
     setFaqs(blog.faqs || []);
+    setViews(Math.max(0, Number(blog.views ?? 0) || 0));
+    setShowViews(blog.showViews !== false);
     setSeoTitle(blog.seo?.title || (blog.title ? `${blog.title} - Green Apple Movers` : ""));
     setSeoDesc(blog.seo?.description || blog.excerpt || "");
     setSeoKeywords(blog.seo?.keywords || "movers regina, moving tips, green apple movers");
@@ -81,18 +105,13 @@ export function BlogEditorDialog({
     else if (!blog && dlg.open) dlg.close();
   }, [blog]);
 
-  function insertSnippet(snippet: string) {
-    const el = contentRef.current;
-    if (!el) {
-      setContentHtml((prev) => `${prev}\n${snippet}`);
-      return;
+  function insertImageIntoEditor(url: string) {
+    if (ckEditorRef.current && !previewMode) {
+      ckEditorRef.current.execute("insertImage", { source: url });
+      setContentHtml(ckEditorRef.current.getData());
+    } else {
+      setContentHtml((prev) => `${prev}\n<p><img src="${url}" alt="Moving guide" /></p>`);
     }
-    const start = el.selectionStart;
-    const end = el.selectionEnd;
-    const selected = contentHtml.slice(start, end);
-    const replaced = snippet.includes("TEXT") ? snippet.replace("TEXT", selected || "Heading / Text") : snippet;
-    const next = contentHtml.slice(0, start) + replaced + contentHtml.slice(end);
-    setContentHtml(next);
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -113,6 +132,8 @@ export function BlogEditorDialog({
         excerpt,
         contentHtml,
         faqs: faqs.filter((f) => f.question.trim() && f.answer.trim()),
+        views: Math.max(0, Math.floor(Number(views) || 0)),
+        showViews,
         seo: {
           title: seoTitle || `${title} - Green Apple Movers`,
           description: seoDesc || excerpt,
@@ -243,6 +264,30 @@ export function BlogEditorDialog({
                 </div>
               </div>
 
+              <div className="adm-grid-2">
+                <div className="adm-field">
+                  <label htmlFor="blog-views" className="adm-label">View Count</label>
+                  <input
+                    id="blog-views"
+                    type="number"
+                    min={0}
+                    className="adm-input"
+                    value={views}
+                    onChange={(e) => setViews(Math.max(0, parseInt(e.target.value || "0", 10) || 0))}
+                  />
+                </div>
+                <div className="adm-field" style={{ display: "flex", alignItems: "flex-end", paddingBottom: 8 }}>
+                  <label style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: "0.9rem", fontWeight: 600, color: "#0f172a" }}>
+                    <input
+                      type="checkbox"
+                      checked={showViews}
+                      onChange={(e) => setShowViews(e.target.checked)}
+                    />
+                    Show view count on this blog page
+                  </label>
+                </div>
+              </div>
+
               <div className="adm-field">
                 <label htmlFor="blog-img" className="adm-label">Featured Image</label>
                 <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
@@ -282,26 +327,16 @@ export function BlogEditorDialog({
 
               <div className="adm-field">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
-                  <label htmlFor="blog-content" className="adm-label" style={{ marginBottom: 0 }}>
-                    Article Content (HTML)
-                  </label>
-                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                    <button type="button" className="adm-btn adm-btn-sm" onClick={() => insertSnippet("<h2>TEXT</h2>")}>H2</button>
-                    <button type="button" className="adm-btn adm-btn-sm" onClick={() => insertSnippet("<h3>TEXT</h3>")}>H3</button>
-                    <button type="button" className="adm-btn adm-btn-sm" onClick={() => insertSnippet("<p>TEXT</p>")}>P</button>
-                    <button type="button" className="adm-btn adm-btn-sm" onClick={() => insertSnippet("<strong>TEXT</strong>")}>Bold</button>
-                    <button type="button" className="adm-btn adm-btn-sm" onClick={() => insertSnippet("<ul>\n  <li>TEXT</li>\n</ul>")}>List</button>
-                    <button type="button" className="adm-btn adm-btn-sm" onClick={() => insertSnippet("<blockquote>TEXT</blockquote>")}>Quote</button>
+                  <span className="adm-label" style={{ marginBottom: 0 }}>
+                    Article Content (CKEditor 5)
+                  </span>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     <button
                       type="button"
                       className="adm-btn adm-btn-sm"
-                      onClick={() =>
-                        onPickImage((url) =>
-                          insertSnippet(`<img src="${url}" alt="Moving guide" style="width:100%;border-radius:12px;margin:20px 0;" />`)
-                        )
-                      }
+                      onClick={() => onPickImage((url) => insertImageIntoEditor(url))}
                     >
-                      + Img
+                      <ImageIcon size={14} /> Insert from Media Library
                     </button>
                     <button
                       type="button"
@@ -309,7 +344,7 @@ export function BlogEditorDialog({
                       onClick={() => setPreviewMode((v) => !v)}
                     >
                       <Eye size={14} />
-                      {previewMode ? "Edit HTML" : "Preview"}
+                      {previewMode ? "Back to CKEditor" : "Rendered Preview"}
                     </button>
                   </div>
                 </div>
@@ -320,7 +355,7 @@ export function BlogEditorDialog({
                       border: "1px solid #e2e8f0",
                       borderRadius: 12,
                       padding: 20,
-                      maxHeight: 340,
+                      maxHeight: 420,
                       overflowY: "auto",
                       background: "#ffffff",
                       lineHeight: 1.75,
@@ -328,14 +363,14 @@ export function BlogEditorDialog({
                     dangerouslySetInnerHTML={{ __html: contentHtml }}
                   />
                 ) : (
-                  <textarea
-                    ref={contentRef}
-                    id="blog-content"
-                    rows={12}
-                    className="adm-textarea"
-                    style={{ fontFamily: "ui-monospace, monospace", fontSize: "0.84rem" }}
+                  <CkEditorField
+                    key={`${blog?.id || "new"}-${isNew ? "new" : "edit"}`}
                     value={contentHtml}
-                    onChange={(e) => setContentHtml(e.target.value)}
+                    onChange={setContentHtml}
+                    mountTarget={dialogRef.current}
+                    onReady={(editor) => {
+                      ckEditorRef.current = editor;
+                    }}
                   />
                 )}
               </div>

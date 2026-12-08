@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS `blogs` (
 
 CREATE TABLE IF NOT EXISTS `faqs` (
   `id` VARCHAR(128) NOT NULL,
+  `page_route` VARCHAR(255) NOT NULL DEFAULT '/faqs',
   `question` TEXT NOT NULL,
   `answer` LONGTEXT NOT NULL,
   `category` VARCHAR(128) NOT NULL DEFAULT 'General Moving',
@@ -56,7 +57,8 @@ CREATE TABLE IF NOT EXISTS `faqs` (
   `published` TINYINT(1) NOT NULL DEFAULT 1,
   `updated_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
-  KEY `idx_faqs_order` (`sort_order`)
+  KEY `idx_faqs_order` (`sort_order`),
+  KEY `idx_faqs_route_order` (`page_route`, `sort_order`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `static_pages` (

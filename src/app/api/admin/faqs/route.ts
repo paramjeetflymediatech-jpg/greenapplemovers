@@ -1,13 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { FaqItem, deleteFaqItem, getAllFaqs, saveAllFaqs, upsertFaqItem } from "@/lib/cms";
+import {
+  FaqItem,
+  deleteFaqItem,
+  getAllFaqs,
+  normalizeRoute,
+  saveAllFaqs,
+  upsertFaqItem,
+} from "@/lib/cms";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const faqs = await getAllFaqs(false);
+  const routeParam = req.nextUrl.searchParams.get("pageRoute");
+  const faqs = await getAllFaqs(false, routeParam || undefined);
   return NextResponse.json({ faqs });
 }
 
@@ -18,12 +26,11 @@ export async function POST(req: NextRequest) {
   }
   try {
     const body = (await req.json()) as Partial<FaqItem> & { faqs?: FaqItem[] };
-    // Bulk reorder / replace
     if (Array.isArray(body.faqs)) {
       const saved = await saveAllFaqs(
-        body.faqs.map((f, i) => ({
+        body.faqs.map((f) => ({
           ...f,
-          order: i + 1,
+          pageRoute: normalizeRoute(f.pageRoute || "/faqs"),
           updatedAt: new Date().toISOString(),
         }))
       );
@@ -34,17 +41,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Question and answer are required" }, { status: 400 });
     }
 
-    const current = await getAllFaqs(false);
-    const id = body.id || `faq-${Date.now()}`;
-    const idx = current.findIndex((f) => f.id === id);
-    const item: FaqItem = {
+    const pageRoute = normalizeRoute(body.pageRoute || "/faqs");
+    const routeFaqs = await getAllFaqs(false, pageRoute);
+    const id = body.id || `faq-${pageRoute.replace(/\//g, "-")}-${Date.now()}`;
+    const existing = routeFaqs.find((f) => f.id === id);
+
+    const item: Omit<FaqItem, "updatedAt"> = {
       id,
+      pageRoute,
       question: body.question.trim(),
       answer: body.answer.trim(),
       category: body.category?.trim() || "General Moving",
-      order: body.order ?? (idx >= 0 ? current[idx].order : current.length + 1),
+      order: body.order ?? (existing ? existing.order : routeFaqs.length + 1),
       published: body.published ?? true,
-      updatedAt: new Date().toISOString(),
     };
 
     const saved = await upsertFaqItem(item);

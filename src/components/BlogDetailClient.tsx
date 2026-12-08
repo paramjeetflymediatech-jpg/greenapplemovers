@@ -1,8 +1,29 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import type { BlogPost } from "@/lib/cms";
+
+const recentViewHits = new Map<string, number>();
+
+function EyeIcon() {
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
 
 function formatDate(iso: string) {
   if (!iso) return "";
@@ -14,12 +35,47 @@ function formatDate(iso: string) {
 export function BlogDetailClient({
   post,
   relatedPosts,
+  countViews = true,
+  showViews = true,
 }: {
   post: BlogPost;
   relatedPosts: BlogPost[];
+  countViews?: boolean;
+  showViews?: boolean;
 }) {
+  const [views, setViews] = useState<number>(post.views ?? 0);
   const [submitting, setSubmitting] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  useEffect(() => {
+    setViews(post.views ?? 0);
+    if (!countViews || !post.slug) return;
+
+    const now = Date.now();
+    const lastHit = recentViewHits.get(post.slug) ?? 0;
+    if (now - lastHit < 2000) return;
+    recentViewHits.set(post.slug, now);
+
+    let cancelled = false;
+    fetch("/api/blogs/view", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: post.slug }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { views?: number } | null) => {
+        if (!cancelled && typeof data?.views === "number") {
+          setViews(data.views);
+        }
+      })
+      .catch(() => {
+        // Non-blocking telemetry
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [post.slug, post.views, countViews]);
 
   async function handleQuickQuote(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -143,6 +199,18 @@ export function BlogDetailClient({
               <span>By {post.author}</span>
               <span>&bull;</span>
               <span>{post.readTime}</span>
+              {showViews && (
+                <>
+                  <span>&bull;</span>
+                  <span
+                    data-testid="blog-view-count"
+                    style={{ display: "inline-flex", alignItems: "center", gap: 5, fontWeight: 600, color: "#0f172a" }}
+                  >
+                    <EyeIcon />
+                    {views.toLocaleString()} {views === 1 ? "view" : "views"}
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </header>

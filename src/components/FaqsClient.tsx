@@ -1,12 +1,20 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { FaqItem } from "@/lib/cms";
+import { Pagination } from "./Pagination";
 
 export function FaqsClient({ faqs }: { faqs: FaqItem[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [query, setQuery] = useState<string>("");
+  const [page, setPage] = useState<number>(1);
+  const pageSize = 10;
+  const listTopRef = useRef<HTMLDivElement>(null);
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>(() => {
+    const first = faqs[0]?.id;
+    return first ? { [first]: true } : {};
+  });
 
   const categories = useMemo(() => {
     const set = new Set<string>(["All"]);
@@ -30,10 +38,42 @@ export function FaqsClient({ faqs }: { faqs: FaqItem[] }) {
     });
   }, [faqs, selectedCategory, query]);
 
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const pagedFaqs = useMemo(
+    () => filtered.slice((safePage - 1) * pageSize, safePage * pageSize),
+    [filtered, safePage]
+  );
+
+  const allExpanded = pagedFaqs.length > 0 && pagedFaqs.every((f) => Boolean(openIds[f.id]));
+
+  function toggleAll() {
+    if (allExpanded) {
+      setOpenIds((prev) => {
+        const next = { ...prev };
+        pagedFaqs.forEach((f) => {
+          delete next[f.id];
+        });
+        return next;
+      });
+    } else {
+      setOpenIds((prev) => {
+        const next = { ...prev };
+        pagedFaqs.forEach((f) => {
+          next[f.id] = true;
+        });
+        return next;
+      });
+    }
+  }
+
+  function handlePageChange(nextPage: number) {
+    setPage(nextPage);
+    listTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   return (
     <>
-      <link rel="stylesheet" href="/assets/css/faqs.css" />
-
       <section className="faqs-page-header">
         <div className="container">
           <nav className="faqs-breadcrumbs" aria-label="Breadcrumb">
@@ -77,7 +117,10 @@ export function FaqsClient({ faqs }: { faqs: FaqItem[] }) {
                 <input
                   type="search"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setPage(1);
+                  }}
                   placeholder="Search FAQs (e.g. insurance, piano, storage, fees)..."
                   aria-label="Search frequently asked questions"
                   style={{
@@ -99,7 +142,10 @@ export function FaqsClient({ faqs }: { faqs: FaqItem[] }) {
                       <button
                         key={cat}
                         type="button"
-                        onClick={() => setSelectedCategory(cat)}
+                        onClick={() => {
+                          setSelectedCategory(cat);
+                          setPage(1);
+                        }}
                         style={{
                           padding: "7px 15px",
                           borderRadius: 9999,
@@ -120,20 +166,85 @@ export function FaqsClient({ faqs }: { faqs: FaqItem[] }) {
             </search>
           </div>
 
+          {filtered.length > 0 && (
+            <div
+              ref={listTopRef}
+              style={{
+                maxWidth: 940,
+                margin: "0 auto 14px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 12,
+                flexWrap: "wrap",
+              }}
+            >
+              <span style={{ fontSize: "0.84rem", color: "#64748B", fontWeight: 500 }}>
+                Showing {(safePage - 1) * pageSize + 1}–{Math.min(filtered.length, safePage * pageSize)} of {filtered.length}{" "}
+                {filtered.length === 1 ? "question" : "questions"}
+              </span>
+              <button
+                type="button"
+                aria-expanded={allExpanded}
+                onClick={toggleAll}
+                style={{
+                  padding: "7px 14px",
+                  borderRadius: 9999,
+                  border: "1px solid #CBD5E1",
+                  background: "#FFFFFF",
+                  color: "#0F172A",
+                  fontSize: "0.82rem",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                {allExpanded ? "Collapse all" : "Expand all"}
+              </button>
+            </div>
+          )}
+
           <div className="faqs-list">
-            {filtered.map((faq, idx) => (
-              <details key={faq.id} className="faqs-item">
-                <summary>
-                  <span className="faqs-question-number">{String(idx + 1).padStart(2, "0")}</span>
-                  <span className="faqs-question">{faq.question}</span>
-                  <span className="faqs-toggle" aria-hidden="true" />
-                </summary>
-                <div className="faqs-answer">
-                  <div dangerouslySetInnerHTML={{ __html: faq.answer.startsWith("<") ? faq.answer : `<p>${faq.answer}</p>` }} />
-                </div>
-              </details>
-            ))}
+            {pagedFaqs.map((faq, idx) => {
+              const globalNum = (safePage - 1) * pageSize + idx + 1;
+              const isOpen = Boolean(openIds[faq.id]);
+              return (
+                <details
+                  key={faq.id}
+                  className="faqs-item"
+                  open={isOpen}
+                  onToggle={(e) => {
+                    const nextOpen = e.currentTarget.open;
+                    setOpenIds((prev) => ({ ...prev, [faq.id]: nextOpen }));
+                  }}
+                >
+                  <summary>
+                    <span className="faqs-question-number">{String(globalNum).padStart(2, "0")}</span>
+                    <span className="faqs-question">{faq.question}</span>
+                    <span className="faqs-toggle" aria-hidden="true" />
+                  </summary>
+                  <div className="faqs-answer">
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: faq.answer.trim().startsWith("<") ? faq.answer : `<p>${faq.answer}</p>`,
+                      }}
+                    />
+                  </div>
+                </details>
+              );
+            })}
           </div>
+
+          {filtered.length > 0 && (
+            <div style={{ maxWidth: 940, margin: "0 auto" }}>
+              <Pagination
+                currentPage={safePage}
+                totalItems={filtered.length}
+                pageSize={pageSize}
+                onPageChange={handlePageChange}
+                itemLabel="questions"
+              />
+            </div>
+          )}
 
           {filtered.length === 0 && (
             <div style={{ textAlign: "center", padding: "36px 20px", color: "#64748B" }}>

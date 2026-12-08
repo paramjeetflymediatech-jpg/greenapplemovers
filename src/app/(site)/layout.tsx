@@ -10,11 +10,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
 
   return (
     <>
-      <link rel="stylesheet" href="/assets/css/style.min.css" />
-      {settings.sharedTopBarCss && (
-        <style dangerouslySetInnerHTML={{ __html: settings.sharedTopBarCss }} />
-      )}
-
       {/* Top Utility Ribbon */}
       <div dangerouslySetInnerHTML={{ __html: settings.topBarHtml }} />
 

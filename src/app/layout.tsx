@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { DM_Sans, Lora } from "next/font/google";
-import { getBaseUrl } from "@/lib/cms";
+import { getBaseUrl, getRouteHeadData, getSettings } from "@/lib/cms";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -30,9 +31,46 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const h = await headers();
+  const pathname = h.get("x-gam-pathname") || "/";
+  const isAdmin = pathname.startsWith("/admin");
+
+  const [settings, headData] = isAdmin
+    ? [null, { jsonLd: [], stylesheets: [], inlineStyles: [] }]
+    : await Promise.all([getSettings(), getRouteHeadData(pathname)]);
+
   return (
     <html lang="en" className={`${dmSans.variable} ${lora.variable}`}>
+      <head>
+        {!isAdmin && (
+          <>
+            <link rel="stylesheet" href="/assets/css/style.min.css" />
+            {settings?.sharedTopBarCss && (
+              <style dangerouslySetInnerHTML={{ __html: settings.sharedTopBarCss }} />
+            )}
+            {headData.stylesheets.map((href) => (
+              <link key={href} rel="stylesheet" href={href} data-gam-page-css="1" />
+            ))}
+            {headData.inlineStyles.map((css, i) => (
+              <style
+                key={i}
+                data-gam-page-style="1"
+                dangerouslySetInnerHTML={{ __html: css }}
+              />
+            ))}
+            {headData.jsonLd.map((block, idx) => (
+              <script
+                key={idx}
+                type="application/ld+json"
+                data-gam-jsonld="1"
+                data-gam-route={pathname}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }}
+              />
+            ))}
+          </>
+        )}
+      </head>
       <body
         style={
           {

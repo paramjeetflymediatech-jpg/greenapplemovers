@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
-import { buildNextMetadata, getAllFaqs, getSeoForRoute } from "@/lib/cms";
-import { JsonLdScript } from "@/components/JsonLdScript";
+import { buildNextMetadata, getAllFaqs, getRouteHeadData } from "@/lib/cms";
+import { HeadAssetsSync } from "@/components/HeadAssetsSync";
 import { FaqsClient } from "@/components/FaqsClient";
 
 export const dynamic = "force-dynamic";
@@ -15,32 +15,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FaqsPage() {
-  const [faqs, seo] = await Promise.all([
-    getAllFaqs(true),
-    getSeoForRoute("/faqs"),
+  const [faqs, headData] = await Promise.all([
+    getAllFaqs(true, "/faqs"),
+    getRouteHeadData("/faqs"),
   ]);
-
-  const dynamicFaqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: f.answer.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
-      },
-    })),
-  };
-
-  // Merge non-FAQPage schemas from seo.json with the live dynamic FAQPage schema
-  const baseSchemas = (seo?.jsonLd || []).filter(
-    (b) => !(typeof b === "object" && b !== null && (b as Record<string, unknown>)["@type"] === "FAQPage")
-  );
 
   return (
     <>
-      <JsonLdScript blocks={[...baseSchemas, dynamicFaqSchema]} />
+      <HeadAssetsSync jsonLd={headData.jsonLd} stylesheets={headData.stylesheets} />
       <FaqsClient faqs={faqs} />
     </>
   );

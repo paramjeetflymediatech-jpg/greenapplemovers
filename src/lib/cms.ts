@@ -43,11 +43,19 @@ export interface BlogPost {
   contentHtml: string;
   faqs: BlogFaq[];
   status: "published" | "draft";
+  views: number;
+  showViews: boolean;
   updatedAt: string;
+}
+
+export interface BlogViewConfig {
+  countViews: boolean;
+  showViewsOnPage: boolean;
 }
 
 export interface FaqItem {
   id: string;
+  pageRoute: string;
   question: string;
   answer: string;
   category: string;
@@ -158,6 +166,8 @@ function mapBlogRow(row: RowDataPacket): BlogPost {
     contentHtml: String(row.content_html || ""),
     faqs: parseJsonField<BlogFaq[]>(row.faqs, []),
     status: row.status === "draft" ? "draft" : "published",
+    views: Math.max(0, Number(row.views ?? 0) || 0),
+    showViews: row.show_views === undefined ? true : Boolean(row.show_views),
     updatedAt: toIso(row.updated_at),
   };
 }
@@ -165,6 +175,7 @@ function mapBlogRow(row: RowDataPacket): BlogPost {
 function mapFaqRow(row: RowDataPacket): FaqItem {
   return {
     id: String(row.id),
+    pageRoute: normalizeRoute(String(row.page_route || "/faqs")),
     question: String(row.question || ""),
     answer: String(row.answer || ""),
     category: String(row.category || "General Moving"),
@@ -360,7 +371,10 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
 }
 
 export async function saveBlogPost(
-  post: Omit<BlogPost, "updatedAt">,
+  post: Omit<BlogPost, "updatedAt" | "views" | "showViews"> & {
+    views?: number;
+    showViews?: boolean;
+  },
   previousSlug?: string,
   seoOverride?: Partial<SeoEntry>
 ): Promise<BlogPost> {
@@ -368,15 +382,22 @@ export async function saveBlogPost(
   const cleanSlug = slugify(post.slug || post.title);
   const id = post.id || cleanSlug;
   const now = new Date().toISOString();
+  const explicitViews =
+    typeof post.views === "number" && Number.isFinite(post.views) && post.views >= 0
+      ? Math.floor(post.views)
+      : null;
+  const showViewsVal = post.showViews === false ? 0 : 1;
 
   await pool.query(
     `INSERT INTO blogs
-      (id, slug, title, category, author, published_at, read_time, excerpt, featured_image, content_html, faqs, status)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      (id, slug, title, category, author, published_at, read_time, excerpt, featured_image, content_html, faqs, status, views, show_views)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON DUPLICATE KEY UPDATE
       slug=VALUES(slug), title=VALUES(title), category=VALUES(category), author=VALUES(author),
       published_at=VALUES(published_at), read_time=VALUES(read_time), excerpt=VALUES(excerpt),
-      featured_image=VALUES(featured_image), content_html=VALUES(content_html), faqs=VALUES(faqs), status=VALUES(status)`,
+      featured_image=VALUES(featured_image), content_html=VALUES(content_html), faqs=VALUES(faqs), status=VALUES(status),
+      views=IF(? IS NOT NULL, VALUES(views), views),
+      show_views=VALUES(show_views)`,
     [
       id,
       cleanSlug,
@@ -390,6 +411,9 @@ export async function saveBlogPost(
       post.contentHtml || "",
       JSON.stringify(post.faqs ?? []),
       post.status === "draft" ? "draft" : "published",
+      explicitViews ?? 0,
+      showViewsVal,
+      explicitViews,
     ]
   );
 
@@ -474,25 +498,94 @@ export async function deleteBlogPost(slug: string): Promise<boolean> {
   return deleted;
 }
 
-export async function getAllFaqs(onlyPublished = false): Promise<FaqItem[]> {
+const DEFAULT_BLOG_VIEW_CONFIG: BlogViewConfig = {
+  countViews: true,
+  showViewsOnPage: true,
+};
+
+export async function getBlogViewConfig(): Promise<BlogViewConfig> {
   const pool = await ensureDb();
-  const sql = onlyPublished
-    ? "SELECT * FROM faqs WHERE published = 1 ORDER BY sort_order ASC, id ASC"
-    : "SELECT * FROM faqs ORDER BY sort_order ASC, id ASC";
-  const [rows] = await pool.query<RowDataPacket[]>(sql);
+  const [rows] = await pool.query<RowDataPacket[]>(
+    "SELECT setting_value FROM site_settings WHERE setting_key = 'blog_view_config' LIMIT 1"
+  );
+  if (!rows[0]?.setting_value) return DEFAULT_BLOG_VIEW_CONFIG;
+  const parsed = parseJsonField<Partial<BlogViewConfig>>(rows[0].setting_value, {});
+  return {
+    countViews: parsed.countViews !== false,
+    showViewsOnPage: parsed.showViewsOnPage !== false,
+  };
+}
+
+export async function saveBlogViewConfig(
+  cfg: Partial<BlogViewConfig>
+): Promise<BlogViewConfig> {
+  const current = await getBlogViewConfig();
+  const next: BlogViewConfig = {
+    countViews: cfg.countViews ?? current.countViews,
+    showViewsOnPage: cfg.showViewsOnPage ?? current.showViewsOnPage,
+  };
+  const pool = await ensureDb();
+  await pool.query(
+    `INSERT INTO site_settings (setting_key, setting_value) VALUES ('blog_view_config', ?)
+     ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)`,
+    [JSON.stringify(next)]
+  );
+  return next;
+}
+
+export async function incrementBlogViews(
+  slug: string
+): Promise<{ counted: boolean; views: number } | null> {
+  const pool = await ensureDb();
+  const clean = slug.replace(/^\/+|\/+$/g, "");
+  if (!clean) return null;
+
+  const config = await getBlogViewConfig();
+  if (config.countViews) {
+    await pool.query(
+      "UPDATE blogs SET views = views + 1 WHERE slug = ? AND status = 'published'",
+      [clean]
+    );
+  }
+
+  const [rows] = await pool.query<RowDataPacket[]>(
+    "SELECT views FROM blogs WHERE slug = ? AND status = 'published' LIMIT 1",
+    [clean]
+  );
+  if (!rows[0]) return null;
+  return {
+    counted: config.countViews,
+    views: Math.max(0, Number(rows[0].views ?? 0) || 0),
+  };
+}
+
+export async function getAllFaqs(onlyPublished = false, pageRoute?: string): Promise<FaqItem[]> {
+  const pool = await ensureDb();
+  const clauses: string[] = [];
+  const params: unknown[] = [];
+  if (onlyPublished) clauses.push("published = 1");
+  if (pageRoute !== undefined) {
+    clauses.push("page_route = ?");
+    params.push(normalizeRoute(pageRoute));
+  }
+  const where = clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "";
+  const sql = `SELECT * FROM faqs ${where} ORDER BY page_route ASC, sort_order ASC, id ASC`;
+  const [rows] = await pool.query<RowDataPacket[]>(sql, params);
   return rows.map(mapFaqRow);
 }
 
 export async function upsertFaqItem(item: Omit<FaqItem, "updatedAt">): Promise<FaqItem[]> {
   const pool = await ensureDb();
+  const route = normalizeRoute(item.pageRoute || "/faqs");
   await pool.query(
-    `INSERT INTO faqs (id, question, answer, category, sort_order, published)
-     VALUES (?, ?, ?, ?, ?, ?)
+    `INSERT INTO faqs (id, page_route, question, answer, category, sort_order, published)
+     VALUES (?, ?, ?, ?, ?, ?, ?)
      ON DUPLICATE KEY UPDATE
-      question=VALUES(question), answer=VALUES(answer), category=VALUES(category),
+      page_route=VALUES(page_route), question=VALUES(question), answer=VALUES(answer), category=VALUES(category),
       sort_order=VALUES(sort_order), published=VALUES(published)`,
     [
       item.id,
+      route,
       item.question,
       item.answer,
       item.category || "General Moving",
@@ -512,10 +605,11 @@ export async function saveAllFaqs(faqs: FaqItem[]): Promise<FaqItem[]> {
     for (let i = 0; i < faqs.length; i++) {
       const f = faqs[i];
       await conn.query(
-        `INSERT INTO faqs (id, question, answer, category, sort_order, published)
-         VALUES (?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO faqs (id, page_route, question, answer, category, sort_order, published)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
         [
           f.id || `faq-${i + 1}`,
+          normalizeRoute(f.pageRoute || "/faqs"),
           f.question,
           f.answer,
           f.category || "General Moving",
@@ -536,15 +630,17 @@ export async function saveAllFaqs(faqs: FaqItem[]): Promise<FaqItem[]> {
 
 export async function deleteFaqItem(id: string): Promise<{ deleted: boolean; faqs: FaqItem[] }> {
   const pool = await ensureDb();
+  const [existingRows] = await pool.query<RowDataPacket[]>("SELECT page_route FROM faqs WHERE id = ? LIMIT 1", [id]);
+  const targetRoute = existingRows[0]?.page_route ? String(existingRows[0].page_route) : null;
   const [res] = await pool.query("DELETE FROM faqs WHERE id = ?", [id]);
   const deleted = (res as { affectedRows: number }).affectedRows > 0;
-  const remaining = await getAllFaqs(false);
-  if (deleted && remaining.length > 0) {
-    const reindexed = remaining.map((f, idx) => ({ ...f, order: idx + 1 }));
-    await saveAllFaqs(reindexed);
-    return { deleted: true, faqs: await getAllFaqs(false) };
+  if (deleted && targetRoute) {
+    const routeFaqs = await getAllFaqs(false, targetRoute);
+    for (let i = 0; i < routeFaqs.length; i++) {
+      await pool.query("UPDATE faqs SET sort_order = ? WHERE id = ?", [i + 1, routeFaqs[i].id]);
+    }
   }
-  return { deleted, faqs: remaining };
+  return { deleted, faqs: await getAllFaqs(false) };
 }
 
 export async function getStaticPageByRoute(route: string): Promise<StaticPageData | null> {
@@ -711,6 +807,106 @@ export async function saveSeoFilesConfig(cfg: Partial<SeoFilesConfig>): Promise<
     [JSON.stringify(next)]
   );
   return next;
+}
+
+function rebaseJsonValue(val: unknown, baseUrl: string): unknown {
+  if (typeof val === "string") {
+    if (
+      val.startsWith("https://greenapplemovers.ca") ||
+      val.startsWith("http://greenapplemovers.ca")
+    ) {
+      return rebaseUrl(val, baseUrl);
+    }
+    return val;
+  }
+  if (Array.isArray(val)) {
+    return val.map((item) => rebaseJsonValue(item, baseUrl));
+  }
+  if (val && typeof val === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      out[k] = rebaseJsonValue(v, baseUrl);
+    }
+    return out;
+  }
+  return val;
+}
+
+export async function getRouteHeadData(pathname: string): Promise<{
+  jsonLd: unknown[];
+  stylesheets: string[];
+  inlineStyles: string[];
+}> {
+  const norm = normalizeRoute(pathname);
+  if (norm.startsWith("/admin")) {
+    return { jsonLd: [], stylesheets: [], inlineStyles: [] };
+  }
+
+  const [seo, baseUrl] = await Promise.all([getSeoForRoute(norm), getBaseUrl()]);
+
+  let stylesheets: string[] = [];
+  let inlineStyles: string[] = [];
+  let jsonLd: unknown[] = seo?.jsonLd ?? [];
+
+  if (norm === "/faqs") {
+    stylesheets = ["/assets/css/faqs.css"];
+    const faqs = await getAllFaqs(true, "/faqs");
+    const baseSchemas = jsonLd.filter(
+      (b) => !(typeof b === "object" && b !== null && (b as Record<string, unknown>)["@type"] === "FAQPage")
+    );
+    if (faqs.length > 0) {
+      jsonLd = [
+        ...baseSchemas,
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: f.answer.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+            },
+          })),
+        },
+      ];
+    }
+  } else if (norm !== "/blog" && norm !== "/sitemap" && norm !== "/robots" && norm !== "/llms") {
+    const [staticPage, pageFaqs] = await Promise.all([
+      getStaticPageByRoute(norm),
+      getAllFaqs(true, norm),
+    ]);
+    if (staticPage) {
+      stylesheets = staticPage.stylesheets;
+      inlineStyles = staticPage.inlineStyles;
+      if (pageFaqs.length > 0) {
+        const baseSchemas = jsonLd.filter(
+          (b) => !(typeof b === "object" && b !== null && (b as Record<string, unknown>)["@type"] === "FAQPage")
+        );
+        jsonLd = [
+          ...baseSchemas,
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: pageFaqs.map((f) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: f.answer.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+              },
+            })),
+          },
+        ];
+      }
+    }
+  }
+
+  return {
+    jsonLd: jsonLd.map((block) => rebaseJsonValue(block, baseUrl)),
+    stylesheets,
+    inlineStyles,
+  };
 }
 
 export async function buildRobotsTxt(): Promise<{ content: string; config: SeoFilesConfig }> {

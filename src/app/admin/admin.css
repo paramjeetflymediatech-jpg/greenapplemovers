@@ -568,3 +568,36 @@ dialog.adm-dialog::backdrop {
   background: #f1f5f9;
   display: block;
 }
+
+/* CKEditor 5 Admin Integration */
+.adm-ck-wrap .ck.ck-editor__main > .ck-editor__editable {
+  min-height: 320px;
+  max-height: 520px;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #1e293b;
+  border-bottom-left-radius: 10px !important;
+  border-bottom-right-radius: 10px !important;
+}
+
+.adm-ck-wrap .ck.ck-toolbar {
+  border-top-left-radius: 10px !important;
+  border-top-right-radius: 10px !important;
+  background: #f8fafc !important;
+}
+
+.adm-ck-wrap .ck.ck-editor__editable.ck-focused {
+  border-color: var(--adm-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.12) !important;
+}
+
+.adm-ck-wrap .ck-content h2,
+.adm-ck-wrap .ck-content h3,
+.adm-ck-wrap .ck-content h4 {
+  font-family: var(--font-heading, Georgia, serif);
+  color: #0d1f1a;
+}
+
+.ck.ck-balloon-panel {
+  z-index: 10050 !important;
+}

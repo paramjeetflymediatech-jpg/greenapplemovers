@@ -1,6 +1,7 @@
 [
   {
     "id": "faq-01",
+    "pageRoute": "/faqs",
     "question": "Which is the best for house removal?",
     "answer": "Our experts will suggest the best days based on the weather conditions, road traffic and peak hours.",
     "category": "General Moving",
@@ -10,6 +11,7 @@
   },
   {
     "id": "faq-02",
+    "pageRoute": "/faqs",
     "question": "Can you help me with complete moving solutions?",
     "answer": "Our moving services are excellent and customized. From using premium packing materials to using reliable trucks, we are your one-stop solution.",
     "category": "General Moving",
@@ -19,6 +21,7 @@
   },
   {
     "id": "faq-03",
+    "pageRoute": "/faqs",
     "question": "Do you offer moving insurance?",
     "answer": "For the safety of your items, we offer moving insurance to cover any risk of damage done by us.",
     "category": "Insurance & Safety",
@@ -28,6 +31,7 @@
   },
   {
     "id": "faq-04",
+    "pageRoute": "/faqs",
     "question": "When should I book a moving company?",
     "answer": "The ideal time to book is at least 2 to 4 weeks in advance. However, we also offer you last-minute booking services.",
     "category": "Booking & Pricing",
@@ -37,6 +41,7 @@
   },
   {
     "id": "faq-05",
+    "pageRoute": "/faqs",
     "question": "Are there any extra fees?",
     "answer": "At Green Apple Movers Ltd, we keep our charges transparent without any hidden costs. To know more, contact us anytime.",
     "category": "Booking & Pricing",
@@ -46,6 +51,7 @@
   },
   {
     "id": "faq-06",
+    "pageRoute": "/faqs",
     "question": "What is included in the storage services?",
     "answer": "The provided storage services in Canada offer temperature-controlled rooms for both residential and commercial valuables and for both long and short-term storage.",
     "category": "Booking & Pricing",
@@ -55,6 +61,7 @@
   },
   {
     "id": "faq-07",
+    "pageRoute": "/faqs",
     "question": "Do professional movers handle long-distance travelling?",
     "answer": "Yes, professional movers in Canada handle long-distance relocations covering all the provinces and cities. They have the trucks and the team to handle assets, and they also provide GPS trucking and live update services to ensure that the assets arrive at their destination safely.",
     "category": "Services & Fleet",
@@ -64,6 +71,7 @@
   },
   {
     "id": "faq-08",
+    "pageRoute": "/faqs",
     "question": "Do professional movers provide trucks?",
     "answer": "Yes, professional movers provide trucks depending on the volume of the assets.",
     "category": "Services & Fleet",
@@ -73,6 +81,7 @@
   },
   {
     "id": "faq-09",
+    "pageRoute": "/faqs",
     "question": "What type of trucks do professional movers provide?",
     "answer": "They have a variety of trucks based on the volume of the clients’ preferences.",
     "category": "Services & Fleet",
@@ -82,6 +91,7 @@
   },
   {
     "id": "faq-10",
+    "pageRoute": "/faqs",
     "question": "Are professional movers insured?",
     "answer": "Yes, professional movers are insured; their insurance covers theft or loss of the valuables, damage to the valuables and coverage of liability of the client and the movers.",
     "category": "Insurance & Safety",
@@ -91,6 +101,7 @@
   },
   {
     "id": "faq-11",
+    "pageRoute": "/faqs",
     "question": "Can professional movers handle junk removal?",
     "answer": "Yes, professional movers in Canada handle junk removal; they offer moving day clutter services, debris decluttering, and eco-friendly disposal services.",
     "category": "Services & Fleet",
@@ -100,6 +111,7 @@
   },
   {
     "id": "faq-12",
+    "pageRoute": "/faqs",
     "question": "How can I successfully move my stemware?",
     "answer": "When moving stemware, ensure that the stemware is categorically organised by design size and the level of its fragility. Clean the stemware, wrap each stemware, pack it in a high-quality box of the right size, fill in the void with either packing paper, if stacking, ensure to provide a layer of glass on each layer, this prevents friction. In case of complicated stemware, hire professional movers who can help you get the job done safely.",
     "category": "Packing & Specialty",
@@ -109,6 +121,7 @@
   },
   {
     "id": "faq-13",
+    "pageRoute": "/faqs",
     "question": "How can I safely move my heavy furniture?",
     "answer": "When moving furniture, depending on the design and the complexity of the space, ensure that the furniture is disassembled, cover the furniture with moving blankets to protect its quality and hire professional moving services in Canada who can handle heavy valuables and complicated spaces.",
     "category": "Packing & Specialty",
@@ -118,6 +131,7 @@
   },
   {
     "id": "faq-14",
+    "pageRoute": "/faqs",
     "question": "What do white-glove services include?",
     "answer": "White glove services in Canada specially handle fragile or complicated valuables. The services include loading and unloading, installations, packing and specialised handling.",
     "category": "Packing & Specialty",
@@ -127,6 +141,7 @@
   },
   {
     "id": "faq-15",
+    "pageRoute": "/faqs",
     "question": "What should I do when planning to relocate my piano?",
     "answer": "When planning on moving a piano, ensure to get professional moving services in Canada that can help with manpower and safely move it to its destination.",
     "category": "Packing & Specialty",
@@ -136,6 +151,7 @@
   },
   {
     "id": "faq-16",
+    "pageRoute": "/faqs",
     "question": "Are professional movers insured to handle art and antiques?",
     "answer": "Yes, professional movers are insured to handle art and antiques; their insurance covers damage to valuables, theft and loss of valuables, coverage of liability of the client and the movers.",
     "category": "Insurance & Safety",
@@ -145,6 +161,7 @@
   },
   {
     "id": "faq-17",
+    "pageRoute": "/faqs",
     "question": "What should I consider when planning a commercial relocation?",
     "answer": "When planning on making a commercial relocation, create an inventory of the valuables, ensure that the valuables are clean, strategically plan the day of relocation, get high-quality moving essentials and hire professional movers who can make the job easier for you by handling the entire relocation operation.",
     "category": "Services & Fleet",
@@ -154,6 +171,7 @@
   },
   {
     "id": "faq-18",
+    "pageRoute": "/faqs",
     "question": "What types of packing materials should I get when planning to move?",
     "answer": "When planning on relocating, get high-quality cardboard and containers, packing papers, bubble wraps, cover blankets and cellotape markers. These materials can be purchased from professional movers in Canada.",
     "category": "Packing & Specialty",
@@ -163,6 +181,7 @@
   },
   {
     "id": "faq-19",
+    "pageRoute": "/faqs",
     "question": "What's the best way to provide cushioning for my mirror?",
     "answer": "When planning on moving a mirror, apply painters tape in an “X” form, secure the corners, protect the corners, apply the first wrapping layer and then apply cushioning, apply a cardboard of the exact size of the mirror at the back and the front and then seal it with tape.",
     "category": "Packing & Specialty",
@@ -172,11 +191,2592 @@
   },
   {
     "id": "faq-20",
+    "pageRoute": "/faqs",
     "question": "What should I do when planning on relocating heavy items?",
     "answer": "When planning on moving heavy items, firstly, strategically plan how the item is going to be moved out. It is possible to disassemble the item, pack it in firm boxes, or you can also hire professional movers to help you handle the heavy lifting and the disassembling.",
     "category": "Packing & Specialty",
     "order": 20,
     "published": true,
     "updatedAt": "2026-12-07T12:00:54.351682+00:00"
+  },
+  {
+    "id": "faq-home-01",
+    "pageRoute": "/",
+    "question": "Which is the best for house removal?",
+    "answer": "Our experts will suggest the best days based on the weather conditions, road traffic and peak hours.",
+    "category": "Homepage",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-02",
+    "pageRoute": "/",
+    "question": "Can you help me with complete moving solutions?",
+    "answer": "Our moving services are excellent and customized. From using premium packing materials to using reliable trucks, we are your one-stop solution.",
+    "category": "Homepage",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-03",
+    "pageRoute": "/",
+    "question": "Do you offer moving insurance?",
+    "answer": "For the safety of your items, we offer moving insurance to cover any risk of damage done by us.",
+    "category": "Homepage",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-04",
+    "pageRoute": "/",
+    "question": "When should I book a moving company?",
+    "answer": "The ideal time to book is at least 2 to 4 weeks in advance. However, we also offer you last-minute booking services.",
+    "category": "Homepage",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-05",
+    "pageRoute": "/",
+    "question": "Are there any extra fees?",
+    "answer": "At Green Apple Movers Ltd, we keep our charges transparent without any hidden costs. To know more, contact us anytime.",
+    "category": "Homepage",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-06",
+    "pageRoute": "/",
+    "question": "Do your professionals help in packing the essentials before moving to a new house?",
+    "answer": "Yes, the professionals of Green Apple Movers provide packing services as well for safely moving your household items to a new place. We indulge in using high-quality and specialised materials with the aim of securing your belongings throughout the way.",
+    "category": "Homepage",
+    "order": 6,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-07",
+    "pageRoute": "/",
+    "question": "How do your professionals ensure the safety of my belongings during home relocation?",
+    "answer": "Our professional packers and movers in Regina ensure to provide you with peace of mind regarding the safety of your belongings through the comprehensive use of packing material, along with specific techniques. This can significantly help in carrying your household essentials in a safe manner.",
+    "category": "Homepage",
+    "order": 7,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-08",
+    "pageRoute": "/",
+    "question": "What is your procedure for packing and moving during home relocation?",
+    "answer": "We make sure to arrange your home relocation through a strategic and comprehensive approach, including packing and labelling each box. This can significantly help in easing the hassle of placing the appropriate belongings in a specific place. Also, loading the belongings safely, transporting them and unloading is done by our professionals to lighten your burden.",
+    "category": "Homepage",
+    "order": 8,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-09",
+    "pageRoute": "/",
+    "question": "Do you also help in carrying the artwork to a new place precisely?",
+    "answer": "Yes, our professional movers and packers are proficient enough to pack the specific artwork, such as oil paintings and sculptures, to a new place with precision. With the use of high-quality packing materials, along with specific moving techniques, the artwork has been successfully placed in your new location.",
+    "category": "Homepage",
+    "order": 9,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-10",
+    "pageRoute": "/",
+    "question": "What factors determine the cost of moving services in Regina?",
+    "answer": "There are several factors determining the cost of moving services, such as the volume and weight of the load, in an essential manner. Along with this, the specific distance between the old and new place and some additional services, such as storage solutions, determine the cost of moving services in Regina. Roughly, the cost is around $ 1,200 to $1,500 in an essential manner.",
+    "category": "Homepage",
+    "order": 10,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-11",
+    "pageRoute": "/",
+    "question": "Are long-distance moving services expensive?",
+    "answer": "Yes, long-distance moving services are generally expensive as this is one of the factors that vary the cost of moving services. However, you can opt for Green Apple Movers for affordable long-distance moving services in Regina without compromising the quality of moving services for your house or office belongings.",
+    "category": "Homepage",
+    "order": 11,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-12",
+    "pageRoute": "/",
+    "question": "Are you proficient in carrying IT equipment for office relocation services?",
+    "answer": "Yes, we have skilled and experienced packers and movers who are proficient enough to handle your IT equipment, such as servers and computers, in a precise manner. We use specialised material for placing the IT equipment with the purpose of protecting it from any kind of damage.",
+    "category": "Homepage",
+    "order": 12,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-13",
+    "pageRoute": "/",
+    "question": "Which type of packing materials are used for handling the fragile items?",
+    "answer": "We indulge in using the specialised and high-quality packing material, such as bubble wrap, with the aim of providing secure protection to the fragile items, such as glass frames.",
+    "category": "Homepage",
+    "order": 13,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-14",
+    "pageRoute": "/",
+    "question": "What is your strategy to handle heavy office furniture?",
+    "answer": "Our professional packers and movers in Regina ensure that the heavy office furniture, such as conference tables and modular desks, is disassembled in an essential manner to make them movable. Our skilled movers make sure to analyse the entry doors for an easy route to move the heavy furniture. After transporting them to your new office, they are reassembled and placed in an accurate position.",
+    "category": "Homepage",
+    "order": 14,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-15",
+    "pageRoute": "/",
+    "question": "Which items are handled carefully with white-glove services?",
+    "answer": "Fragile items such as paintings and electronics are handled in a precise manner, which is included in the white glove services, with the aim of providing them specialised care and handling throughout the transportation process. We make sure to place and reassemble your belongings in a new place with the use of white gloves.",
+    "category": "Homepage",
+    "order": 15,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-16",
+    "pageRoute": "/",
+    "question": "Do you also help in delivering new furniture to our place?",
+    "answer": "Yes, we have professional and skilled team members who help in delivering the new furniture to our place in a precise and efficient manner. Through our reliable furniture delivery services in Regina, you can rest assured regarding the handling of your new furniture during transportation.",
+    "category": "Homepage",
+    "order": 16,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-home-17",
+    "pageRoute": "/",
+    "question": "Are your professional packers and movers insured or not?",
+    "answer": "Yes, our professional packers and movers are fully insured, thus providing you with peace of mind that any kind of damage to your belongings during transportation is efficiently covered by us in an essential manner.",
+    "category": "Homepage",
+    "order": 17,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-01",
+    "pageRoute": "/about-us",
+    "question": "Who are you, and how long have you been providing moving services in Regina?",
+    "answer": "We are one of the most reputable <strong>movers in Canada</strong>. We are a locally owned and operated Regina moving company with many years of experience helping residents and businesses to move around. We guarantee a stress-free and easy transfer in and around Regina in Canada.",
+    "category": "About Us",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-02",
+    "pageRoute": "/about-us",
+    "question": "Are you licensed and insured?",
+    "answer": "Yes, we are a fully licensed and insured company. Our main aim is to protect your items during transport with cargo and liability insurance. Our professional team makes sure that you deliver your items carefully to your new place without any damage.",
+    "category": "About Us",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-03",
+    "pageRoute": "/about-us",
+    "question": "Do you cover different areas along with various types of moves?",
+    "answer": "Yes, we offer different types of moves for various areas. We handle residential moves as well as commercial office moves. Our expert team is specialised in carrying heavy and fragile items with great care. For these various moves, we serve the entire city of Regina, the surrounding areas and offer long-distance moves across Canada.",
+    "category": "About Us",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-04",
+    "pageRoute": "/about-us",
+    "question": "How do you calculate the moving cost?",
+    "answer": "The total moving cost is calculated by considering various factors, including the distance of the move from one place to another, the complexity and weight of the items and the access to the parking area in the new place. We typically use hourly rates based on the number of movers and trucks needed. For long-distance moves, it is calculated based on weight and distance.",
+    "category": "About Us",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-05",
+    "pageRoute": "/about-us",
+    "question": "Do you offer free in-home estimates?",
+    "answer": "Yes, we offer free no-obligation estimates. We can make these estimates over the phone, through email and for larger homes, it is best to calculate in-home estimates for the best results. We provide you with the most accurate quote according to the estimates.",
+    "category": "About Us",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-06",
+    "pageRoute": "/about-us",
+    "question": "Are there any hidden fees?",
+    "answer": "No. We believe in transparency. All potential charges, including stairs, long carriers and heavy items, are discussed and included in your initial quote. For any confusion related to this, you can directly call or SMS us at the number provided on our website.",
+    "category": "About Us",
+    "order": 6,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-07",
+    "pageRoute": "/about-us",
+    "question": "Do you provide a cancellation policy, and are there any charges for it?",
+    "answer": "Yes, we provide our customers with a cancellation policy. We know that plans might change sometimes. It is best to inform you about cancellation or changes to your booking at least 2 days before the move to eliminate any cancellation fees. The cancellation, which is made after that, will be charged a small amount of money according to our rules and protocols.",
+    "category": "About Us",
+    "order": 7,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-08",
+    "pageRoute": "/about-us",
+    "question": "Do you offer packing and unpacking services?",
+    "answer": "Yes, we offer full-service packing, partial packing and unpacking services also. We provide you with the professional packing of items in bubble wraps and boxes to prevent them from any damage during transit till it reaches your new home. Upon reaching your new place, you also carefully unpack your items, thus delivering the most efficient service to you without any headache.",
+    "category": "About Us",
+    "order": 8,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-09",
+    "pageRoute": "/about-us",
+    "question": "What happens if something gets damaged?",
+    "answer": "We take extreme care of your items, but if by any chance any of your items get damaged, we have a clear claims process for it. We provide standard and sometimes more comprehensive valuation coverage.",
+    "category": "About Us",
+    "order": 9,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-10",
+    "pageRoute": "/about-us",
+    "question": "Are you able to move heavy or fragile items?",
+    "answer": "Yes, our expert movers are experts at transporting heavy or fragile items safely. This is made possible by our specialised techniques of packing these items in bubble wrap, foam and custom crates and using specialised equipment like dollies for transporting heavy items. Our mission is to treat customers’ belongings with utmost care and respect. Our professional <strong>movers in Canada</strong> ensure that your items are protected properly to prevent them from any damage during transit.",
+    "category": "About Us",
+    "order": 10,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-11",
+    "pageRoute": "/about-us",
+    "question": "What are your procedures for moving during the winter months in Regina?",
+    "answer": "We are seasoned Saskatchewan professionals. We are properly experienced in providing the most optimal services, no matter whether it is summer or winter. Our team is always ready to tackle the extreme winters in Regina. To ensure safe winter transport, we make use of enclosed trucks, take special care with electronics that are sensitive to cold and keep all walkways clear.",
+    "category": "About Us",
+    "order": 11,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-about-us-12",
+    "pageRoute": "/about-us",
+    "question": "Why should I pick your team?",
+    "answer": "We are known for our skilled, professional team, straightforward pricing and our commitment to making your moving process as stress-free as possible in Regina. We do our best to make ourselves the most trusted and recommended <a href=\"/\"><strong>moving company in Regina</strong></a>.",
+    "category": "About Us",
+    "order": 12,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-antique-and-art-moving-01",
+    "pageRoute": "/antique-and-art-moving",
+    "question": "How do you protect delicate oil paintings and framed fine art during transit?",
+    "answer": "<p>We use acid-free glassine paper directly against the artwork surface, followed by multi-layer shock-absorbing foam, corner protectors, and custom-sized heavy corrugated art boxes or wooden crates to prevent canvas punctures, frame scuffs, and vibration damage.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-antique-and-art-moving-02",
+    "pageRoute": "/antique-and-art-moving",
+    "question": "Do you build custom wooden crates for fragile sculptures and antiques?",
+    "answer": "<p>Yes. For high-value sculptures, delicate marble tops, crystal chandeliers, and priceless antiques, we design and build bespoke wooden crates lined with dense cushioning tailored precisely to the object’s dimensions.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-antique-and-art-moving-03",
+    "pageRoute": "/antique-and-art-moving",
+    "question": "Can you move century-old armoires and heirloom furniture through tight stairwells?",
+    "answer": "<p>Yes. Our specialized antique handlers are trained in careful disassembly, protective edge wrapping, and precision rigging techniques to maneuver heavy, delicate vintage pieces safely without risking architectural trim or delicate woodwork.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-antique-and-art-moving-04",
+    "pageRoute": "/antique-and-art-moving",
+    "question": "Is high-value artwork and antique furniture fully insured during relocation?",
+    "answer": "<p>Yes, Green Apple Movers Ltd. covers every move with comprehensive transit and liability insurance. We can also provide documented declared-value coverage options for rare or museum-grade collections.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-antique-and-art-moving-05",
+    "pageRoute": "/antique-and-art-moving",
+    "question": "Do you provide climate-safe packing and temperature-conscious handling in Regina?",
+    "answer": "<p>Yes, Saskatchewan winters and fluctuating temperatures can affect antique wood joinery and canvas tension. We utilize climate-safe wrapping materials and carefully planned direct transport to minimize thermal exposure.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-appliances-moving-01",
+    "pageRoute": "/appliances-moving",
+    "question": "Which major household appliances do you move in Regina?",
+    "answer": "<p>We move all major residential and light-commercial appliances, including French-door and standard refrigerators, chest and upright freezers, washers, dryers, electric stoves, ovens, dishwashers, and wine coolers.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-appliances-moving-02",
+    "pageRoute": "/appliances-moving",
+    "question": "Do you assist with appliance disconnection and reconnection?",
+    "answer": "<p>We can help with basic appliance disconnects and reconnects (such as unplugging electrical cords and disconnecting standard washing machine hoses) by prior arrangement. For complex plumbing or gas line connections, we recommend having a certified trade professional inspect the lines.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-appliances-moving-03",
+    "pageRoute": "/appliances-moving",
+    "question": "How do you prevent dents, scratches, and damage to flooring?",
+    "answer": "<p>We use specialized heavy-duty appliance dollies equipped with non-marking rubber wheels, thick padded moving blankets, and neoprene floor runners. This protects hardwood, luxury vinyl, laminate, and tile floors from heavy weight points and scuffing.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-appliances-moving-04",
+    "pageRoute": "/appliances-moving",
+    "question": "Should refrigerators and freezers be defrosted prior to moving?",
+    "answer": "<p>Yes, we recommend completely emptying, unplugging, and defrosting refrigerators and freezers at least 24 hours prior to moving day to prevent interior condensation, water leakage, and mildew during transport.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-appliances-moving-05",
+    "pageRoute": "/appliances-moving",
+    "question": "Can your team maneuver heavy appliances through tight basement staircases?",
+    "answer": "<p>Yes, our experienced movers are trained in handling awkward and heavy items through tight stairways and narrow doorways. We carefully measure openings beforehand and can remove doors or handles when necessary to achieve safe clearance.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-business-factory-move-01",
+    "pageRoute": "/business-factory-move",
+    "question": "How do you handle heavy industrial machinery and production lines safely?",
+    "answer": "<p>We deploy certified industrial riggers, specialized hydraulic jacks, heavy machinery skates, forklifts, and crane services when required. Every production unit is catalogued, mechanically disconnected, secured in custom crating, and transported using heavy-duty air-ride transport trucks.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-business-factory-move-02",
+    "pageRoute": "/business-factory-move",
+    "question": "Can you relocate warehouse racking systems and pallet shelving?",
+    "answer": "<p>Yes. Our trained factory moving team can safely disassemble industrial pallet racks, cantilever racking, shelving units, and mezzanine systems, label all hardware, transport them, and anchor them securely at your new Regina warehouse.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-business-factory-move-03",
+    "pageRoute": "/business-factory-move",
+    "question": "Do you conduct an on-site facility risk assessment before the move begins?",
+    "answer": "<p>Yes. Factory moves always begin with an exhaustive on-site assessment. We inspect floor load capacities, door clearances, dock heights, electrical and pneumatic disconnections, and hazardous material compliance to ensure zero safety incidents.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-business-factory-move-04",
+    "pageRoute": "/business-factory-move",
+    "question": "Do you move precision calibration tools and sensitive factory electronics?",
+    "answer": "<p>Yes. Sensitive electronic components, robotics controllers, CNC machine control modules, and precision tools are individually protected with anti-static packaging, moisture barriers, and custom wooden crating to ensure exact recalibration after transit.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-business-factory-move-05",
+    "pageRoute": "/business-factory-move",
+    "question": "Are your industrial moving crews licensed and covered by commercial insurance?",
+    "answer": "<p>Yes, Green Apple Movers Ltd is fully licensed, WCB-covered, and insured with high-limit commercial general liability and specialized industrial cargo coverage for equipment in transit and during handling.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-business-factory-move-06",
+    "pageRoute": "/business-factory-move",
+    "question": "Do you provide a survey of the factory before moving, and is it binding?",
+    "answer": "<p>Yes, before moving your factory goods, our business moving company provides a 100% free survey both via video call and a physical visit to your destination. Our survey officer determines the volume of your goods, packing requirements, and vehicle access. The quotation we provide after the survey is locked and binding, with no hidden charges on moving day.</p>",
+    "category": "Service",
+    "order": 6,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-business-factory-move-07",
+    "pageRoute": "/business-factory-move",
+    "question": "How many days in advance should I book an industrial mover in Regina?",
+    "answer": "<p>Three to five days in advance is sufficient for local moving, but for moving out of the region, our professionals recommend at least one week in advance to avoid any inconvenience, especially in the peak season.</p>",
+    "category": "Service",
+    "order": 7,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-business-factory-move-08",
+    "pageRoute": "/business-factory-move",
+    "question": "Do you provide transit insurance for factory moving?",
+    "answer": "<p>Yes, for all intercity moves, our company offers transit insurance, as it covers your factory goods against unforeseen highway risks or weather damage over long distances.</p>",
+    "category": "Service",
+    "order": 8,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-business-factory-move-09",
+    "pageRoute": "/business-factory-move",
+    "question": "Do you provide temporary storage to store my factory goods?",
+    "answer": "<p>We have a warehouse facility to store your factory items, whether you need storage for a few days or for a long-term period. You can search for professional movers near me if you want storage near your destination.</p>",
+    "category": "Service",
+    "order": 9,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-commercial-moving-01",
+    "pageRoute": "/commercial-moving",
+    "question": "How do you minimize business downtime during a commercial relocation in Regina?",
+    "answer": "<p>We coordinate flexible moving schedules including after-hours and weekend relocations. By pre-labelling workstations, disconnecting and reconnecting IT infrastructure in phases, and deploying dedicated move coordinators, your staff can finish work Friday and resume business smoothly on Monday.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-commercial-moving-02",
+    "pageRoute": "/commercial-moving",
+    "question": "Can you relocate sensitive IT servers, workstations, and office electronics safely?",
+    "answer": "<p>Yes. Our commercial movers use anti-static bubble wrap, secure padded server bins, custom electronics crates, and dedicated tech transport carts to safeguard high-value servers, monitors, computers, and telecom gear.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-commercial-moving-03",
+    "pageRoute": "/commercial-moving",
+    "question": "Are your commercial movers licensed, bonded, and insured in Saskatchewan?",
+    "answer": "<p>Yes, Green Apple Movers Ltd is fully licensed, WCB-covered, and comprehensively insured with commercial general liability and cargo transit protection. We routinely provide Certificates of Insurance (COI) to building managers and commercial landlords.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-commercial-moving-04",
+    "pageRoute": "/commercial-moving",
+    "question": "Do you handle office furniture disassembly, cubicle reconfiguration, and setup?",
+    "answer": "<p>Absolutely. Our crew has specialized tools and experience disassembling and reassembling modular workstations, cubicles, executive desks, conference tables, and filing systems to fit your new office layout precisely.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-commercial-moving-05",
+    "pageRoute": "/commercial-moving",
+    "question": "How early should our company schedule an on-site commercial moving assessment?",
+    "answer": "<p>We recommend booking an on-site walk-through 2 to 6 weeks before your scheduled move date. This allows our commercial logistics specialists to review elevator access, loading dock reservations, municipal parking permits, and equipment inventory.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-condo-and-apartment-moving-01",
+    "pageRoute": "/condo-and-apartment-moving",
+    "question": "How do you handle elevator bookings and building move-in windows?",
+    "answer": "<p>We work directly with your schedule to match your condominium’s reserved elevator time. Simply let us know your approved moving hours and elevator reservation slot, and our crew will arrive punctually with the right equipment to complete the move smoothly within your designated window.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-condo-and-apartment-moving-02",
+    "pageRoute": "/condo-and-apartment-moving",
+    "question": "What happens if large furniture pieces cannot fit into the elevator?",
+    "answer": "<p>If oversized items like large sectionals, king mattresses, or tall armoires do not fit into the service elevator, our team is trained in specialized stair-carry techniques. When feasible, we can also carefully disassemble pieces to ensure safe transit through tight stairwells and doorways without scuffing walls.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-condo-and-apartment-moving-03",
+    "pageRoute": "/condo-and-apartment-moving",
+    "question": "Do you provide insurance certificates (COI) for condo property management?",
+    "answer": "<p>Yes, Green Apple Movers is fully licensed, insured, and WCB compliant. If your condo board or building manager requires a Certificate of Insurance (COI) prior to moving day, let us know and our office will provide the documentation promptly.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-condo-and-apartment-moving-04",
+    "pageRoute": "/condo-and-apartment-moving",
+    "question": "How do you protect building hallways, doors, and elevator interiors?",
+    "answer": "<p>We prioritize building protection by using thick padded moving blankets, durable floor runners, door jamb protectors, and corner guards to safeguard both your personal belongings and your condominium’s common areas from accidental marks or scratches.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-condo-and-apartment-moving-05",
+    "pageRoute": "/condo-and-apartment-moving",
+    "question": "Can you accommodate evening or weekend apartment moves in Regina?",
+    "answer": "<p>Yes, we offer flexible scheduling including weekends and evening moves, tailored to your building’s moving bylaws and our availability. We recommend booking in advance to secure your preferred date and time.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-cross-country-moving-01",
+    "pageRoute": "/cross-country-moving",
+    "question": "How long does a cross-country move across Canada usually take from Regina?",
+    "answer": "<p>Transit times typically range from 3 to 10 business days depending on destination distance (e.g. 2–4 days to Alberta/BC, 4–7 days to Ontario/Quebec, 7–10 days to the Atlantic provinces). We provide concrete delivery windows upfront.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-cross-country-moving-02",
+    "pageRoute": "/cross-country-moving",
+    "question": "How do you guarantee that quotes are binding with no hidden fees?",
+    "answer": "<p>We perform thorough visual inventories (in-person or video survey) before issuing an all-inclusive binding estimate. Our quote includes fuel, tolls, highway surcharges, padding, loading, and unloading with zero surprise costs.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-cross-country-moving-03",
+    "pageRoute": "/cross-country-moving",
+    "question": "What if our family arrives at our new home before the moving van?",
+    "answer": "<p>We coordinate delivery windows directly with your schedule. If you require temporary staging, we provide secure climate-controlled storage in Regina or near your new destination until you are ready for delivery.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-cross-country-moving-04",
+    "pageRoute": "/cross-country-moving",
+    "question": "Can you transport delicate electronics and fine art on cross-country trips?",
+    "answer": "<p>Yes. We utilize custom wooden crates, anti-static foam padding, shock-absorbing cargo bars, and climate-protected air-ride trucks built specifically for long Trans-Canada highway transit.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-cross-country-moving-05",
+    "pageRoute": "/cross-country-moving",
+    "question": "Is 24/7 customer support available while our shipment is in transit?",
+    "answer": "<p>Yes. All cross-country clients receive a dedicated move coordinator with direct telephone and email access, providing real-time GPS check-ins across the entire Canadian road network.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-employee-relocation-01",
+    "pageRoute": "/employee-relocation",
+    "question": "How do you coordinate with corporate HR departments and corporate relocation policies?",
+    "answer": "<p>We tailor our billing, reporting, and scope directly to your company’s HR relocation package or lump-sum allowance. We offer direct corporate invoicing, itemized receipts, and dedicated account managers to simplify corporate accounting.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-employee-relocation-02",
+    "pageRoute": "/employee-relocation",
+    "question": "Can you handle both domestic cross-Canada and international employee relocations?",
+    "answer": "<p>Yes. Whether your team members are moving within Saskatchewan, across Canada, or internationally (such as Canada to Australia, the US, or Europe), we coordinate end-to-end logistics, documentation guidance, and customs liaison.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-employee-relocation-03",
+    "pageRoute": "/employee-relocation",
+    "question": "What services are included in executive employee relocation?",
+    "answer": "<p>Executive relocation includes full-service packing and unpacking, custom crating for artwork and heirlooms, vehicle shipping, transit insurance, disassemble/reassemble, and flexible in-transit storage until the employee settles into their new home.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-employee-relocation-04",
+    "pageRoute": "/employee-relocation",
+    "question": "How do you ensure zero injury and safety compliance during employee moves?",
+    "answer": "<p>Relocating employees should never have to lift heavy furniture or risk personal injury. Our licensed, bonded, and WCB-covered moving personnel use specialized hydraulic equipment, dollies, and safety protocols to manage all physical labour safely.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-employee-relocation-05",
+    "pageRoute": "/employee-relocation",
+    "question": "Can you accommodate tight corporate start dates and last-minute hiring transfers?",
+    "answer": "<p>Yes. We understand talent acquisition deadlines. We offer priority scheduling, evening packing, and express transit options to ensure employees are settled and ready for their first day at work.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-furniture-transportation-01",
+    "pageRoute": "/furniture-transportation",
+    "question": "Do you disassemble and reassemble furniture for the move?",
+    "answer": "<p>Yes, our moving crew comes prepared with tools to disassemble beds, dining tables, large sectionals, and office desks prior to loading, and we reassemble them securely in your new home or office.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-furniture-transportation-02",
+    "pageRoute": "/furniture-transportation",
+    "question": "How is my furniture protected against scratches and scuffs during transport?",
+    "answer": "<p>Every piece of furniture is wrapped in thick, quilted moving blankets and secured with heavy-duty stretch wrap and tie-down straps inside our clean moving trucks to prevent friction and movement during transit.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-furniture-transportation-03",
+    "pageRoute": "/furniture-transportation",
+    "question": "Can you transport single items of furniture or only full house loads?",
+    "answer": "<p>We handle single-item deliveries (such as store, Marketplace, or auction purchases) as well as multi-room and entire household furniture relocations across Regina and surrounding areas.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-furniture-transportation-04",
+    "pageRoute": "/furniture-transportation",
+    "question": "What precautions do you take for delicate leather, glass, and antique furniture?",
+    "answer": "<p>Delicate surfaces receive specialized padding, bubble wrap, and rigid cardboard corner guards. Glass table tops, mirrors, and antique wood pieces are individually crated or secured with extra care to ensure safe, vibration-free travel.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-furniture-transportation-05",
+    "pageRoute": "/furniture-transportation",
+    "question": "Are my furniture pieces insured while in transit?",
+    "answer": "<p>Yes, Green Apple Movers carries comprehensive cargo and transit liability coverage so your valued furnishings are protected throughout the entire pickup, transit, and delivery process.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-house-moving-01",
+    "pageRoute": "/house-moving",
+    "question": "How can I book the moving services?",
+    "answer": "<p>You can call, email, or book your moving day through our website. We offer 24/7 assistance and moving services from Sunday to Friday. If you need reliable house-moving services in Regina, contact us for a safe and hassle-free move.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-house-moving-02",
+    "pageRoute": "/house-moving",
+    "question": "How can I ensure a professional and safe move?",
+    "answer": "<p>We provide professional and reliable moving services with real-time tracking, dedicated assistance, and personalized solutions. Our experienced movers in Regina handle every step of your move with care.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-house-moving-03",
+    "pageRoute": "/house-moving",
+    "question": "How can I calculate the moving cost?",
+    "answer": "<p>We provide free moving quotes based on factors such as distance, labour requirements, and the weight or volume of your belongings. This helps you plan your budget and choose the right house movers in Regina.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-house-moving-04",
+    "pageRoute": "/house-moving",
+    "question": "When should I book house-moving services?",
+    "answer": "<p>We recommend booking 2–4 weeks in advance to avoid last-minute issues, especially during month-end periods and the busy summer season. We also offer moving services for urgent requirements, subject to availability.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-house-moving-05",
+    "pageRoute": "/house-moving",
+    "question": "Can you help me with organized packing?",
+    "answer": "<p>Absolutely! We offer packing, unpacking, furniture assembly, and disassembly services to make your move easier and more organized.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-house-moving-06",
+    "pageRoute": "/house-moving",
+    "question": "How can I choose the best movers and packers?",
+    "answer": "<p>Check the company’s insurance coverage, experience, customer reviews, professionalism, and pricing transparency. Be cautious of unusually low quotes, as they may indicate hidden charges or potential scams.</p>",
+    "category": "Service",
+    "order": 6,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-house-moving-07",
+    "pageRoute": "/house-moving",
+    "question": "What is the correct way to pack fragile items?",
+    "answer": "<p>Use suitable packing materials, protective wrapping, and sturdy boxes to prevent damage during transit. Professional movers can help pack delicate items securely for safer transportation and unpacking.</p>",
+    "category": "Service",
+    "order": 7,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-house-moving-08",
+    "pageRoute": "/house-moving",
+    "question": "Why should I hire professional house movers if I can move on my own?",
+    "answer": "<p>Professional movers help save time, reduce physical strain, and protect your belongings through organized packing, careful handling, and appropriate insurance options. This makes your move more convenient and less stressful.</p>",
+    "category": "Service",
+    "order": 8,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-house-moving-09",
+    "pageRoute": "/house-moving",
+    "question": "What are the usual moving mistakes?",
+    "answer": "<p>Common moving mistakes include underestimating packing time, failing to declutter, leaving boxes unlabeled, packing fragile items improperly, and booking movers too late. Planning ahead can help you avoid these problems.</p>",
+    "category": "Service",
+    "order": 9,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-house-moving-10",
+    "pageRoute": "/house-moving",
+    "question": "How can I identify fraudulent moving services?",
+    "answer": "<p>Look out for movers who lack a verifiable business address, written contracts, genuine customer reviews, or transparent pricing. Be cautious of unrealistic low quotes, pressure to pay in full upfront, and demands for cash without proper documentation.</p>",
+    "category": "Service",
+    "order": 10,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-installation-and-removal-of-furniture-01",
+    "pageRoute": "/installation-and-removal-of-furniture",
+    "question": "Do you offer same-day furniture removal services in Regina?",
+    "answer": "<p>Yes! We understand that moving timelines and tenant handovers can be urgent. Green Apple Movers Ltd offers fast same-day and next-day furniture removal and disposal across Regina and surrounding communities.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-installation-and-removal-of-furniture-02",
+    "pageRoute": "/installation-and-removal-of-furniture",
+    "question": "Can you assemble flat-pack furniture like IKEA, Wayfair, or commercial workstations?",
+    "answer": "<p>Yes. Our trained technicians carry power tools, hex keys, and hardware to professionally assemble beds, wardrobes, desks, dining sets, modular shelving, and office cubicles quickly and securely.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-installation-and-removal-of-furniture-03",
+    "pageRoute": "/installation-and-removal-of-furniture",
+    "question": "How do you dispose of old sofas, mattresses, and unwanted furniture?",
+    "answer": "<p>We practice eco-friendly disposal. Items in usable condition are donated to local Regina charities and non-profit organizations. Non-reusable materials like metal frames and scrap wood are delivered to certified recycling facilities.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-installation-and-removal-of-furniture-04",
+    "pageRoute": "/installation-and-removal-of-furniture",
+    "question": "Can you remove furniture from high-rise apartments or basement suites with narrow stairwells?",
+    "answer": "<p>Yes. Our experienced crew knows how to safely navigate tight staircases, basement angles, and elevators without scuffing walls or damaging door trims. If needed, we disassemble large pieces before removal.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-installation-and-removal-of-furniture-05",
+    "pageRoute": "/installation-and-removal-of-furniture",
+    "question": "Are there hidden dumping or tipping fees added to the removal quote?",
+    "answer": "<p>No. We provide clear, upfront quotes that cover labour, truck transit, loading, and disposal/donation facility fees so there are no surprise costs.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-interprovincial-moving-01",
+    "pageRoute": "/interprovincial-moving",
+    "question": "Which Canadian provinces do you regularly relocate families and businesses to?",
+    "answer": "<p>We maintain weekly scheduled routes connecting Regina and Saskatchewan to Alberta (Calgary, Edmonton), British Columbia (Vancouver, Victoria, Okanagan), Manitoba (Winnipeg), Ontario (Toronto, Ottawa), and across the Prairie and Atlantic provinces.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-interprovincial-moving-02",
+    "pageRoute": "/interprovincial-moving",
+    "question": "How does an interprovincial moving quote work?",
+    "answer": "<p>We perform a detailed virtual or in-person inventory assessment. Based on weight, cubic volume, and route mileage, we provide a guaranteed, itemized price quote detailing packing, fuel, insurance, and delivery timelines.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-interprovincial-moving-03",
+    "pageRoute": "/interprovincial-moving",
+    "question": "Can you transport my personal vehicle or boat along with household furniture?",
+    "answer": "<p>Yes. We provide coordinated multi-modal transport including vehicle hauling, trailer transport, and specialized crating for motorcycles and leisure equipment across provincial lines.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-interprovincial-moving-04",
+    "pageRoute": "/interprovincial-moving",
+    "question": "How are items protected during long interprovincial winter highway drives?",
+    "answer": "<p>We use commercial thermal blankets, moisture-resistant shrink wrapping, corner edge protectors, and air-ride enclosed trucks built to protect sensitive finishes and electronics against severe Canadian winter weather.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-interprovincial-moving-05",
+    "pageRoute": "/interprovincial-moving",
+    "question": "What if I need delayed delivery due to closing date differences between provinces?",
+    "answer": "<p>We provide flexible in-transit storage. Your shipment can be held securely in our monitored storage facility until you take possession of your new home in your destination province.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-it-and-computer-equipment-moving-01",
+    "pageRoute": "/it-and-computer-equipment-moving",
+    "question": "How do you safeguard sensitive hard drives, SSDs, and server hardware against data loss?",
+    "answer": "<p>We utilize specialized ESD anti-static wrapping, shock-absorbing high-density foam padding, and temperature-controlled air-ride suspension trucks to cushion delicate electronic drives and motherboard circuits against transit vibration and static discharge.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-it-and-computer-equipment-moving-02",
+    "pageRoute": "/it-and-computer-equipment-moving",
+    "question": "Can you relocate entire server racks without unmounting every single unit?",
+    "answer": "<p>Depending on rack structural ratings and elevator/door dimensions, we can transport loaded server racks using heavy-duty specialized server lifts and security straps. When depopulation is recommended by your IT team, each server blade and drive tray is individually anti-static wrapped, numbered, and tagged.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-it-and-computer-equipment-moving-03",
+    "pageRoute": "/it-and-computer-equipment-moving",
+    "question": "How do you keep multiple computer workstation cables and accessories organized?",
+    "answer": "<p>We employ workstation tech-tote bags and individual labelled cable management kits for every employee. Keyboard, mouse, docking station, monitor power cords, and display cables stay together with their designated monitors and PC units.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-it-and-computer-equipment-moving-04",
+    "pageRoute": "/it-and-computer-equipment-moving",
+    "question": "Can IT equipment moving be completed overnight or over the weekend?",
+    "answer": "<p>Yes. Over 90% of our tech relocations are executed during Friday evenings, Saturdays, or Sunday mornings to ensure your systems are powered down, safely relocated, and staged for reconnection before staff arrive on Monday.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-it-and-computer-equipment-moving-05",
+    "pageRoute": "/it-and-computer-equipment-moving",
+    "question": "Are your IT equipment movers insured for high-value technology and servers?",
+    "answer": "<p>Yes. Green Apple Movers Ltd carries comprehensive commercial transit cargo insurance and commercial general liability specifically covering electronic components, enterprise servers, and IT equipment.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-junk-removal-01",
+    "pageRoute": "/junk-removal",
+    "question": "What kinds of items do you take for residential junk removal in Regina?",
+    "answer": "<p>We accept a wide variety of household items including old furniture (couches, mattresses, dressers), broken appliances, renovation debris, yard waste, electronics, boxes, and general garage clutter.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-junk-removal-02",
+    "pageRoute": "/junk-removal",
+    "question": "Are your junk removal and disposal methods environmentally friendly?",
+    "answer": "<p>Yes. We strictly follow Saskatchewan environmental standards. We sort reusable items for donation, recycle salvageable metals and electronics, and only deposit non-recyclable refuse at legally certified municipal dumping facilities.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-junk-removal-03",
+    "pageRoute": "/junk-removal",
+    "question": "How is junk removal pricing calculated?",
+    "answer": "<p>Our pricing is completely upfront and transparent with no hidden fees. Rates are primarily based on the volume of space your items occupy in our clean removal trucks, as well as the weight of heavy debris.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-junk-removal-04",
+    "pageRoute": "/junk-removal",
+    "question": "Do I need to carry heavy junk to the curb before you arrive?",
+    "answer": "<p>No! Our full-service junk removal team does all the heavy lifting, loading, and sweeping up directly from your basement, attic, backyard, or garage. You simply point to what goes.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-junk-removal-05",
+    "pageRoute": "/junk-removal",
+    "question": "Can you provide same-day or weekend junk removal in Regina?",
+    "answer": "<p>Yes, subject to scheduling availability, we offer flexible same-day, evening, and weekend clean-out appointments to accommodate your busy moving or renovation schedule.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-long-distance-moving-and-packing-01",
+    "pageRoute": "/long-distance-moving-and-packing",
+    "question": "How are long-distance moving costs calculated at Green Apple Movers?",
+    "answer": "<p>We base our transparent quotations on total inventory volume/weight, distance, and chosen packing options. Unlike other movers, we provide guaranteed upfront pricing with zero hidden surcharges for fuel, stairs, or long carry.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-long-distance-moving-and-packing-02",
+    "pageRoute": "/long-distance-moving-and-packing",
+    "question": "Will my belongings be transferred between multiple trucks along the way?",
+    "answer": "<p>Whenever possible, we provide direct, dedicated truck delivery where your goods are loaded onto a single vehicle and driven directly to your new home by our vetted team, minimizing handling and transit risk.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-long-distance-moving-and-packing-03",
+    "pageRoute": "/long-distance-moving-and-packing",
+    "question": "Can I track the status of the moving truck during highway transit?",
+    "answer": "<p>Yes. All our long-distance vehicles are GPS-monitored. Your dedicated move manager provides regular transit updates and confirms exact delivery windows as the truck approaches your destination.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-long-distance-moving-and-packing-04",
+    "pageRoute": "/long-distance-moving-and-packing",
+    "question": "What happens if my new home is not ready on delivery day?",
+    "answer": "<p>We offer integrated short-term and long-term secure, climate-controlled storage solutions. We safely hold your packed items in our Regina or partner destination facilities until your new home is ready.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-long-distance-moving-and-packing-05",
+    "pageRoute": "/long-distance-moving-and-packing",
+    "question": "How do you protect valuable and fragile furniture for thousands of kilometers?",
+    "answer": "<p>We use multi-layer quilted furniture padding, heavy shrink wrap, custom electronics crates, and heavy-duty corrugated cartons. Items in the cargo bay are strapped securely to prevent movement on highway transit.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-long-distance-moving-and-packing-06",
+    "pageRoute": "/long-distance-moving-and-packing",
+    "question": "What is the exact process of getting a long-distance moving quote before actually beginning?",
+    "answer": "<p>You can simply fill out the long-distance moving quote form on our website to get an estimated cost before actually moving. Make sure to fill in all the necessary details asked in the form section to get an accurate quote.</p>",
+    "category": "Service",
+    "order": 6,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-long-distance-moving-and-packing-07",
+    "pageRoute": "/long-distance-moving-and-packing",
+    "question": "In which places do you provide long-distance moving services?",
+    "answer": "<p>We provide our long-distance moving services in Alberta, British Columbia, Ontario, Manitoba and across Canada to make your relocations smooth.</p>",
+    "category": "Service",
+    "order": 7,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-long-distance-moving-and-packing-08",
+    "pageRoute": "/long-distance-moving-and-packing",
+    "question": "How long does the Regina to Vancouver moving process take?",
+    "answer": "<p>Regina to Vancouver moves can take approximately 2 to 7 days if long-distance movers in Regina help are considered in terms of packing, moving and transporting the items.</p>",
+    "category": "Service",
+    "order": 8,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-long-distance-moving-and-packing-09",
+    "pageRoute": "/long-distance-moving-and-packing",
+    "question": "Is packing service included in long-distance moving services or not?",
+    "answer": "<p>You need to opt for packaging services separately to include them in your long-distance move, protecting your valuables from damage.</p>",
+    "category": "Service",
+    "order": 9,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-manpower-only-01",
+    "pageRoute": "/manpower-only",
+    "question": "What types of tasks can your manpower-only movers help with?",
+    "answer": "<p>Our trained crew can help with heavy lifting, loading and unloading rental trucks (such as U-Haul, Penske, or Budget), moving containers (like PODS or BigSteelBox), rearranging heavy furniture within your home, staging rooms, or moving items into storage units.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-manpower-only-02",
+    "pageRoute": "/manpower-only",
+    "question": "Do your movers bring moving tools and equipment for labor-only jobs?",
+    "answer": "<p>Yes, our team arrives equipped with essential moving tools including heavy-duty dollies, lifting straps, floor runners, and hand tools to help disassemble or assemble standard furniture pieces safely.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-manpower-only-03",
+    "pageRoute": "/manpower-only",
+    "question": "Is there a minimum hourly booking for manpower-only services?",
+    "answer": "<p>Yes, labor-only services typically have a standard 2-hour minimum booking. After the minimum period, billing is calculated transparently based on the actual time required to finish your move.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-manpower-only-04",
+    "pageRoute": "/manpower-only",
+    "question": "Can I hire your team just to move one or two heavy items?",
+    "answer": "<p>Absolutely. Whether you need help moving a bulky sectional upstairs, shifting a heavy refrigerator, or moving a heavy cabinet across rooms, our skilled movers are available for small, single-item heavy lifting jobs.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-manpower-only-05",
+    "pageRoute": "/manpower-only",
+    "question": "How far in advance should I book moving labor in Regina?",
+    "answer": "<p>While we recommend booking 1 to 2 weeks in advance—especially for weekend dates and month-ends—we also do our best to accommodate short-notice and same-day requests whenever our schedule permits.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-manpower-only-06",
+    "pageRoute": "/manpower-only",
+    "question": "Can I hire your manpower moving services only for disassembling or assembling furniture?",
+    "answer": "<p>Yes, you can book our manpower to handle heavy furniture to avoid any damage, as our crew is experienced in handling your furniture with optimum care.</p>",
+    "category": "Service",
+    "order": 6,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-manpower-only-07",
+    "pageRoute": "/manpower-only",
+    "question": "In which cities do you supply your manpower only for moving services?",
+    "answer": "<p>You can book our manpower for moving throughout the Regina and Saskatchewan region, and you can hire our crew for the whole moving process or only for one service.</p>",
+    "category": "Service",
+    "order": 7,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-manpower-only-08",
+    "pageRoute": "/manpower-only",
+    "question": "What happens if something gets damaged at the time of moving by your labour?",
+    "answer": "<p>Our company provides insurance coverage if anything is broken during the move because our primary goal is to provide customer satisfaction.</p>",
+    "category": "Service",
+    "order": 8,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-manpower-only-09",
+    "pageRoute": "/manpower-only",
+    "question": "Can your movers move anything?",
+    "answer": "<p>For safety reasons, our mover crew is not allowed to move hazardous items and perishable food.</p>",
+    "category": "Service",
+    "order": 9,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-abbey-01",
+    "pageRoute": "/movers-in-abbey",
+    "question": "How do professional movers prepare the quote?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">Professionals ensure to thoroughly calculate the exact volume and weight of your belongings, along with the distance that needs to be covered, for preparing the quote.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-abbey-02",
+    "pageRoute": "/movers-in-abbey",
+    "question": "Should I clear my cupboards before moving?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">Yes, clearing all your kitchen items or books from the cupboards is necessary before making a move. This can significantly reduce the actual weight of cupboards, making it easy for the professionals to carry and load them safely into the moving truck.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-abbey-03",
+    "pageRoute": "/movers-in-abbey",
+    "question": "What should I do with the items that I no longer need in my new place?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">During the sorting of your items before the moving process, you can donate the items that are damaged and are no longer needed in your new place.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-abbey-04",
+    "pageRoute": "/movers-in-abbey",
+    "question": "What should I do during the actual moving day?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">During the actual moving day, make sure to supervise the movers regarding each packed box. Along with this, be present there to answer your mover’s questions regarding your belongings for a stress-free moving day.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-aberdeen-01",
+    "pageRoute": "/movers-in-aberdeen",
+    "question": "How does your team ensure safety during relocation?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Your belongings are protected by our team, which uses comprehensive packaging materials and modern techniques to ensure they are carried safely.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-aberdeen-02",
+    "pageRoute": "/movers-in-aberdeen",
+    "question": "What will be the packing procedure during the relocation process?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">During the process of relocation, we arrange all the things with a strategic approach which can help to place your belongings safely.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-aberdeen-03",
+    "pageRoute": "/movers-in-aberdeen",
+    "question": "How can you move the heavy furniture?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Our trained team can move the heavy furniture safely using modern equipment and techniques.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-aberdeen-04",
+    "pageRoute": "/movers-in-aberdeen",
+    "question": "How would you provide commercial moving services?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">The professionals of our company provide the office moving services according to your schedule preference with minimal disruptions in business activities.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-abernethy-01",
+    "pageRoute": "/movers-in-abernethy",
+    "question": "What is included in the price?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Our standard pricing includes trained movers, a moving truck, furniture protection and loading/unloading.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-abernethy-02",
+    "pageRoute": "/movers-in-abernethy",
+    "question": "Can you move heavy items like pianos?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Yes, our trained team is an expert in handling heavy, delicate and speciality items securely.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-abernethy-03",
+    "pageRoute": "/movers-in-abernethy",
+    "question": "Are there hidden fees?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">No, we offer only transparent binding quotes so you know the real price before the move begins.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-air-ronge-01",
+    "pageRoute": "/movers-in-air-ronge",
+    "question": "What is included in the long-distance moving services?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">The long-distance moving services are inclusive of providing transportation, packing and packing team, installation and decluttering services</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-air-ronge-02",
+    "pageRoute": "/movers-in-air-ronge",
+    "question": "Are the long-distance moving services insured?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Professional movers are insured so that the items are safeguarded in case of any accidents or damage.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-air-ronge-03",
+    "pageRoute": "/movers-in-air-ronge",
+    "question": "How much do long-distance moving services cost?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">The cost of a long-distance move is dependent on the distance, the volume of the items and the add-on services.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-air-ronge-04",
+    "pageRoute": "/movers-in-air-ronge",
+    "question": "How many days does the long-distance move take?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Long-distance moves usually take around 7 to 12 days, which is highly dependent on the distance and the season.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-air-ronge-05",
+    "pageRoute": "/movers-in-air-ronge",
+    "question": "What is the guarantee that my items are safe during transportation?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">You can be assured regarding the safety of your items because we provide live updates of the drivers, the vehicle has GPS tracking and our services are insured so that your items are safeguarded against any accidents, damage or theft.</p>",
+    "category": "Location",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-alameda-01",
+    "pageRoute": "/movers-in-alameda",
+    "question": "How much do movers cost in Alameda?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Costs vary based on the size of the move, distance and services required. Local moves are typically charged by the hour, while long-distance moves are based on weight/volume. Request a free transparent quote today.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-alameda-02",
+    "pageRoute": "/movers-in-alameda",
+    "question": "Do I need to pack my belongings myself?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">No. We offer full-service packing, fragile-only packing, or you can do it yourself. We provide all materials necessary for packing if you need them.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-alameda-03",
+    "pageRoute": "/movers-in-alameda",
+    "question": "How far in advance should I book my move?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">We recommend booking at least two to four weeks in advance to secure your preferred date, especially during peak season.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-albertville-01",
+    "pageRoute": "/movers-in-albertville",
+    "question": "Can complex furniture also be moved carefully by professionals?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Yes, from packing to loading the complex furniture, each step is done with a specific moving strategy, along with the use of moving dollies and straps for precise handling.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-albertville-02",
+    "pageRoute": "/movers-in-albertville",
+    "question": "Is it necessary that the packing be done by professionals only?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">No, it largely depends on the specific moving service you are willing to opt for. Usually, professionals provide packing, loading and unpacking, all in one under full service. However, choosing self-service would allow you to pack and load your items on your own.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-albertville-03",
+    "pageRoute": "/movers-in-albertville",
+    "question": "What is done in a pre-move survey before the experts take action?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Pre-move survey includes a thorough analysis of your home or office, from where you are going to shift. The experts thoroughly analyse the doorways and stairs to get an idea of the movement of your items.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-albertville-04",
+    "pageRoute": "/movers-in-albertville",
+    "question": "Can I pack the items before the movers arrive, or not?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Yes, to save time and speed up your moving process, you can start packing and even label the boxes for a smooth moving process.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-alice-beach-01",
+    "pageRoute": "/movers-in-alice-beach",
+    "question": "How do I know that the movers are professional for the relocation process?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">The movers preferring the in-house survey before the moving process, or who have been registered legally, are the traits demonstrating the professionalism of the best movers.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-alice-beach-02",
+    "pageRoute": "/movers-in-alice-beach",
+    "question": "How to identify that the new moving company is actually genuine?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">You can check their physical office address, along with their legal registration, to identify whether they are genuine or not.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-argyle-park-englewood-01",
+    "pageRoute": "/movers-in-argyle-park-englewood",
+    "question": "Do you provide moving services for both apartments and houses in Argyle Park / Englewood?",
+    "answer": "<p>Yes, our residential services cover single-family homes, townhouses, and multi-story apartments with dedicated stair and elevator protection equipment.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-argyle-park-englewood-02",
+    "pageRoute": "/movers-in-argyle-park-englewood",
+    "question": "How can I get an accurate moving quote for my relocation?",
+    "answer": "<p>You can request a free estimate directly through our online form or call our coordinator. We provide clear, transparent pricing with zero hidden surcharges.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-argyle-park-englewood-03",
+    "pageRoute": "/movers-in-argyle-park-englewood",
+    "question": "Do you help with both packing and labeling?",
+    "answer": "<p>Yes, our team provides full packing assistance, box labeling, shrink-wrapping, and furniture blanketing to ensure an organized, stress-free move.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-belle-plaine-01",
+    "pageRoute": "/movers-in-belle-plaine",
+    "question": "What happens when an item is damaged during the move?",
+    "answer": "<p>When an item is damaged, you would have to immediately report it to the professional movers and make sure to have an inventory of the items before transformation for evidence and file a claim.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-belle-plaine-02",
+    "pageRoute": "/movers-in-belle-plaine",
+    "question": "Can professional movers also help with the installation of IT equipment?",
+    "answer": "<p>Yes, we can; we have specialised white-glove services that help with such specialised services.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-belle-plaine-03",
+    "pageRoute": "/movers-in-belle-plaine",
+    "question": "Can I get unpacking services after delivery?",
+    "answer": "<p>Yes, we offer unpacking services. We do not only stop at unloading the items, but we also help with unpacking and installations when the services are requested.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-chamberlain-01",
+    "pageRoute": "/movers-in-chamberlain",
+    "question": "How can I contribute to easing my house move?",
+    "answer": "<p>In order to ease your house move, you can pick the essentials, pack and label them with the best packaging materials. For large furniture, you can disassemble it to ease and speed up your moving process.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-chamberlain-02",
+    "pageRoute": "/movers-in-chamberlain",
+    "question": "When should I start packing my essentials?",
+    "answer": "<p>Make sure to start packing at least two to three weeks before your actual moving day so that you can enjoy a trouble-free move.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-chamberlain-03",
+    "pageRoute": "/movers-in-chamberlain",
+    "question": "Will storage units charge extra for storing my items?",
+    "answer": "<p>Storage units might allow you to pay extra; however, in order to make your doubts clear, you can engage with us directly.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-chamberlain-04",
+    "pageRoute": "/movers-in-chamberlain",
+    "question": "Are storage units of different sizes?",
+    "answer": "<p>Yes, storage units are of different sizes, which are basically chosen according to the volume of your belongings.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-fort-quappelle-01",
+    "pageRoute": "/movers-in-fort-quappelle",
+    "question": "For how much time before we have to book the services in advance?",
+    "answer": "<p>We recommend that you book the services at least 2 to 4 weeks in advance, as the advance booking helps to provide better services.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-fort-quappelle-02",
+    "pageRoute": "/movers-in-fort-quappelle",
+    "question": "What are the moving services provided by your company?",
+    "answer": "<p>Our company offers you packing services, loading and unloading services, and furniture installation services, these are common services that we provide in all kinds of services.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-fort-quappelle-03",
+    "pageRoute": "/movers-in-fort-quappelle",
+    "question": "How do the movers take care of fragile items?",
+    "answer": "<p>Movers take care of your fragile items like antique pieces or glassware very carefully, as they use special packaging material to pack them.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-fort-quappelle-04",
+    "pageRoute": "/movers-in-fort-quappelle",
+    "question": "How much time does the long-distance moving process require?",
+    "answer": "<p>Usually, it depends on the specific weather type, along with the distance that needs to be covered in an essential manner. Local moving can be done in one day, but long-distance moving can take several days.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moose-jaw-01",
+    "pageRoute": "/movers-in-moose-jaw",
+    "question": "How do you calculate moving costs in Moose Jaw?",
+    "answer": "<p>For local moves in Moose Jaw, we typically offer hourly rates. For long-distance moves, we offer a binding quote based on the size of your home, distance and extra services required.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moose-jaw-02",
+    "pageRoute": "/movers-in-moose-jaw",
+    "question": "Do you offer commercial moving services for businesses?",
+    "answer": "<p>Yes, we are experienced commercial movers in both Moosomin and Moose Jaw, catering to office relocations and business storage solutions.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moose-jaw-03",
+    "pageRoute": "/movers-in-moose-jaw",
+    "question": "Could you provide all the services I need for moving my residence?",
+    "answer": "<p>Yes, our moving company can provide you with all the services you need, whether you want a residential move or a commercial move. To pack all your belongings and load them into a truck carefully, all of this is done by our crew with optimum care.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moose-jaw-04",
+    "pageRoute": "/movers-in-moose-jaw",
+    "question": "Does your company provide a hoist to load furniture and other large items through windows?",
+    "answer": "<p>Many professional companies provide hoist service, especially to load large and heavy items through the window. You can rely on Movers in Moosomin completely once you hire Green Apple Movers for your moving day.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moose-jaw-05",
+    "pageRoute": "/movers-in-moose-jaw",
+    "question": "Do you have small moving vans because large moving trucks cannot access my home?",
+    "answer": "<p>Yes, we use shuttle services with small moving vans such as cargo vans in case trailers cannot physically reach your home.</p>",
+    "category": "Location",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moose-jaw-06",
+    "pageRoute": "/movers-in-moose-jaw",
+    "question": "Can I pack small materials on my own and leave some items for you?",
+    "answer": "<p>You can book our partial packing service, in which you can pack some of your items on your own, and our crew will pack the rest using premium quality materials.</p>",
+    "category": "Location",
+    "order": 6,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moose-jaw-07",
+    "pageRoute": "/movers-in-moose-jaw",
+    "question": "How does your company estimate moving costs?",
+    "answer": "<p>We evaluate moving charges on the basis of the distance to cover for relocation and the volume and weight of your belongings. To avoid any extra fees, make sure to explain everything prior to the booking.</p>",
+    "category": "Location",
+    "order": 7,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moose-jaw-08",
+    "pageRoute": "/movers-in-moose-jaw",
+    "question": "If I need to cancel your services, what are your cancellation policies?",
+    "answer": "<p>You can reschedule your moving date free of cost by informing us 24 hours before the moving date. However, if you want to cancel our services, you will get a refund within 14 working days, as mentioned in the agreement.</p>",
+    "category": "Location",
+    "order": 8,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moosomin-01",
+    "pageRoute": "/movers-in-moosomin",
+    "question": "Which packaging box should I use to pack my books?",
+    "answer": "<p>You can use corrugated boxes for precisely packing your books when moving to a new place.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moosomin-02",
+    "pageRoute": "/movers-in-moosomin",
+    "question": "Should I carry my essential bag with me?",
+    "answer": "<p>Yes, having an essential bag is necessary in terms of keeping important documents safe with you.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moosomin-03",
+    "pageRoute": "/movers-in-moosomin",
+    "question": "Does self-packing reduce the overall moving cost?",
+    "answer": "<p>Yes, self-packing can significantly reduce the overall moving cost, along with saving movers time and energy for carrying and loading your boxes.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moosomin-04",
+    "pageRoute": "/movers-in-moosomin",
+    "question": "Should I clean my house furniture before packing?",
+    "answer": "<p>Yes, make sure to clean your house furniture before packing with the aim of removing dust and debris, along with preventing any foul smell.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moosomin-05",
+    "pageRoute": "/movers-in-moosomin",
+    "question": "Is Green Apple Moving Company affiliated with any professional association?",
+    "answer": "<p>Yes, our company is affiliated with different professional associations, including Allied Van Lines and the Canadian Association of Movers.</p>",
+    "category": "Location",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moosomin-06",
+    "pageRoute": "/movers-in-moosomin",
+    "question": "Does your company have their own warehouses with truck facilities?",
+    "answer": "<p>Our company has their own warehouses for storage services, and trucks and equipment are available to complete the moving process with optimum care.</p>",
+    "category": "Location",
+    "order": 6,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moosomin-07",
+    "pageRoute": "/movers-in-moosomin",
+    "question": "How does your company estimate the cost of my move?",
+    "answer": "<p>If you need movers in Moosomin locally, our company bills on an hourly basis, but for long-distance moving service, the prices are based on the weight of your belongings and the distance you have to move.</p>",
+    "category": "Location",
+    "order": 7,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-moosomin-08",
+    "pageRoute": "/movers-in-moosomin",
+    "question": "What kind of transportation protection plans does your company offer?",
+    "answer": "<p>Our crew loads your stuff with full care and protection using straps in the cargo, but sometimes, no matter how well we try to protect it, accidental damage may occur during your move. Accidental damage may occur during your move; however, to cover this loss, our company provides insurance coverage.</p>",
+    "category": "Location",
+    "order": 8,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-strathmore-01",
+    "pageRoute": "/movers-in-strathmore",
+    "question": "Why should I hire professionals for relocation to Strathmore?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">You should hire professionals for relocation for complete and reliable services, including the safety of your belongings.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-strathmore-02",
+    "pageRoute": "/movers-in-strathmore",
+    "question": "Can professionals also provide packing and unpacking services?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Yes, professionals will provide you with full packing and unpacking services.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-weyburn-01",
+    "pageRoute": "/movers-in-weyburn",
+    "question": "Are there items that are not within the moving company's insurance?",
+    "answer": "<p>There are some items that are not within the professional movers’ insurance, such as perishable goods, live animals, hazardous materials, pre-existing damaged items, high-value or irreplaceable items.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-weyburn-02",
+    "pageRoute": "/movers-in-weyburn",
+    "question": "When is the best time to book professional movers?",
+    "answer": "<p>The best time to book professional movers is at least 2 months before the move day.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-weyburn-03",
+    "pageRoute": "/movers-in-weyburn",
+    "question": "Do you offer after-hours services?",
+    "answer": "<p>Yes, we offer after-hours services as well as weekend services; our staff is reliable to contact.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-weyburn-04",
+    "pageRoute": "/movers-in-weyburn",
+    "question": "What type of services are included in the quote?",
+    "answer": "<p>The services included in the quote are packing, loading, unloading, transporting and in case there are some extra services you would require, like decluttering, installations or disassembling, we are able to offer them as well.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-weyburn-05",
+    "pageRoute": "/movers-in-weyburn",
+    "question": "Do you also provide packing materials?",
+    "answer": "<p>We provide packing materials like protective blankets, cupboards and packing wraps as well.</p>",
+    "category": "Location",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-weyburn-06",
+    "pageRoute": "/movers-in-weyburn",
+    "question": "How do local and long-distance moves differ in Weyburn?",
+    "answer": "<p>Local moving takes place within or across the nearby areas of Weyburn, and long-distance moves cross major regional borders, which are usually price-based, with shipping done on the basis of the weight and volume of items.</p>",
+    "category": "Location",
+    "order": 6,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-weyburn-07",
+    "pageRoute": "/movers-in-weyburn",
+    "question": "How does your company provide a free moving estimate?",
+    "answer": "<p>Our team of movers in Weyburn provides a free moving estimate prepared on the basis of moving size, distance between the locations and weight of items.</p>",
+    "category": "Location",
+    "order": 7,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-weyburn-08",
+    "pageRoute": "/movers-in-weyburn",
+    "question": "Do you also provide commercial and residential moving services in Weyburn?",
+    "answer": "<p>Yes, we provide both commercial and residential moving services in Weyburn.</p>",
+    "category": "Location",
+    "order": 8,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-weyburn-09",
+    "pageRoute": "/movers-in-weyburn",
+    "question": "Are you able to handle special or heavy items?",
+    "answer": "<p>Yes, we are able to handle special and heavy items, including large appliances and pianos.</p>",
+    "category": "Location",
+    "order": 9,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-white-city-01",
+    "pageRoute": "/movers-in-white-city",
+    "question": "How is the move cost calculated?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">Generally, the moving cost is calculated by combining the packing services, the weight and the distance, which is all included in the quote provided.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-white-city-02",
+    "pageRoute": "/movers-in-white-city",
+    "question": "How best can I prepare for the moving day?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">When preparing for the moving day, pack essentials in one bag, ensure that items are clean, if required, ensure that security is well aware of the packing team, and have an inventory of items.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-white-city-03",
+    "pageRoute": "/movers-in-white-city",
+    "question": "Will I be able to get storage services as well?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">Yes, professional movers also provide storage services. We have storage facilities that protect items from any impact and a high security system.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-white-city-04",
+    "pageRoute": "/movers-in-white-city",
+    "question": "What does the insurance cover, and what is the claiming process like?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">The insurance generally covers damaged or lost items. The claiming process does not require much. You would have to get in touch with the movers to file for a claim, and their representative will get in touch with you.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-yorkton-01",
+    "pageRoute": "/movers-in-yorkton",
+    "question": "What is the perfect time to start packing before moving?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">You can start packing at least a week before the due date to make sure everything is packed.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-yorkton-02",
+    "pageRoute": "/movers-in-yorkton",
+    "question": "How long does it take for a moving company to confirm my move?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">Usually, they take 24-48 hours to confirm your move once you agree to everything they offer.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-yorkton-03",
+    "pageRoute": "/movers-in-yorkton",
+    "question": "Do moving companies help pack properties inside the house?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">They do, when you also hire them to pack your items inside your house.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-yorkton-04",
+    "pageRoute": "/movers-in-yorkton",
+    "question": "How do you handle the most fragile items when transporting the properties?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">Use wrapping materials that prevent the fragile items from breaking, and some companies provide separate transport suitable for items that are easy to break.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zealandia-01",
+    "pageRoute": "/movers-in-zealandia",
+    "question": "How best can I prepare for a long-distance relocation?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">The best way to prepare for a long-distance relocation is by preparing way ahead of time financially, decluttering, cleaning and organizing to make items easier to pack.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zealandia-02",
+    "pageRoute": "/movers-in-zealandia",
+    "question": "How far in advance should I book for long-distance moving services?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">It’s best to book well before the move, about 2 months before the move, so that the professional movers can create the best moving plan.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zealandia-03",
+    "pageRoute": "/movers-in-zealandia",
+    "question": "How long does the long-distance move take?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">This depends on the distance, but it may take 2 days or 2 weeks.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zealandia-04",
+    "pageRoute": "/movers-in-zealandia",
+    "question": "What is included in the commercial moving services quote?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">The quote includes labor costs, the services provided, the bulk of the items and the mileage covered.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zealandia-05",
+    "pageRoute": "/movers-in-zealandia",
+    "question": "What is the guarantee that our items or files are safe during commercial moving services?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">Our guarantee is that our services have insurance coverage; we handle the process based on the agreement; no changes will be made unless we are informed; and we ensure that all services are handled under strict adherence to the moving regulations and with caution.</p>",
+    "category": "Location",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zelma-01",
+    "pageRoute": "/movers-in-zelma",
+    "question": "How to get accurate quotations for moves?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">Simply contact us for a no-obligation survey, in which experts assess the volume of goods for a precise and transparent quotation.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zelma-02",
+    "pageRoute": "/movers-in-zelma",
+    "question": "How much time is required for a residential move?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">The time for a residential move depends on the distance and number of goods. A move within the same city requires a single day, but a move to another city may require a few days.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zelma-03",
+    "pageRoute": "/movers-in-zelma",
+    "question": "Which days are best for home relocation?",
+    "answer": "<p style=\"color: #475569 !important; margin: 14px 0 0 !important;\">You can choose the best days according to traffic and weather conditions; consult with the team to see whether they are free.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zenon-park-01",
+    "pageRoute": "/movers-in-zenon-park",
+    "question": "How much do you charge to hire a moving company?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">The costs change because they consider factors such as distance, number of belongings, and moving date, as fares become a little bit higher during holidays.</p>",
+    "category": "Location",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zenon-park-02",
+    "pageRoute": "/movers-in-zenon-park",
+    "question": "What preparations should you make before professional movers arrive?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">You have to pack and label your belongings, remove the objects you are no longer using, keep documents with you and clear a way for movers to access your home.</p>",
+    "category": "Location",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zenon-park-03",
+    "pageRoute": "/movers-in-zenon-park",
+    "question": "How do you handle fragile belongings during transit?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">We put them in custom boxes that are suitable for them, and we ensure they are well covered with wrapping material that protects them from breaking during the journey.</p>",
+    "category": "Location",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zenon-park-04",
+    "pageRoute": "/movers-in-zenon-park",
+    "question": "Do you have any specific furniture that needs to be moved?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">We transport all kinds of furniture you have; it can be wardrobes, office tables and beds because we have vehicles that can transport them.</p>",
+    "category": "Location",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-movers-in-zenon-park-05",
+    "pageRoute": "/movers-in-zenon-park",
+    "question": "Why is it important to schedule your move early?",
+    "answer": "<p style=\"color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;\">It allows the moving company to arrange the vehicles in time and have enough time to prepare the materials needed for moving your belongings. It also allows you to prepare your things in order and make sure everything is packed in the correct position.</p>",
+    "category": "Location",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-office-furniture-moving-01",
+    "pageRoute": "/office-furniture-moving",
+    "question": "Do you disassemble and reassemble all brands of modular workstations and cubicles?",
+    "answer": "<p>Yes. Our specialized office furniture movers have deep experience with Herman Miller, Steelcase, Haworth, Teknion, Global, and IKEA commercial systems. We bag and label all mounting hardware, brackets, and wiring channels to ensure precise reassembly.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-office-furniture-moving-02",
+    "pageRoute": "/office-furniture-moving",
+    "question": "How do you prevent damage to executive mahogany desks and glass conference tables?",
+    "answer": "<p>We wrap fine wood finishes in heavy-duty quilted furniture blankets, followed by custom corner guards and tensioned shrink wrap. Glass table tops are detached and placed into custom-padded rigid picture/glass crates for transit.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-office-furniture-moving-03",
+    "pageRoute": "/office-furniture-moving",
+    "question": "Do we need to empty all lateral filing cabinets before the move?",
+    "answer": "<p>For lateral filing cabinets, drawers should typically be unloaded to protect internal slides, suspension systems, and structural framing during transit. For vertical letter/legal cabinets, bottom drawers can often remain locked depending on weight and stairway requirements.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-office-furniture-moving-04",
+    "pageRoute": "/office-furniture-moving",
+    "question": "Can you handle internal office reconfigurations within the same building?",
+    "answer": "<p>Yes. We frequently perform internal reconfigurations, floor-to-floor relocations, department swaps, and inter-building furniture transfers without needing long-haul transport trucks.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-office-furniture-moving-05",
+    "pageRoute": "/office-furniture-moving",
+    "question": "Do you assist with unwanted office furniture disposal or liquidation?",
+    "answer": "<p>Yes. We offer coordinated liquidation, donation drop-offs to local Regina charities, and eco-friendly recycling/junk removal for outdated furniture items you do not wish to bring to your new space.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-office-relocations-01",
+    "pageRoute": "/office-relocations",
+    "question": "How far in advance should we plan our Regina office relocation?",
+    "answer": "<p>For small to medium-sized offices (10 to 40 employees), we recommend initiating planning 3 to 6 weeks in advance. For corporate headquarters or multi-floor relocations, 2 to 3 months allows ample time for inventory mapping, IT shutdown coordination, and building permits.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-office-relocations-02",
+    "pageRoute": "/office-relocations",
+    "question": "Can you conduct our office move after hours or during the weekend?",
+    "answer": "<p>Yes! We frequently schedule office moves starting Friday afternoon or Saturday morning so that workstations, computers, and files are unpacked and fully operational by Monday morning with zero interruption to your workweek.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-office-relocations-03",
+    "pageRoute": "/office-relocations",
+    "question": "How do you protect confidential files, corporate archives, and sensitive client records?",
+    "answer": "<p>We supply tamper-evident sealable plastic moving crates, sequential labelling systems, and locked transport carts to guarantee chain-of-custody security for legal, financial, and medical documents throughout the entire move.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-office-relocations-04",
+    "pageRoute": "/office-relocations",
+    "question": "Do you provide disassembling and reassembling for modular workstations and cubicles?",
+    "answer": "<p>Yes. Our trained office removalists dismantle desks, executive suites, conference tables, and cubicle partitions, carefully keeping hardware organized, and reassemble them according to your new floor plan.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-office-relocations-05",
+    "pageRoute": "/office-relocations",
+    "question": "Are there any hidden fees or extra charges for stair or elevator access in office buildings?",
+    "answer": "<p>No. We provide transparent, modest pricing with zero hidden surcharges. Our upfront quote includes elevator protection, floor runners, stair navigation, and shrink-wrapping protection.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-packaging-materials-01",
+    "pageRoute": "/packaging-materials",
+    "question": "What types of packing materials and boxes do you supply in Regina?",
+    "answer": "<p>We supply a full selection of durable, eco-friendly packing materials including double-walled corrugated boxes in all sizes, wardrobe boxes with metal hanging bars, dish-pack cartons with cell dividers, picture/mirror boxes, biodegradable bubble wrap, packing paper, and industrial-grade packing tape.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-packaging-materials-02",
+    "pageRoute": "/packaging-materials",
+    "question": "How do I know how many moving boxes and supplies I need?",
+    "answer": "<p>The quantity depends on your home’s square footage and belongings. Typically, a 1-bedroom apartment requires 20–35 boxes, while a 3- to 4-bedroom house requires 60–100+ boxes. Contact our team and we will gladly calculate the ideal packing bundle tailored to your move so you don’t run out of supplies.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-packaging-materials-03",
+    "pageRoute": "/packaging-materials",
+    "question": "Can I buy packing supplies without booking a moving truck?",
+    "answer": "<p>Yes, absolutely. You can purchase our packing materials and boxes independently for self-moves, home staging, renovation storage, or office reorganization across Regina.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-packaging-materials-04",
+    "pageRoute": "/packaging-materials",
+    "question": "Are your packing materials environmentally friendly and recyclable?",
+    "answer": "<p>Yes! The &quot;Green&quot; in Green Apple Movers represents our environmental commitment. Our cardboard boxes are manufactured from high-grade recycled corrugated fibers, and our protective cushioning includes biodegradable and recyclable materials to minimize carbon footprint and landfill waste.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-packaging-materials-05",
+    "pageRoute": "/packaging-materials",
+    "question": "Do you also provide professional packing and unpacking services?",
+    "answer": "<p>Yes. In addition to supplying materials, our trained crew can pack your entire home or select fragile items (glassware, artwork, electronics). We also provide full unpacking and box removal services at your destination.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-piano-moving-01",
+    "pageRoute": "/piano-moving",
+    "question": "How do you protect upright and grand pianos during relocation?",
+    "answer": "<p>We use multi-layer heavy-duty moving blankets, custom-fitted padding, corner guards, and industrial shrink-wrap to insulate the piano’s delicate wood finish, pedals, and keybed from scratches, moisture, and road vibrations during transit.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-piano-moving-02",
+    "pageRoute": "/piano-moving",
+    "question": "Do you have specialized equipment for piano moving in Regina?",
+    "answer": "<p>Yes. Our piano moving crew is equipped with specialized heavy-duty piano skid boards (shoes), non-marking pneumatic rubber dollies, heavy-duty rigging straps, and reinforced ramps to safely navigate door thresholds, stairs, and truck lifts.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-piano-moving-03",
+    "pageRoute": "/piano-moving",
+    "question": "What preparation is required before piano moving day?",
+    "answer": "<p>Ensure the path from the piano to the exit door is clear of rugs, loose cords, and obstacles. Close and lock the keyboard lid (or cover it), remove loose sheet music or decorative items, and notify us in advance about any tight turns or stairs.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-piano-moving-04",
+    "pageRoute": "/piano-moving",
+    "question": "Are your piano moving services fully insured?",
+    "answer": "<p>Absolutely. Green Apple Movers Ltd. covers every move with comprehensive cargo and liability insurance. Your prized instrument is fully protected from the moment our movers prepare it until it is safely placed in your new room.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-piano-moving-05",
+    "pageRoute": "/piano-moving",
+    "question": "Will my piano require tuning after being relocated?",
+    "answer": "<p>Yes, all acoustic pianos typically need re-tuning after being moved. We recommend waiting 2 to 3 weeks after delivery so the instrument can acclimate to the humidity and temperature of its new room before having a piano technician tune it.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-school-moving-and-public-areas-moving-01",
+    "pageRoute": "/school-moving-and-public-areas-moving",
+    "question": "Can you schedule school moves during summer breaks, weekends, or statutory holidays?",
+    "answer": "<p>Yes. We frequently coordinate institutional relocations during summer breaks, winter holidays, spring vacations, or after-hours weekends to ensure zero interference with academic schedules, students, and staff.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-school-moving-and-public-areas-moving-02",
+    "pageRoute": "/school-moving-and-public-areas-moving",
+    "question": "How do you handle computer labs, science classrooms, and library collections?",
+    "answer": "<p>We utilize anti-static crates for IT equipment, specialized padded containers for delicate science equipment, and sequential library book carts that keep thousands of volumes in exact call-number order during transfer.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-school-moving-and-public-areas-moving-03",
+    "pageRoute": "/school-moving-and-public-areas-moving",
+    "question": "Are your movers security cleared and compliant with facility access protocols?",
+    "answer": "<p>Yes. Our staff are professionally vetted, uniformed, background-checked, and adhere strictly to all municipal, school board, and institutional safety regulations and security guidelines.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-school-moving-and-public-areas-moving-04",
+    "pageRoute": "/school-moving-and-public-areas-moving",
+    "question": "Do you assist with temporary relocation during school renovations or floor refinishing?",
+    "answer": "<p>Yes. We offer phased moving services where classroom desks, gymnasium equipment, and administration furniture are safely packed, moved into temporary rooms or on-site secure storage, and reinstalled once construction finishes.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-school-moving-and-public-areas-moving-05",
+    "pageRoute": "/school-moving-and-public-areas-moving",
+    "question": "Can you provide the necessary insurance certificates for municipal and public tenders?",
+    "answer": "<p>Yes, Green Apple Movers Ltd is fully licensed, covered under WCB, and carries comprehensive commercial liability and cargo insurance. We routinely issue customized Certificates of Insurance (COI) for government and public sector institutions.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-seniors-moving-01",
+    "pageRoute": "/seniors-moving",
+    "question": "How do you support seniors and families during the downsizing process?",
+    "answer": "<p>We work at a gentle, comfortable pace. Our compassionate crew assists with sorting items for keeping, donating, or family distribution, packing cherished heirlooms with extreme care, and organizing the new living space to feel familiar and safe.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-seniors-moving-02",
+    "pageRoute": "/seniors-moving",
+    "question": "Can family members coordinate the senior move on behalf of aging parents?",
+    "answer": "<p>Yes. We frequently coordinate directly with adult children, power-of-attorney representatives, or retirement community coordinators. We provide clear communication, transparent written estimates, and status updates at every stage.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-seniors-moving-03",
+    "pageRoute": "/seniors-moving",
+    "question": "Do you provide complete packing, unpacking, and bed/furniture setup?",
+    "answer": "<p>Yes! We offer turn-key, white-glove packing and unpacking. We disassemble beds and wardrobes at the old home and fully reassemble them, make the beds, and position furniture in the new senior living apartment so it is move-in ready on day one.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-seniors-moving-04",
+    "pageRoute": "/seniors-moving",
+    "question": "Are your movers experienced with retirement community regulations in Regina?",
+    "answer": "<p>Yes, our team regularly relocates residents into assisted living facilities and senior residences across Regina. We coordinate elevator bookings, adhere to building moving hours, and respect the quiet environment of senior residences.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-seniors-moving-05",
+    "pageRoute": "/seniors-moving",
+    "question": "Do you offer special discounts for senior citizen moves in Regina?",
+    "answer": "<p>Yes, Green Apple Movers Ltd. proudly offers dedicated senior discounts and flexible customized moving packages tailored to fixed budgets and specific physical requirements.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-storage-services-01",
+    "pageRoute": "/storage-services",
+    "question": "What storage options does Green Apple Movers provide in Regina?",
+    "answer": "<p>We offer both short-term and long-term secure storage solutions. Whether you need to store belongings for a few days during a home closing transition or several months during a major renovation, we provide flexible terms to suit your timeline.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-storage-services-02",
+    "pageRoute": "/storage-services",
+    "question": "Are your storage facilities climate-controlled and secure?",
+    "answer": "<p>Yes, our storage facilities are clean, temperature-controlled, and monitored around the clock with modern surveillance systems, fire suppression, and strict access controls to keep your possessions protected in every season.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-storage-services-03",
+    "pageRoute": "/storage-services",
+    "question": "Can Green Apple Movers pick up my belongings and transport them to storage?",
+    "answer": "<p>Yes! We offer complete end-to-end service: our trained movers will come to your home or office, professionally wrap and pack your items, transport them directly into our storage facility, and return them whenever you are ready.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-storage-services-04",
+    "pageRoute": "/storage-services",
+    "question": "How are items protected while staying in storage?",
+    "answer": "<p>Belongings remain wrapped in heavy-duty quilted moving blankets, shrink wrap, and reinforced cartons. This protects your furniture, appliances, and personal items from dust, moisture, and contact throughout their storage duration.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-storage-services-05",
+    "pageRoute": "/storage-services",
+    "question": "How do I get an estimate for storage costs in Regina?",
+    "answer": "<p>You can request a free quote by calling our office or filling out our online form with an estimated list of items and duration. We provide transparent, upfront rates with no hidden fees or surprise surcharges.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-student-moving-01",
+    "pageRoute": "/student-moving",
+    "question": "Do you offer student discounts for moves in Regina?",
+    "answer": "<p>Yes! We offer exclusive student discounts and seasonal semester promotions for students attending the University of Regina, Saskatchewan Polytechnic, and regional colleges. Just show your valid student ID.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-student-moving-02",
+    "pageRoute": "/student-moving",
+    "question": "Can you handle small moves like a single dorm room or shared apartment?",
+    "answer": "<p>Absolutely. You don’t need to rent an entire massive truck for a few boxes, a mattress, and a desk. We offer customized small-load student moving packages designed specifically for dorms, shared suites, and bachelor apartments.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-student-moving-03",
+    "pageRoute": "/student-moving",
+    "question": "Do you provide summer or semester-break storage for students in Regina?",
+    "answer": "<p>Yes. If you are heading home for the summer or travelling between semesters, we provide secure, climate-controlled storage solutions and doorstep pickup/delivery so you don’t have to haul your goods back and forth.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-student-moving-04",
+    "pageRoute": "/student-moving",
+    "question": "Can I book a last-minute student move on month-end dates?",
+    "answer": "<p>Yes, we understand university schedules change fast. While semester end-dates fill up rapidly, we keep flexible slots and manpower-only crews available for urgent, same-day, and weekend student moves.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-student-moving-05",
+    "pageRoute": "/student-moving",
+    "question": "Are there any hidden fuel or stair fees for student moving?",
+    "answer": "<p>Never. We take pride in 100% transparent pricing with zero surprise charges or hidden fees. What we quote is what you pay.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-transportation-of-items-01",
+    "pageRoute": "/transportation-of-items",
+    "question": "What is included in your transport-only service in Regina?",
+    "answer": "<p>Our transport-only service provides a clean, commercial-grade moving truck or flatbed with an experienced, licensed professional driver and GPS tracking. You handle loading and unloading, while we ensure safe transit, securing cargo with ratchet straps and blankets.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-transportation-of-items-02",
+    "pageRoute": "/transportation-of-items",
+    "question": "Do you provide transport for oversized equipment and heavy machinery?",
+    "answer": "<p>Yes. We transport heavy industrial machinery, generators, forklifts, pallets, and construction equipment. We coordinate legal route clearances, over-dimensional permits, and tie-down configurations.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-transportation-of-items-03",
+    "pageRoute": "/transportation-of-items",
+    "question": "Can I book transport-only for a single pallet or large piece of furniture?",
+    "answer": "<p>Yes! Whether you are moving a single oversized machine, a pallet of retail merchandise, or several heavy items between Regina facilities, our flexible transport options fit any volume.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-transportation-of-items-04",
+    "pageRoute": "/transportation-of-items",
+    "question": "Is transport-only service covered by transit cargo insurance?",
+    "answer": "<p>Yes, all transport-only cargo trips are fully backed by Green Apple Movers Ltd comprehensive commercial transit insurance and general liability for your complete peace of mind.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-transportation-of-items-05",
+    "pageRoute": "/transportation-of-items",
+    "question": "Do you handle interprovincial and long-distance transport routes outside Saskatchewan?",
+    "answer": "<p>Yes. We provide scheduled direct-delivery interprovincial transport to Alberta, Manitoba, British Columbia, Ontario, and across Canada with live GPS tracking and guaranteed delivery windows.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-white-gloves-service-01",
+    "pageRoute": "/white-gloves-service",
+    "question": "What distinguishes white glove delivery from standard commercial shipping?",
+    "answer": "<p>Unlike curbside or loading dock delivery, white glove service includes scheduled appointment windows, inside delivery to the room or office of choice, uncrating, light assembly, placement, and complete removal and eco-friendly disposal of all packaging debris.</p>",
+    "category": "Service",
+    "order": 1,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-white-gloves-service-02",
+    "pageRoute": "/white-gloves-service",
+    "question": "What types of high-value items require white glove B2B handling in Regina?",
+    "answer": "<p>We routinely handle luxury showroom furniture, architectural fixtures, high-end commercial audio/visual gear, high-precision medical and laboratory instruments, luxury hospitality furnishings, and corporate executive suites.</p>",
+    "category": "Service",
+    "order": 2,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-white-gloves-service-03",
+    "pageRoute": "/white-gloves-service",
+    "question": "Do your white glove movers use specialized protective floor and wall coverings?",
+    "answer": "<p>Yes. Our crews use heavy neoprene floor runners, corner door jamb guards, threshold ramps, and padded elevator blankets to protect pristine commercial flooring, hardwood, and newly painted walls during delivery.</p>",
+    "category": "Service",
+    "order": 3,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-white-gloves-service-04",
+    "pageRoute": "/white-gloves-service",
+    "question": "Can you partner with luxury retailers, interior designers, and architects for B2B distribution?",
+    "answer": "<p>Yes. We serve as the trusted Regina delivery arm for luxury furniture manufacturers, boutique design studios, and national B2B brands, offering receiving, climate-controlled warehousing, inspection, and white glove last-mile delivery to end clients.</p>",
+    "category": "Service",
+    "order": 4,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
+  },
+  {
+    "id": "faq-white-gloves-service-05",
+    "pageRoute": "/white-gloves-service",
+    "question": "Are your white glove personnel uniformed, background-checked, and trained in high-touch etiquette?",
+    "answer": "<p>Absolutely. Every member of our white glove team is fully uniformed, background-checked, trained in professional customer care etiquette, and equipped with clean white handling gloves and specialized tools.</p>",
+    "category": "Service",
+    "order": 5,
+    "published": true,
+    "updatedAt": "2026-12-07T13:07:11.948214+00:00"
   }
 ]

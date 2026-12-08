@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
-import { buildNextMetadata, getAllBlogs, getSeoForRoute } from "@/lib/cms";
-import { JsonLdScript } from "@/components/JsonLdScript";
+import { buildNextMetadata, getAllBlogs, getBlogViewConfig, getRouteHeadData } from "@/lib/cms";
+import { HeadAssetsSync } from "@/components/HeadAssetsSync";
 import { BlogsIndexClient } from "@/components/BlogsIndexClient";
 
 export const dynamic = "force-dynamic";
@@ -15,15 +15,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogIndexPage() {
-  const [blogs, seo] = await Promise.all([
+  const [blogs, headData, viewConfig] = await Promise.all([
     getAllBlogs(false),
-    getSeoForRoute("/blog"),
+    getRouteHeadData("/blog"),
+    getBlogViewConfig(),
   ]);
 
   return (
     <>
-      <JsonLdScript blocks={seo?.jsonLd} />
-      <BlogsIndexClient blogs={blogs} />
+      <HeadAssetsSync jsonLd={headData.jsonLd} stylesheets={headData.stylesheets} />
+      <BlogsIndexClient blogs={blogs} showViews={viewConfig.showViewsOnPage} />
     </>
   );
 }

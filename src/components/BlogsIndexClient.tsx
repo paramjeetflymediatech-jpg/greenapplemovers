@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { BlogPost } from "@/lib/cms";
+import { Pagination } from "./Pagination";
 
 function formatDate(iso: string) {
   if (!iso) return "";
@@ -11,9 +12,18 @@ function formatDate(iso: string) {
   return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 }
 
-export function BlogsIndexClient({ blogs }: { blogs: BlogPost[] }) {
+export function BlogsIndexClient({
+  blogs,
+  showViews = true,
+}: {
+  blogs: BlogPost[];
+  showViews?: boolean;
+}) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [query, setQuery] = useState<string>("");
+  const [page, setPage] = useState<number>(1);
+  const pageSize = 9;
+  const gridRef = useRef<HTMLElement>(null);
 
   const categories = useMemo(() => {
     const set = new Set<string>(["All"]);
@@ -36,6 +46,18 @@ export function BlogsIndexClient({ blogs }: { blogs: BlogPost[] }) {
       );
     });
   }, [blogs, selectedCategory, query]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const pagedBlogs = useMemo(
+    () => filtered.slice((safePage - 1) * pageSize, safePage * pageSize),
+    [filtered, safePage]
+  );
+
+  function handlePageChange(nextPage: number) {
+    setPage(nextPage);
+    gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   return (
     <>
@@ -98,7 +120,10 @@ export function BlogsIndexClient({ blogs }: { blogs: BlogPost[] }) {
                 <input
                   type="search"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setPage(1);
+                  }}
                   placeholder="Search moving guides, cities, or tips..."
                   aria-label="Search blog articles"
                   style={{
@@ -123,7 +148,10 @@ export function BlogsIndexClient({ blogs }: { blogs: BlogPost[] }) {
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => setSelectedCategory(cat)}
+                    onClick={() => {
+                      setSelectedCategory(cat);
+                      setPage(1);
+                    }}
                     style={{
                       padding: "8px 16px",
                       borderRadius: 9999,
@@ -146,7 +174,7 @@ export function BlogsIndexClient({ blogs }: { blogs: BlogPost[] }) {
       </section>
 
       {/* Blog Cards Grid */}
-      <section style={{ padding: "48px 0 80px", background: "#FFFFFF" }}>
+      <section ref={gridRef} style={{ padding: "48px 0 80px", background: "#FFFFFF" }}>
         <div className="container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 20px" }}>
           {filtered.length === 0 ? (
             <div
@@ -169,6 +197,7 @@ export function BlogsIndexClient({ blogs }: { blogs: BlogPost[] }) {
                 onClick={() => {
                   setQuery("");
                   setSelectedCategory("All");
+                  setPage(1);
                 }}
                 style={{
                   background: "#00A859",
@@ -184,14 +213,15 @@ export function BlogsIndexClient({ blogs }: { blogs: BlogPost[] }) {
               </button>
             </div>
           ) : (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(330px, 1fr))",
-                gap: 28,
-              }}
-            >
-              {filtered.map((post) => (
+            <>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(330px, 1fr))",
+                  gap: 28,
+                }}
+              >
+                {pagedBlogs.map((post) => (
                 <article
                   key={post.id}
                   style={{
@@ -311,12 +341,46 @@ export function BlogsIndexClient({ blogs }: { blogs: BlogPost[] }) {
                       >
                         Read Complete Guide &rarr;
                       </Link>
-                      <span style={{ fontSize: "0.75rem", color: "#94A3B8" }}>{post.readTime}</span>
+                      <div style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: "0.75rem", color: "#64748B" }}>
+                        {showViews && post.showViews !== false && (
+                          <span
+                            style={{ display: "inline-flex", alignItems: "center", gap: 4, fontWeight: 600 }}
+                            title={`${(post.views ?? 0).toLocaleString()} ${(post.views ?? 0) === 1 ? "view" : "views"}`}
+                          >
+                            <svg
+                              width="13"
+                              height="13"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                              <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            {(post.views ?? 0).toLocaleString()}
+                          </span>
+                        )}
+                        <span style={{ color: "#94A3B8" }}>{post.readTime}</span>
+                      </div>
                     </div>
                   </div>
                 </article>
               ))}
-            </div>
+              </div>
+              <div style={{ marginTop: 18 }}>
+                <Pagination
+                  currentPage={safePage}
+                  totalItems={filtered.length}
+                  pageSize={pageSize}
+                  onPageChange={handlePageChange}
+                  itemLabel="moving guides"
+                />
+              </div>
+            </>
           )}
         </div>
       </section>

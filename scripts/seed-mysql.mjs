@@ -64,11 +64,21 @@ async function main() {
   const safeDb = cfg.database.replace(/`/g, "");
   const patchedSchema = schemaSql.replace(/`greenapplemovers`/g, `\`${safeDb}\``);
 
+  const useSsl = process.env.MYSQL_SSL === "true";
+  const isLocalHost = cfg.host === "127.0.0.1" || cfg.host === "localhost" || cfg.host === "::1";
+  const allowPublicKeyRetrieval =
+    process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL === "true" ||
+    (!useSsl && isLocalHost && process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL !== "false");
+
   const conn = await mysql.createConnection({
     host: cfg.host,
     port: cfg.port,
     user: cfg.user,
     password: cfg.password,
+    allowPublicKeyRetrieval,
+    ssl: useSsl
+      ? { rejectUnauthorized: process.env.MYSQL_SSL_REJECT_UNAUTHORIZED !== "false" }
+      : undefined,
     multipleStatements: true,
     charset: "utf8mb4",
   });
@@ -137,17 +147,30 @@ async function main() {
     );
   }
 
+  // Ensure page_route column exists on pre-existing tables
+  const [colRows] = await conn.query(
+    `SELECT COUNT(*) AS cnt FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'faqs' AND COLUMN_NAME = 'page_route'`,
+    [safeDb]
+  );
+  if ((colRows[0]?.cnt ?? 0) === 0) {
+    await conn.query(
+      `ALTER TABLE \`${safeDb}\`.faqs ADD COLUMN page_route VARCHAR(255) NOT NULL DEFAULT '/faqs' AFTER id, ADD KEY idx_faqs_route_order (page_route, sort_order)`
+    );
+  }
+
   const faqs = await readJson("faqs.json", []);
   for (let i = 0; i < faqs.length; i++) {
     const f = faqs[i];
     await conn.query(
-      `INSERT INTO faqs (id, question, answer, category, sort_order, published)
-       VALUES (?, ?, ?, ?, ?, ?)
+      `INSERT INTO faqs (id, page_route, question, answer, category, sort_order, published)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
        ON DUPLICATE KEY UPDATE
-        question=VALUES(question), answer=VALUES(answer), category=VALUES(category),
+        page_route=VALUES(page_route), question=VALUES(question), answer=VALUES(answer), category=VALUES(category),
         sort_order=VALUES(sort_order), published=VALUES(published)`,
       [
         String(f.id || `faq-${i + 1}`),
+        String(f.pageRoute || "/faqs"),
         String(f.question || ""),
         String(f.answer || ""),
         String(f.category || "General Moving"),

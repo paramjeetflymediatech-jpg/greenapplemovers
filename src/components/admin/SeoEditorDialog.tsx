@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Check, Code2, Image as ImageIcon, X } from "lucide-react";
+import { Check, Code2, Image as ImageIcon, Trash2, X } from "lucide-react";
 import type { SeoEntry } from "@/lib/cms";
 
 export function SeoEditorDialog({
@@ -9,12 +9,14 @@ export function SeoEditorDialog({
   isNew,
   onClose,
   onSave,
+  onDelete,
   onPickImage,
 }: {
   entry: SeoEntry | null;
   isNew: boolean;
   onClose: () => void;
   onSave: (entry: SeoEntry) => Promise<void>;
+  onDelete?: (route: string) => void;
   onPickImage: (cb: (url: string) => void) => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -368,14 +370,32 @@ export function SeoEditorDialog({
           </div>
         </div>
 
-        <div className="adm-dialog-foot">
-          <button type="button" className="adm-btn" onClick={onClose}>
-            Cancel
-          </button>
-          <button type="submit" disabled={saving} className="adm-btn adm-btn-primary">
-            <Check size={16} />
-            {saving ? "Saving..." : "Save SEO Changes"}
-          </button>
+        <div className="adm-dialog-foot" style={{ justifyContent: "space-between" }}>
+          <div>
+            {!isNew && onDelete && (
+              <button
+                type="button"
+                className="adm-btn adm-btn-danger"
+                onClick={() => {
+                  const targetRoute = form.route;
+                  onClose();
+                  onDelete(targetRoute);
+                }}
+              >
+                <Trash2 size={15} />
+                Delete SEO
+              </button>
+            )}
+          </div>
+          <div style={{ display: "flex", gap: 10 }}>
+            <button type="button" className="adm-btn" onClick={onClose}>
+              Cancel
+            </button>
+            <button type="submit" disabled={saving} className="adm-btn adm-btn-primary">
+              <Check size={16} />
+              {saving ? "Saving..." : "Save SEO Changes"}
+            </button>
+          </div>
         </div>
       </form>
     </dialog>

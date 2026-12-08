@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
+  Eye,
   FileText,
   Globe,
   HelpCircle,
@@ -18,17 +19,19 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
+  Mail,
   Pencil,
   Plus,
   Search,
   Trash2,
   Upload,
 } from "lucide-react";
-import type { FaqItem, LeadItem, SeoEntry, SeoFilesConfig } from "@/lib/cms";
+import type { BlogViewConfig, FaqItem, LeadItem, SeoEntry, SeoFilesConfig } from "@/lib/cms";
 import { SeoEditorDialog } from "./SeoEditorDialog";
 import { BlogEditorDialog, type AdminBlogRecord } from "./BlogEditorDialog";
 import { FaqEditorDialog } from "./FaqEditorDialog";
 import { MediaPickerDialog, type MediaFileItem } from "./MediaPickerDialog";
+import { Pagination } from "../Pagination";
 
 type AdminTab = "overview" | "seo" | "blogs" | "faqs" | "media" | "leads" | "seo-files";
 
@@ -38,12 +41,14 @@ export function AdminDashboardClient({
   initialBlogs,
   initialFaqs,
   initialLeads,
+  initialBlogViewConfig,
 }: {
   adminUser: string;
   initialSeo: SeoEntry[];
   initialBlogs: AdminBlogRecord[];
   initialFaqs: FaqItem[];
   initialLeads: LeadItem[];
+  initialBlogViewConfig?: BlogViewConfig;
 }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
@@ -51,6 +56,10 @@ export function AdminDashboardClient({
 
   const [seoList, setSeoList] = useState<SeoEntry[]>(initialSeo);
   const [blogs, setBlogs] = useState<AdminBlogRecord[]>(initialBlogs);
+  const [blogViewConfig, setBlogViewConfig] = useState<BlogViewConfig>(
+    initialBlogViewConfig ?? { countViews: true, showViewsOnPage: true }
+  );
+  const [savingBlogViewCfg, setSavingBlogViewCfg] = useState(false);
   const [faqs, setFaqs] = useState<FaqItem[]>(initialFaqs);
   const [leads, setLeads] = useState<LeadItem[]>(initialLeads);
   const [mediaFiles, setMediaFiles] = useState<MediaFileItem[]>([]);
@@ -59,6 +68,19 @@ export function AdminDashboardClient({
   const [robotsPreview, setRobotsPreview] = useState("");
   const [llmsPreview, setLlmsPreview] = useState("");
   const [savingSeoFiles, setSavingSeoFiles] = useState(false);
+  const [smtpStatus, setSmtpStatus] = useState<{
+    configured: boolean;
+    host: string;
+    port: number;
+    to: string;
+    recipients?: { to: string[]; cc: string[]; bcc: string[]; autoReply: boolean };
+  } | null>(null);
+  const [recipTo, setRecipTo] = useState("");
+  const [recipCc, setRecipCc] = useState("");
+  const [recipBcc, setRecipBcc] = useState("");
+  const [recipAutoReply, setRecipAutoReply] = useState(true);
+  const [savingRecips, setSavingRecips] = useState(false);
+  const [testingEmail, setTestingEmail] = useState(false);
 
   // Filters
   const [seoSearch, setSeoSearch] = useState("");
@@ -66,8 +88,26 @@ export function AdminDashboardClient({
   const [blogSearch, setBlogSearch] = useState("");
   const [blogStatusFilter, setBlogStatusFilter] = useState<string>("all");
   const [faqSearch, setFaqSearch] = useState("");
+  const [faqRouteFilter, setFaqRouteFilter] = useState<string>("all");
   const [faqCat, setFaqCat] = useState<string>("all");
   const [mediaSearch, setMediaSearch] = useState("");
+  const [mediaFolderFilter, setMediaFolderFilter] = useState<string>("all");
+  const [mediaUploadFolder, setMediaUploadFolder] = useState<"uploads" | "gallery" | "blog">("gallery");
+  const [selectedMediaUrls, setSelectedMediaUrls] = useState<string[]>([]);
+  const [uploadingMedia, setUploadingMedia] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
+
+  // Pagination state per listing tab
+  const [seoPage, setSeoPage] = useState(1);
+  const [seoPageSize, setSeoPageSize] = useState(15);
+  const [blogPage, setBlogPage] = useState(1);
+  const [blogPageSize, setBlogPageSize] = useState(10);
+  const [faqPage, setFaqPage] = useState(1);
+  const [faqPageSize, setFaqPageSize] = useState(15);
+  const [mediaPage, setMediaPage] = useState(1);
+  const [mediaPageSize, setMediaPageSize] = useState(24);
+  const [leadPage, setLeadPage] = useState(1);
+  const [leadPageSize, setLeadPageSize] = useState(15);
 
   // Editors
   const [editingSeo, setEditingSeo] = useState<{ entry: SeoEntry; isNew: boolean } | null>(null);
@@ -147,6 +187,82 @@ export function AdminDashboardClient({
     if (tab === "seo-files" && !seoFilesConfig) {
       await loadSeoFiles();
     }
+    if (tab === "leads" && !smtpStatus) {
+      const res = await fetch("/api/admin/email");
+      const data = (await res.json()) as {
+        smtp?: {
+          configured: boolean;
+          host: string;
+          port: number;
+          to: string;
+          recipients?: { to: string[]; cc: string[]; bcc: string[]; autoReply: boolean };
+        };
+      };
+      if (data.smtp) {
+        setSmtpStatus(data.smtp);
+        if (data.smtp.recipients) {
+          setRecipTo(data.smtp.recipients.to.join(", "));
+          setRecipCc(data.smtp.recipients.cc.join(", "));
+          setRecipBcc(data.smtp.recipients.bcc.join(", "));
+          setRecipAutoReply(data.smtp.recipients.autoReply);
+        }
+      }
+    }
+  }
+
+  async function handleSaveRecipients(e: React.FormEvent) {
+    e.preventDefault();
+    setSavingRecips(true);
+    try {
+      const res = await fetch("/api/admin/email", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: recipTo,
+          cc: recipCc,
+          bcc: recipBcc,
+          autoReply: recipAutoReply,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        message?: string;
+        smtp?: {
+          configured: boolean;
+          host: string;
+          port: number;
+          to: string;
+          recipients?: { to: string[]; cc: string[]; bcc: string[]; autoReply: boolean };
+        };
+      };
+      if (!res.ok || !data.ok) {
+        showToast(data.message || "Failed to save email recipients");
+        return;
+      }
+      if (data.smtp) {
+        setSmtpStatus(data.smtp);
+        if (data.smtp.recipients) {
+          setRecipTo(data.smtp.recipients.to.join(", "));
+          setRecipCc(data.smtp.recipients.cc.join(", "));
+          setRecipBcc(data.smtp.recipients.bcc.join(", "));
+          setRecipAutoReply(data.smtp.recipients.autoReply);
+        }
+      }
+      showToast("Saved email notification recipients");
+    } finally {
+      setSavingRecips(false);
+    }
+  }
+
+  async function handleSendTestEmail() {
+    setTestingEmail(true);
+    try {
+      const res = await fetch("/api/admin/email", { method: "POST" });
+      const data = (await res.json()) as { ok?: boolean; message?: string };
+      showToast(data.message || (data.ok ? "Test email sent!" : "SMTP test failed"));
+    } finally {
+      setTestingEmail(false);
+    }
   }
 
   // SEO Health Audit
@@ -186,23 +302,83 @@ export function AdminDashboardClient({
     });
   }, [blogs, blogSearch, blogStatusFilter]);
 
-  const faqCategories = useMemo(() => {
-    return ["all", ...Array.from(new Set(faqs.map((f) => f.category)))];
+  const nonBlogRoutes = useMemo(() => {
+    return seoList
+      .filter((s) => s.category !== "blog" && s.route !== "/business-relocation" && s.route !== "/furniture-delivery")
+      .map((s) => s.route);
+  }, [seoList]);
+
+  const faqRouteCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const f of faqs) {
+      const r = f.pageRoute || "/faqs";
+      counts[r] = (counts[r] || 0) + 1;
+    }
+    return counts;
   }, [faqs]);
+
+  const faqCategories = useMemo(() => {
+    const base = faqRouteFilter === "all" ? faqs : faqs.filter((f) => f.pageRoute === faqRouteFilter);
+    return ["all", ...Array.from(new Set(base.map((f) => f.category)))];
+  }, [faqs, faqRouteFilter]);
 
   const filteredFaqs = useMemo(() => {
     const q = faqSearch.trim().toLowerCase();
     return faqs.filter((f) => {
+      if (faqRouteFilter !== "all" && f.pageRoute !== faqRouteFilter) return false;
       if (faqCat !== "all" && f.category !== faqCat) return false;
       if (!q) return true;
-      return f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q);
+      return (
+        f.question.toLowerCase().includes(q) ||
+        f.answer.toLowerCase().includes(q) ||
+        f.pageRoute.toLowerCase().includes(q)
+      );
     });
-  }, [faqs, faqSearch, faqCat]);
+  }, [faqs, faqRouteFilter, faqSearch, faqCat]);
+
+  const mediaFolders = useMemo(() => {
+    return ["all", ...Array.from(new Set(mediaFiles.map((m) => m.folder))).sort()];
+  }, [mediaFiles]);
 
   const filteredMedia = useMemo(() => {
     const q = mediaSearch.trim().toLowerCase();
-    return mediaFiles.filter((m) => !q || m.url.toLowerCase().includes(q) || m.name.toLowerCase().includes(q));
-  }, [mediaFiles, mediaSearch]);
+    return mediaFiles.filter((m) => {
+      if (mediaFolderFilter !== "all" && m.folder !== mediaFolderFilter) return false;
+      if (!q) return true;
+      return m.url.toLowerCase().includes(q) || m.name.toLowerCase().includes(q);
+    });
+  }, [mediaFiles, mediaFolderFilter, mediaSearch]);
+
+  // Paginated slices
+  const safeSeoPage = Math.min(seoPage, Math.max(1, Math.ceil(filteredSeo.length / seoPageSize)));
+  const pagedSeo = useMemo(
+    () => filteredSeo.slice((safeSeoPage - 1) * seoPageSize, safeSeoPage * seoPageSize),
+    [filteredSeo, safeSeoPage, seoPageSize]
+  );
+
+  const safeBlogPage = Math.min(blogPage, Math.max(1, Math.ceil(filteredBlogs.length / blogPageSize)));
+  const pagedBlogs = useMemo(
+    () => filteredBlogs.slice((safeBlogPage - 1) * blogPageSize, safeBlogPage * blogPageSize),
+    [filteredBlogs, safeBlogPage, blogPageSize]
+  );
+
+  const safeFaqPage = Math.min(faqPage, Math.max(1, Math.ceil(filteredFaqs.length / faqPageSize)));
+  const pagedFaqs = useMemo(
+    () => filteredFaqs.slice((safeFaqPage - 1) * faqPageSize, safeFaqPage * faqPageSize),
+    [filteredFaqs, safeFaqPage, faqPageSize]
+  );
+
+  const safeMediaPage = Math.min(mediaPage, Math.max(1, Math.ceil(filteredMedia.length / mediaPageSize)));
+  const pagedMedia = useMemo(
+    () => filteredMedia.slice((safeMediaPage - 1) * mediaPageSize, safeMediaPage * mediaPageSize),
+    [filteredMedia, safeMediaPage, mediaPageSize]
+  );
+
+  const safeLeadPage = Math.min(leadPage, Math.max(1, Math.ceil(leads.length / leadPageSize)));
+  const pagedLeads = useMemo(
+    () => leads.slice((safeLeadPage - 1) * leadPageSize, safeLeadPage * leadPageSize),
+    [leads, safeLeadPage, leadPageSize]
+  );
 
   // API Mutations
   async function handleSaveSeo(entry: SeoEntry) {
@@ -237,11 +413,32 @@ export function AdminDashboardClient({
     }
     // Refresh blogs and SEO list
     const [bRes, sRes] = await Promise.all([fetch("/api/admin/blogs"), fetch("/api/admin/seo")]);
-    const bJson = (await bRes.json()) as { blogs?: AdminBlogRecord[] };
+    const bJson = (await bRes.json()) as { blogs?: AdminBlogRecord[]; viewConfig?: BlogViewConfig };
     const sJson = (await sRes.json()) as { entries?: SeoEntry[] };
     if (bJson.blogs) setBlogs(bJson.blogs);
+    if (bJson.viewConfig) setBlogViewConfig(bJson.viewConfig);
     if (sJson.entries) setSeoList(sJson.entries);
     showToast(`Saved blog: ${data.blog.title}`);
+  }
+
+  async function saveBlogViewOptions(patch: Partial<BlogViewConfig>) {
+    setSavingBlogViewCfg(true);
+    try {
+      const res = await fetch("/api/admin/blogs", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch),
+      });
+      const data = (await res.json()) as { viewConfig?: BlogViewConfig; error?: string };
+      if (!res.ok || !data.viewConfig) {
+        showToast(data.error || "Failed to update blog view settings");
+        return;
+      }
+      setBlogViewConfig(data.viewConfig);
+      showToast("Updated blog view settings");
+    } finally {
+      setSavingBlogViewCfg(false);
+    }
   }
 
   async function handleSaveFaq(item: Partial<FaqItem>) {
@@ -259,36 +456,76 @@ export function AdminDashboardClient({
     showToast("FAQ saved & FAQPage schema updated");
   }
 
-  async function handleMoveFaq(index: number, dir: -1 | 1) {
-    const target = index + dir;
-    if (target < 0 || target >= faqs.length) return;
-    const copy = [...faqs];
-    const [moved] = copy.splice(index, 1);
-    copy.splice(target, 0, moved);
-    const reordered = copy.map((f, i) => ({ ...f, order: i + 1 }));
-    setFaqs(reordered);
+  async function handleMoveFaq(faq: FaqItem, dir: -1 | 1) {
+    const group = faqs
+      .filter((f) => f.pageRoute === faq.pageRoute)
+      .sort((a, b) => a.order - b.order);
+    const idx = group.findIndex((f) => f.id === faq.id);
+    const target = idx + dir;
+    if (idx < 0 || target < 0 || target >= group.length) return;
+    const [moved] = group.splice(idx, 1);
+    group.splice(target, 0, moved);
+    const reindexedGroup = group.map((f, i) => ({ ...f, order: i + 1 }));
+    const groupMap = new Map(reindexedGroup.map((f) => [f.id, f]));
+    const updatedAll = faqs.map((f) => groupMap.get(f.id) || f);
+    setFaqs(updatedAll);
     await fetch("/api/admin/faqs", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ faqs: reordered }),
+      body: JSON.stringify({ faqs: updatedAll }),
     });
-    showToast("FAQ order updated");
+    showToast(`Updated FAQ order on ${faq.pageRoute}`);
+  }
+
+  async function uploadBulkFiles(filesList: File[]) {
+    if (filesList.length === 0) return;
+    setUploadingMedia(true);
+    try {
+      const fd = new FormData();
+      fd.append("folder", mediaUploadFolder);
+      filesList.forEach((f) => fd.append("files", f));
+      const res = await fetch("/api/admin/media", { method: "POST", body: fd });
+      const data = (await res.json()) as {
+        file?: MediaFileItem;
+        files?: MediaFileItem[];
+        skipped?: Array<{ name: string; reason: string }>;
+        error?: string;
+      };
+      const added = data.files || (data.file ? [data.file] : []);
+      if (res.ok && added.length > 0) {
+        setMediaFiles((prev) => [...added, ...prev]);
+        const skipNote = data.skipped && data.skipped.length > 0 ? ` (${data.skipped.length} skipped)` : "";
+        showToast(`Uploaded ${added.length} image(s) to /${mediaUploadFolder}${skipNote}`);
+      } else {
+        showToast(data.error || "Upload failed");
+      }
+    } finally {
+      setUploadingMedia(false);
+    }
   }
 
   async function handleUploadMedia(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const fd = new FormData();
-    fd.append("file", file);
-    const res = await fetch("/api/admin/media", { method: "POST", body: fd });
-    const data = (await res.json()) as { file?: MediaFileItem; error?: string };
-    if (res.ok && data.file) {
-      setMediaFiles((prev) => [data.file!, ...prev]);
-      showToast(`Uploaded ${data.file.name}`);
-    } else {
-      showToast(data.error || "Upload failed");
-    }
+    const selected = Array.from(e.target.files || []);
     e.target.value = "";
+    await uploadBulkFiles(selected);
+  }
+
+  async function deleteMediaUrls(urls: string[]) {
+    if (urls.length === 0) return;
+    const res = await fetch("/api/admin/media", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ urls }),
+    });
+    const data = (await res.json()) as { deleted?: string[]; failed?: Array<{ url: string; reason: string }>; error?: string };
+    const removed = new Set(data.deleted || []);
+    if (removed.size > 0) {
+      setMediaFiles((prev) => prev.filter((m) => !removed.has(m.url)));
+      setSelectedMediaUrls((prev) => prev.filter((u) => !removed.has(u)));
+      showToast(`Removed ${removed.size} image(s)`);
+    } else {
+      showToast(data.error || data.failed?.[0]?.reason || "Failed to remove image(s)");
+    }
   }
 
   async function handleLeadStatus(id: string, status: LeadItem["status"]) {
@@ -433,6 +670,8 @@ export function AdminDashboardClient({
                         contentHtml: "<h2>Introduction</h2>\n<p>Write your moving guide here...</p>",
                         faqs: [],
                         status: "published",
+                        views: 0,
+                        showViews: true,
                         updatedAt: "",
                       },
                     });
@@ -449,10 +688,11 @@ export function AdminDashboardClient({
                       isNew: true,
                       faq: {
                         id: "",
+                        pageRoute: "/faqs",
                         question: "",
                         answer: "",
                         category: "General Moving",
-                        order: faqs.length + 1,
+                        order: faqs.filter((f) => f.pageRoute === "/faqs").length + 1,
                         published: true,
                         updatedAt: "",
                       },
@@ -476,7 +716,8 @@ export function AdminDashboardClient({
                 <div className="adm-kpi-label">Blog Articles</div>
                 <div className="adm-kpi-value">{publishedBlogsCount}</div>
                 <div className="adm-kpi-foot">
-                  {blogs.length - publishedBlogsCount} drafts &bull; Live on /blog
+                  {blogs.length - publishedBlogsCount} drafts &bull;{" "}
+                  {blogs.reduce((sum, b) => sum + (b.views || 0), 0).toLocaleString()} total views
                 </div>
               </div>
               <div className="adm-card">
@@ -661,7 +902,10 @@ export function AdminDashboardClient({
                   style={{ paddingLeft: 36 }}
                   placeholder="Search route, title, description..."
                   value={seoSearch}
-                  onChange={(e) => setSeoSearch(e.target.value)}
+                  onChange={(e) => {
+                    setSeoSearch(e.target.value);
+                    setSeoPage(1);
+                  }}
                 />
               </div>
 
@@ -671,7 +915,10 @@ export function AdminDashboardClient({
                     key={cat}
                     type="button"
                     className={`adm-pill ${seoCat === cat ? "active" : ""}`}
-                    onClick={() => setSeoCat(cat)}
+                    onClick={() => {
+                      setSeoCat(cat);
+                      setSeoPage(1);
+                    }}
                   >
                     {cat.charAt(0).toUpperCase() + cat.slice(1)}
                   </button>
@@ -692,7 +939,7 @@ export function AdminDashboardClient({
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredSeo.map((s) => (
+                  {pagedSeo.map((s) => (
                     <tr key={s.route}>
                       <td>
                         <div style={{ fontWeight: 600, color: "#0f172a" }}>{s.route}</div>
@@ -733,19 +980,60 @@ export function AdminDashboardClient({
                         </span>
                       </td>
                       <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                        <button
-                          type="button"
-                          className="adm-btn adm-btn-sm"
-                          onClick={() => setEditingSeo({ entry: s, isNew: false })}
-                        >
-                          <Pencil size={13} /> Edit
-                        </button>
+                        <div style={{ display: "inline-flex", gap: 6 }}>
+                          <button
+                            type="button"
+                            className="adm-btn adm-btn-sm"
+                            onClick={() => setEditingSeo({ entry: s, isNew: false })}
+                          >
+                            <Pencil size={13} /> Edit
+                          </button>
+                          <button
+                            type="button"
+                            className="adm-btn adm-btn-sm adm-btn-danger"
+                            aria-label={`Delete SEO for ${s.route}`}
+                            onClick={() =>
+                              askConfirm(
+                                "Delete SEO entry?",
+                                `Remove SEO metadata and JSON-LD for "${s.route}"?`,
+                                async () => {
+                                  const res = await fetch(
+                                    `/api/admin/seo?route=${encodeURIComponent(s.route)}`,
+                                    { method: "DELETE" }
+                                  );
+                                  const data = (await res.json()) as { deleted?: boolean; error?: string };
+                                  if (!res.ok || !data.deleted) {
+                                    showToast(data.error || "Failed to delete SEO entry");
+                                    return;
+                                  }
+                                  setSeoList((prev) => prev.filter((x) => x.route !== s.route));
+                                  showToast(`Deleted SEO for ${s.route}`);
+                                }
+                              )
+                            }
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+
+            <Pagination
+              currentPage={safeSeoPage}
+              totalItems={filteredSeo.length}
+              pageSize={seoPageSize}
+              onPageChange={setSeoPage}
+              onPageSizeChange={(sz) => {
+                setSeoPageSize(sz);
+                setSeoPage(1);
+              }}
+              pageSizeOptions={[15, 25, 50]}
+              itemLabel="SEO routes"
+            />
           </>
         )}
 
@@ -778,6 +1066,8 @@ export function AdminDashboardClient({
                       contentHtml: "<h2>Overview</h2>\n<p>Start writing your article...</p>",
                       faqs: [],
                       status: "published",
+                      views: 0,
+                      showViews: true,
                       updatedAt: "",
                     },
                   })
@@ -785,6 +1075,47 @@ export function AdminDashboardClient({
               >
                 <Plus size={16} /> New Blog Post
               </button>
+            </div>
+
+            <div
+              className="adm-card"
+              style={{
+                marginBottom: 16,
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 14,
+                padding: "14px 18px",
+              }}
+            >
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18 }}>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 700, color: "#0f172a", fontSize: "0.9rem" }}>
+                  <Eye size={16} color="#00a859" />
+                  Blog View Counter
+                </div>
+                <label style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: savingBlogViewCfg ? "wait" : "pointer", fontSize: "0.86rem", color: "#334155", fontWeight: 600 }}>
+                  <input
+                    type="checkbox"
+                    checked={blogViewConfig.countViews}
+                    disabled={savingBlogViewCfg}
+                    onChange={(e) => void saveBlogViewOptions({ countViews: e.target.checked })}
+                  />
+                  Count views automatically
+                </label>
+                <label style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: savingBlogViewCfg ? "wait" : "pointer", fontSize: "0.86rem", color: "#334155", fontWeight: 600 }}>
+                  <input
+                    type="checkbox"
+                    checked={blogViewConfig.showViewsOnPage}
+                    disabled={savingBlogViewCfg}
+                    onChange={(e) => void saveBlogViewOptions({ showViewsOnPage: e.target.checked })}
+                  />
+                  Show view count on blog pages
+                </label>
+              </div>
+              <span className="adm-badge adm-badge-green">
+                {blogs.reduce((sum, b) => sum + (b.views || 0), 0).toLocaleString()} Total Views
+              </span>
             </div>
 
             <div className="adm-toolbar">
@@ -796,7 +1127,10 @@ export function AdminDashboardClient({
                   style={{ paddingLeft: 36 }}
                   placeholder="Search blog posts..."
                   value={blogSearch}
-                  onChange={(e) => setBlogSearch(e.target.value)}
+                  onChange={(e) => {
+                    setBlogSearch(e.target.value);
+                    setBlogPage(1);
+                  }}
                 />
               </div>
 
@@ -806,7 +1140,10 @@ export function AdminDashboardClient({
                     key={st}
                     type="button"
                     className={`adm-pill ${blogStatusFilter === st ? "active" : ""}`}
-                    onClick={() => setBlogStatusFilter(st)}
+                    onClick={() => {
+                      setBlogStatusFilter(st);
+                      setBlogPage(1);
+                    }}
                   >
                     {st.charAt(0).toUpperCase() + st.slice(1)}
                   </button>
@@ -822,12 +1159,13 @@ export function AdminDashboardClient({
                     <th>Category</th>
                     <th>Status</th>
                     <th>Published</th>
+                    <th>Views</th>
                     <th>FAQs</th>
                     <th style={{ textAlign: "right" }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredBlogs.map((b) => (
+                  {pagedBlogs.map((b) => (
                     <tr key={b.id}>
                       <td style={{ maxWidth: 420 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -851,6 +1189,15 @@ export function AdminDashboardClient({
                         </span>
                       </td>
                       <td style={{ whiteSpace: "nowrap", color: "#475569" }}>{b.publishedAt}</td>
+                      <td style={{ whiteSpace: "nowrap" }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontWeight: 600, color: "#0f172a" }}>
+                          <Eye size={13} color="#64748b" />
+                          {(b.views ?? 0).toLocaleString()}
+                        </span>
+                        {b.showViews === false && (
+                          <span style={{ marginLeft: 6, fontSize: "0.72rem", color: "#94a3b8" }}>(hidden)</span>
+                        )}
+                      </td>
                       <td>{b.faqs?.length || 0}</td>
                       <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
                         <div style={{ display: "inline-flex", gap: 6 }}>
@@ -895,6 +1242,19 @@ export function AdminDashboardClient({
                 </tbody>
               </table>
             </div>
+
+            <Pagination
+              currentPage={safeBlogPage}
+              totalItems={filteredBlogs.length}
+              pageSize={blogPageSize}
+              onPageChange={setBlogPage}
+              onPageSizeChange={(sz) => {
+                setBlogPageSize(sz);
+                setBlogPage(1);
+              }}
+              pageSizeOptions={[10, 20, 50]}
+              itemLabel="blog posts"
+            />
           </>
         )}
 
@@ -903,44 +1263,84 @@ export function AdminDashboardClient({
           <>
             <div className="adm-topbar">
               <div>
-                <h1 className="adm-page-title">FAQs Manager</h1>
+                <h1 className="adm-page-title">Page-Wise FAQs Manager</h1>
                 <p className="adm-page-sub">
-                  Add, reorder, categorize, or edit questions. Live on /faqs with auto-generated FAQPage JSON-LD.
+                  Manage all {faqs.length} FAQs across {Object.keys(faqRouteCounts).length} pages, or add FAQs to any page with live FAQPage JSON-LD.
                 </p>
               </div>
               <button
                 type="button"
                 className="adm-btn adm-btn-primary"
-                onClick={() =>
+                onClick={() => {
+                  const targetRoute = faqRouteFilter === "all" ? "/faqs" : faqRouteFilter;
                   setEditingFaq({
                     isNew: true,
                     faq: {
                       id: "",
+                      pageRoute: targetRoute,
                       question: "",
                       answer: "",
-                      category: "General Moving",
-                      order: faqs.length + 1,
+                      category: targetRoute === "/" ? "Homepage" : targetRoute === "/faqs" ? "General Moving" : "Service",
+                      order: (faqRouteCounts[targetRoute] || 0) + 1,
                       published: true,
                       updatedAt: "",
                     },
-                  })
-                }
+                  });
+                }}
               >
-                <Plus size={16} /> New FAQ
+                <Plus size={16} />{" "}
+                {faqRouteFilter === "all" ? "New FAQ" : `Add FAQ to ${faqRouteFilter}`}
               </button>
             </div>
 
             <div className="adm-toolbar">
-              <div style={{ position: "relative", flex: "1 1 260px", maxWidth: 360 }}>
-                <Search size={16} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#64748b" }} />
-                <input
-                  type="search"
-                  className="adm-input"
-                  style={{ paddingLeft: 36 }}
-                  placeholder="Search FAQs..."
-                  value={faqSearch}
-                  onChange={(e) => setFaqSearch(e.target.value)}
-                />
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", flex: "1 1 520px", alignItems: "center" }}>
+                <select
+                  aria-label="Filter FAQs by page"
+                  className="adm-select"
+                  style={{ maxWidth: 320 }}
+                  value={faqRouteFilter}
+                  onChange={(e) => {
+                    setFaqRouteFilter(e.target.value);
+                    setFaqCat("all");
+                    setFaqPage(1);
+                  }}
+                >
+                  <option value="all">All Pages ({faqs.length} FAQs)</option>
+                  <optgroup label="Pages with FAQs">
+                    {nonBlogRoutes
+                      .filter((r) => (faqRouteCounts[r] || 0) > 0)
+                      .map((r) => (
+                        <option key={r} value={r}>
+                          {r === "/" ? "/ (Homepage)" : r} ({faqRouteCounts[r]})
+                        </option>
+                      ))}
+                  </optgroup>
+                  <optgroup label="Pages without FAQs yet">
+                    {nonBlogRoutes
+                      .filter((r) => (faqRouteCounts[r] || 0) === 0)
+                      .map((r) => (
+                        <option key={r} value={r}>
+                          {r} (0)
+                        </option>
+                      ))}
+                  </optgroup>
+                </select>
+
+                <div style={{ position: "relative", flex: "1 1 220px", maxWidth: 320 }}>
+                  <Search size={16} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#64748b" }} />
+                  <input
+                    type="search"
+                    className="adm-input"
+                    style={{ paddingLeft: 36 }}
+                    placeholder="Search FAQs..."
+                    value={faqSearch}
+                    onChange={(e) => {
+                      setFaqSearch(e.target.value);
+                      setFaqPage(1);
+                    }}
+                  />
+                </div>
               </div>
 
               <div className="adm-filters">
@@ -949,7 +1349,10 @@ export function AdminDashboardClient({
                     key={cat}
                     type="button"
                     className={`adm-pill ${faqCat === cat ? "active" : ""}`}
-                    onClick={() => setFaqCat(cat)}
+                    onClick={() => {
+                      setFaqCat(cat);
+                      setFaqPage(1);
+                    }}
                   >
                     {cat === "all" ? "All Categories" : cat}
                   </button>
@@ -957,80 +1360,116 @@ export function AdminDashboardClient({
               </div>
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {filteredFaqs.map((faq) => {
-                const realIdx = faqs.findIndex((f) => f.id === faq.id);
-                return (
-                  <div
-                    key={faq.id}
-                    className="adm-card"
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "flex-start",
-                      gap: 16,
-                      padding: "16px 20px",
-                    }}
-                  >
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6, flexWrap: "wrap" }}>
-                        <span className="adm-badge adm-badge-slate">#{faq.order}</span>
-                        <span className="adm-badge adm-badge-green">{faq.category}</span>
-                        {!faq.published && <span className="adm-badge adm-badge-amber">Hidden</span>}
+            {filteredFaqs.length === 0 ? (
+              <div className="adm-card" style={{ textAlign: "center", padding: "40px 20px", color: "#64748b" }}>
+                No FAQs on this page yet. Click{" "}
+                <strong>{faqRouteFilter === "all" ? "New FAQ" : `Add FAQ to ${faqRouteFilter}`}</strong> to create one!
+              </div>
+            ) : (
+              <>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  {pagedFaqs.map((faq) => {
+                  const group = faqs
+                    .filter((f) => f.pageRoute === faq.pageRoute)
+                    .sort((a, b) => a.order - b.order);
+                  const posInGroup = group.findIndex((f) => f.id === faq.id);
+                  return (
+                    <div
+                      key={faq.id}
+                      className="adm-card"
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "flex-start",
+                        gap: 16,
+                        padding: "16px 20px",
+                      }}
+                    >
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6, flexWrap: "wrap" }}>
+                          <span className="adm-badge adm-badge-slate">#{faq.order}</span>
+                          <a
+                            href={faq.pageRoute}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="adm-badge adm-badge-green"
+                            style={{ textDecoration: "none" }}
+                            title="Open live page"
+                          >
+                            {faq.pageRoute === "/" ? "/ (Home)" : faq.pageRoute} &nearr;
+                          </a>
+                          <span className="adm-badge adm-badge-slate">{faq.category}</span>
+                          {!faq.published && <span className="adm-badge adm-badge-amber">Hidden</span>}
+                        </div>
+                        <h3 style={{ margin: "0 0 6px", fontSize: "1rem", color: "#0f172a" }}>{faq.question}</h3>
+                        <p style={{ margin: 0, fontSize: "0.86rem", color: "#475569", lineHeight: 1.55 }}>
+                          {faq.answer.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}
+                        </p>
                       </div>
-                      <h3 style={{ margin: "0 0 6px", fontSize: "1rem", color: "#0f172a" }}>{faq.question}</h3>
-                      <p style={{ margin: 0, fontSize: "0.86rem", color: "#475569", lineHeight: 1.55 }}>{faq.answer}</p>
-                    </div>
 
-                    <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
-                      <button
-                        type="button"
-                        className="adm-btn adm-btn-sm"
-                        disabled={realIdx <= 0}
-                        onClick={() => void handleMoveFaq(realIdx, -1)}
-                        aria-label="Move FAQ up"
-                      >
-                        <ArrowUp size={13} />
-                      </button>
-                      <button
-                        type="button"
-                        className="adm-btn adm-btn-sm"
-                        disabled={realIdx >= faqs.length - 1}
-                        onClick={() => void handleMoveFaq(realIdx, 1)}
-                        aria-label="Move FAQ down"
-                      >
-                        <ArrowDown size={13} />
-                      </button>
-                      <button
-                        type="button"
-                        className="adm-btn adm-btn-sm"
-                        onClick={() => setEditingFaq({ faq, isNew: false })}
-                      >
-                        <Pencil size={13} /> Edit
-                      </button>
-                      <button
-                        type="button"
-                        className="adm-btn adm-btn-sm adm-btn-danger"
-                        onClick={() =>
-                          askConfirm(
-                            "Delete FAQ?",
-                            `Remove "${faq.question}" from /faqs and FAQPage schema?`,
-                            async () => {
-                              const res = await fetch(`/api/admin/faqs?id=${encodeURIComponent(faq.id)}`, { method: "DELETE" });
-                              const data = (await res.json()) as { faqs?: FaqItem[] };
-                              if (data.faqs) setFaqs(data.faqs);
-                              showToast("FAQ deleted");
-                            }
-                          )
-                        }
-                      >
-                        <Trash2 size={13} />
-                      </button>
+                      <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+                        <button
+                          type="button"
+                          className="adm-btn adm-btn-sm"
+                          disabled={posInGroup <= 0}
+                          onClick={() => void handleMoveFaq(faq, -1)}
+                          aria-label="Move FAQ up"
+                        >
+                          <ArrowUp size={13} />
+                        </button>
+                        <button
+                          type="button"
+                          className="adm-btn adm-btn-sm"
+                          disabled={posInGroup >= group.length - 1}
+                          onClick={() => void handleMoveFaq(faq, 1)}
+                          aria-label="Move FAQ down"
+                        >
+                          <ArrowDown size={13} />
+                        </button>
+                        <button
+                          type="button"
+                          className="adm-btn adm-btn-sm"
+                          onClick={() => setEditingFaq({ faq, isNew: false })}
+                        >
+                          <Pencil size={13} /> Edit
+                        </button>
+                        <button
+                          type="button"
+                          className="adm-btn adm-btn-sm adm-btn-danger"
+                          onClick={() =>
+                            askConfirm(
+                              "Delete FAQ?",
+                              `Remove "${faq.question}" from ${faq.pageRoute} and FAQPage schema?`,
+                              async () => {
+                                const res = await fetch(`/api/admin/faqs?id=${encodeURIComponent(faq.id)}`, { method: "DELETE" });
+                                const data = (await res.json()) as { faqs?: FaqItem[] };
+                                if (data.faqs) setFaqs(data.faqs);
+                                showToast("FAQ deleted");
+                              }
+                            )
+                          }
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+                </div>
+                <Pagination
+                  currentPage={safeFaqPage}
+                  totalItems={filteredFaqs.length}
+                  pageSize={faqPageSize}
+                  onPageChange={setFaqPage}
+                  onPageSizeChange={(sz) => {
+                    setFaqPageSize(sz);
+                    setFaqPage(1);
+                  }}
+                  pageSizeOptions={[15, 30, 50]}
+                  itemLabel="FAQs"
+                />
+              </>
+            )}
           </>
         )}
 
@@ -1039,64 +1478,236 @@ export function AdminDashboardClient({
           <>
             <div className="adm-topbar">
               <div>
-                <h1 className="adm-page-title">Media Library</h1>
+                <h1 className="adm-page-title">Media &amp; Gallery Library</h1>
                 <p className="adm-page-sub">
-                  Browse existing assets under /assets/images/ or upload new images for blogs and SEO OpenGraph cards.
+                  Bulk upload images into /gallery, /uploads, or /blog, or remove unused gallery and media images.
                 </p>
               </div>
-              <label className="adm-btn adm-btn-primary" style={{ cursor: "pointer" }}>
-                <Upload size={16} /> Upload Image
-                <input type="file" accept="image/*" onChange={handleUploadMedia} hidden />
-              </label>
+              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                <select
+                  aria-label="Upload destination folder"
+                  className="adm-select"
+                  style={{ width: "auto", padding: "8px 12px", fontSize: "0.85rem" }}
+                  value={mediaUploadFolder}
+                  onChange={(e) => setMediaUploadFolder(e.target.value as "uploads" | "gallery" | "blog")}
+                >
+                  <option value="gallery">Upload to: /gallery</option>
+                  <option value="uploads">Upload to: /uploads</option>
+                  <option value="blog">Upload to: /blog</option>
+                </select>
+                <label className="adm-btn adm-btn-primary" style={{ cursor: "pointer" }}>
+                  <Upload size={16} /> {uploadingMedia ? "Uploading..." : "Bulk Upload Images"}
+                  <input type="file" accept="image/*" multiple onChange={handleUploadMedia} hidden />
+                </label>
+              </div>
+            </div>
+
+            {/* Drag-and-Drop Bulk Upload Zone */}
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragActive(true);
+              }}
+              onDragLeave={() => setDragActive(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragActive(false);
+                const dropped = Array.from(e.dataTransfer.files || []);
+                void uploadBulkFiles(dropped);
+              }}
+              style={{
+                border: `2px dashed ${dragActive ? "#00a859" : "#cbd5e1"}`,
+                background: dragActive ? "#ecfdf5" : "#ffffff",
+                borderRadius: 14,
+                padding: "16px 20px",
+                marginBottom: 16,
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 12,
+                flexWrap: "wrap",
+                transition: "all 0.15s ease",
+              }}
+            >
+              <div style={{ fontSize: "0.88rem", color: "#334155" }}>
+                <strong>Drag &amp; drop multiple images here</strong> to bulk upload into{" "}
+                <code>/assets/images/{mediaUploadFolder}/</code>
+              </div>
+              <span style={{ fontSize: "0.78rem", color: "#64748b" }}>PNG, JPG, WebP, AVIF, GIF, SVG</span>
             </div>
 
             <div className="adm-toolbar">
-              <input
-                type="search"
-                className="adm-input"
-                style={{ maxWidth: 380 }}
-                placeholder="Search media files..."
-                value={mediaSearch}
-                onChange={(e) => setMediaSearch(e.target.value)}
-              />
-              <span style={{ fontSize: "0.84rem", color: "#64748b" }}>{filteredMedia.length} images</span>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", flex: "1 1 320px" }}>
+                <input
+                  type="search"
+                  className="adm-input"
+                  style={{ maxWidth: 320 }}
+                  placeholder="Search media files..."
+                  value={mediaSearch}
+                  onChange={(e) => {
+                    setMediaSearch(e.target.value);
+                    setMediaPage(1);
+                  }}
+                />
+                <span style={{ fontSize: "0.84rem", color: "#64748b" }}>{filteredMedia.length} images</span>
+              </div>
+
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                {pagedMedia.length > 0 && (
+                  <button
+                    type="button"
+                    className="adm-btn adm-btn-sm"
+                    onClick={() => {
+                      const pageUrls = pagedMedia.map((m) => m.url);
+                      const allSelected = pageUrls.every((u) => selectedMediaUrls.includes(u));
+                      if (allSelected) {
+                        setSelectedMediaUrls((prev) => prev.filter((u) => !pageUrls.includes(u)));
+                      } else {
+                        setSelectedMediaUrls((prev) => Array.from(new Set([...prev, ...pageUrls])));
+                      }
+                    }}
+                  >
+                    {pagedMedia.every((m) => selectedMediaUrls.includes(m.url))
+                      ? "Deselect Page"
+                      : "Select Page"}
+                  </button>
+                )}
+
+                {selectedMediaUrls.length > 0 && (
+                  <button
+                    type="button"
+                    className="adm-btn adm-btn-sm adm-btn-danger"
+                    onClick={() =>
+                      askConfirm(
+                        `Remove ${selectedMediaUrls.length} selected image(s)?`,
+                        `This will permanently delete ${selectedMediaUrls.length} image file(s) from public/assets/images/.`,
+                        async () => deleteMediaUrls(selectedMediaUrls)
+                      )
+                    }
+                  >
+                    <Trash2 size={13} /> Delete Selected ({selectedMediaUrls.length})
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="adm-filters" style={{ marginBottom: 14 }}>
+              {mediaFolders.map((folder) => (
+                <button
+                  key={folder}
+                  type="button"
+                  className={`adm-pill ${mediaFolderFilter === folder ? "active" : ""}`}
+                  onClick={() => {
+                    setMediaFolderFilter(folder);
+                    setMediaPage(1);
+                  }}
+                >
+                  {folder === "all" ? `All (${mediaFiles.length})` : folder}
+                </button>
+              ))}
             </div>
 
             <div className="adm-media-grid">
-              {filteredMedia.map((m) => (
-                <div key={m.url} className="adm-media-card">
-                  <img src={m.url} alt={m.name} className="adm-media-thumb" loading="lazy" />
-                  <div style={{ padding: 10 }}>
-                    <div
+              {pagedMedia.map((m) => {
+                const isSelected = selectedMediaUrls.includes(m.url);
+                return (
+                  <div
+                    key={m.url}
+                    className="adm-media-card"
+                    style={{
+                      outline: isSelected ? "2px solid #00a859" : undefined,
+                      position: "relative",
+                    }}
+                  >
+                    <label
                       style={{
-                        fontSize: "0.76rem",
-                        fontWeight: 600,
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                      }}
-                      title={m.url}
-                    >
-                      {m.name}
-                    </div>
-                    <div style={{ fontSize: "0.68rem", color: "#64748b", marginBottom: 8 }}>
-                      {(m.size / 1024).toFixed(0)} KB &bull; {m.folder}
-                    </div>
-                    <button
-                      type="button"
-                      className="adm-btn adm-btn-sm"
-                      style={{ width: "100%" }}
-                      onClick={() => {
-                        void navigator.clipboard?.writeText(m.url);
-                        showToast(`Copied ${m.url}`);
+                        position: "absolute",
+                        top: 8,
+                        left: 8,
+                        background: "rgba(255,255,255,0.92)",
+                        borderRadius: 6,
+                        padding: "3px 5px",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        cursor: "pointer",
+                        boxShadow: "0 1px 4px rgba(0,0,0,0.12)",
                       }}
                     >
-                      <Copy size={12} /> Copy Path
-                    </button>
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        aria-label={`Select ${m.name}`}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedMediaUrls((prev) => [...prev, m.url]);
+                          } else {
+                            setSelectedMediaUrls((prev) => prev.filter((u) => u !== m.url));
+                          }
+                        }}
+                      />
+                    </label>
+                    <img src={m.url} alt={m.name} className="adm-media-thumb" loading="lazy" />
+                    <div style={{ padding: 10 }}>
+                      <div
+                        style={{
+                          fontSize: "0.76rem",
+                          fontWeight: 600,
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                        title={m.url}
+                      >
+                        {m.name}
+                      </div>
+                      <div style={{ fontSize: "0.68rem", color: "#64748b", marginBottom: 8 }}>
+                        {(m.size / 1024).toFixed(0)} KB &bull; {m.folder}
+                      </div>
+                      <div style={{ display: "flex", gap: 6 }}>
+                        <button
+                          type="button"
+                          className="adm-btn adm-btn-sm"
+                          style={{ flex: 1 }}
+                          onClick={() => {
+                            void navigator.clipboard?.writeText(m.url);
+                            showToast(`Copied ${m.url}`);
+                          }}
+                        >
+                          <Copy size={12} /> Copy
+                        </button>
+                        <button
+                          type="button"
+                          className="adm-btn adm-btn-sm adm-btn-danger"
+                          aria-label={`Remove ${m.name}`}
+                          onClick={() =>
+                            askConfirm(
+                              "Remove image?",
+                              `Permanently delete "${m.url}" from the media/gallery library?`,
+                              async () => deleteMediaUrls([m.url])
+                            )
+                          }
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
+
+            <Pagination
+              currentPage={safeMediaPage}
+              totalItems={filteredMedia.length}
+              pageSize={mediaPageSize}
+              onPageChange={setMediaPage}
+              onPageSizeChange={(sz) => {
+                setMediaPageSize(sz);
+                setMediaPage(1);
+              }}
+              pageSizeOptions={[24, 48, 96]}
+              itemLabel="images"
+            />
           </>
         )}
 
@@ -1110,14 +1721,91 @@ export function AdminDashboardClient({
                   Submissions captured from Contact Us, Get a Free Quote, and Blog Sidebar forms.
                 </p>
               </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                {smtpStatus && (
+                  <span className={`adm-badge ${smtpStatus.configured ? "adm-badge-green" : "adm-badge-amber"}`}>
+                    <Mail size={12} />
+                    {smtpStatus.configured
+                      ? `SMTP Ready (${smtpStatus.host}:${smtpStatus.port} → ${smtpStatus.to})`
+                      : "SMTP Not Configured (.env.local)"}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  disabled={testingEmail}
+                  className="adm-btn adm-btn-sm"
+                  onClick={() => void handleSendTestEmail()}
+                >
+                  <Mail size={14} /> {testingEmail ? "Sending..." : "Send Test Email"}
+                </button>
+              </div>
             </div>
+
+            {smtpStatus && (
+              <form onSubmit={handleSaveRecipients} className="adm-card" style={{ marginBottom: 18 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 12 }}>
+                  <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "1.08rem", margin: 0 }}>
+                    Email Notification Recipients (Multiple Emails Supported)
+                  </h2>
+                  <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.84rem", fontWeight: 600 }}>
+                    <input
+                      type="checkbox"
+                      checked={recipAutoReply}
+                      onChange={(e) => setRecipAutoReply(e.target.checked)}
+                    />
+                    Send confirmation auto-reply to customer
+                  </label>
+                </div>
+
+                <div className="adm-grid-2">
+                  <div className="adm-field" style={{ marginBottom: 10 }}>
+                    <label htmlFor="recip-to" className="adm-label">To (comma-separated) *</label>
+                    <input
+                      id="recip-to"
+                      className="adm-input"
+                      value={recipTo}
+                      onChange={(e) => setRecipTo(e.target.value)}
+                      placeholder="owner@greenapplemovers.ca, dispatch@greenapplemovers.ca"
+                      required
+                    />
+                  </div>
+                  <div className="adm-grid-2" style={{ gap: 10 }}>
+                    <div className="adm-field" style={{ marginBottom: 10 }}>
+                      <label htmlFor="recip-cc" className="adm-label">CC (optional)</label>
+                      <input
+                        id="recip-cc"
+                        className="adm-input"
+                        value={recipCc}
+                        onChange={(e) => setRecipCc(e.target.value)}
+                        placeholder="team1@example.com, team2@example.com"
+                      />
+                    </div>
+                    <div className="adm-field" style={{ marginBottom: 10 }}>
+                      <label htmlFor="recip-bcc" className="adm-label">BCC (optional)</label>
+                      <input
+                        id="recip-bcc"
+                        className="adm-input"
+                        value={recipBcc}
+                        onChange={(e) => setRecipBcc(e.target.value)}
+                        placeholder="audit@example.com"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" disabled={savingRecips} className="adm-btn adm-btn-sm adm-btn-primary">
+                  <Check size={14} /> {savingRecips ? "Saving..." : "Save Recipients"}
+                </button>
+              </form>
+            )}
 
             {leads.length === 0 ? (
               <div className="adm-card" style={{ textAlign: "center", padding: "48px 20px", color: "#64748b" }}>
                 No quote submissions yet. Test submitting a form on /contact-us, /get-a-free-quote, or any blog post!
               </div>
             ) : (
-              <div className="adm-table-wrap" tabIndex={0} role="region" aria-label="Quote leads table">
+              <>
+                <div className="adm-table-wrap" tabIndex={0} role="region" aria-label="Quote leads table">
                 <table className="adm-table">
                   <thead>
                     <tr>
@@ -1130,7 +1818,7 @@ export function AdminDashboardClient({
                     </tr>
                   </thead>
                   <tbody>
-                    {leads.map((l) => (
+                    {pagedLeads.map((l) => (
                       <tr key={l.id}>
                         <td>
                           <div style={{ fontWeight: 600 }}>{l.name}</div>
@@ -1185,6 +1873,20 @@ export function AdminDashboardClient({
                   </tbody>
                 </table>
               </div>
+
+              <Pagination
+                currentPage={safeLeadPage}
+                totalItems={leads.length}
+                pageSize={leadPageSize}
+                onPageChange={setLeadPage}
+                onPageSizeChange={(sz) => {
+                  setLeadPageSize(sz);
+                  setLeadPage(1);
+                }}
+                pageSizeOptions={[15, 25, 50]}
+                itemLabel="leads"
+              />
+            </>
             )}
           </>
         )}
@@ -1414,6 +2116,25 @@ export function AdminDashboardClient({
         isNew={editingSeo?.isNew ?? false}
         onClose={() => setEditingSeo(null)}
         onSave={handleSaveSeo}
+        onDelete={(route) =>
+          askConfirm(
+            "Delete SEO entry?",
+            `Remove SEO metadata and JSON-LD for "${route}"?`,
+            async () => {
+              const res = await fetch(
+                `/api/admin/seo?route=${encodeURIComponent(route)}`,
+                { method: "DELETE" }
+              );
+              const data = (await res.json()) as { deleted?: boolean; error?: string };
+              if (!res.ok || !data.deleted) {
+                showToast(data.error || "Failed to delete SEO entry");
+                return;
+              }
+              setSeoList((prev) => prev.filter((x) => x.route !== route));
+              showToast(`Deleted SEO for ${route}`);
+            }
+          )
+        }
         onPickImage={(cb) => setMediaCallback(() => cb)}
       />
 
@@ -1428,6 +2149,7 @@ export function AdminDashboardClient({
       <FaqEditorDialog
         faq={editingFaq?.faq ?? null}
         isNew={editingFaq?.isNew ?? false}
+        availableRoutes={nonBlogRoutes}
         onClose={() => setEditingFaq(null)}
         onSave={handleSaveFaq}
       />
