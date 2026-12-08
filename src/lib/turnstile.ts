@@ -1,5 +1,6 @@
 import type { RowDataPacket } from "mysql2/promise";
 import { ensureDb } from "@/lib/db";
+import { getEnvValue } from "@/lib/env-file";
 
 export type TurnstileTheme = "light" | "dark" | "auto";
 
@@ -28,17 +29,16 @@ interface StoredTurnstileConfig {
 
 function getEnvDefaults(): TurnstileConfig {
   const siteKey = (
-    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
-    process.env.TURNSTILE_SITE_KEY ||
-    ""
+    getEnvValue("NEXT_PUBLIC_TURNSTILE_SITE_KEY") ||
+    getEnvValue("TURNSTILE_SITE_KEY")
   ).trim();
-  const secretKey = (process.env.TURNSTILE_SECRET_KEY || "").trim();
-  const themeRaw = (process.env.TURNSTILE_THEME || "light").trim().toLowerCase();
+  const secretKey = getEnvValue("TURNSTILE_SECRET_KEY").trim();
+  const themeRaw = getEnvValue("TURNSTILE_THEME", "light").trim().toLowerCase();
   const theme: TurnstileTheme =
     themeRaw === "dark" || themeRaw === "auto" ? themeRaw : "light";
-  const enabledEnv = process.env.TURNSTILE_ENABLED;
-  const enabled = enabledEnv !== undefined ? enabledEnv !== "false" : Boolean(siteKey && secretKey);
-  const protectAdminLogin = process.env.TURNSTILE_PROTECT_ADMIN_LOGIN === "true";
+  const enabledEnv = getEnvValue("TURNSTILE_ENABLED");
+  const enabled = enabledEnv ? enabledEnv !== "false" : Boolean(siteKey && secretKey);
+  const protectAdminLogin = getEnvValue("TURNSTILE_PROTECT_ADMIN_LOGIN") === "true";
 
   return { enabled, siteKey, secretKey, theme, protectAdminLogin };
 }

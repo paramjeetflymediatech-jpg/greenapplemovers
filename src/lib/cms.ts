@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import type { RowDataPacket } from "mysql2/promise";
 import { ensureDb } from "./db";
+import { getEnvValue } from "./env-file";
 
 export interface SeoEntry {
   route: string;
@@ -279,7 +280,7 @@ export async function getBaseUrl(): Promise<string> {
   } catch {
     // Outside request scope (e.g. static build/CLI)
   }
-  const envUrl = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL;
+  const envUrl = getEnvValue("SITE_URL") || getEnvValue("NEXT_PUBLIC_SITE_URL");
   if (envUrl) return envUrl.replace(/\/+$/, "");
   return DEFAULT_SETTINGS.baseUrl;
 }

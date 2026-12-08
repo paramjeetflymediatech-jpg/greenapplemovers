@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import mysql, { type Pool, type RowDataPacket } from "mysql2/promise";
+import { getEnvValue } from "./env-file";
 
 const CMS_DIR = path.join(process.cwd(), "cms-data");
 
@@ -15,12 +16,12 @@ interface DbConfig {
 }
 
 function resolveDbConfig(): DbConfig {
-  const dbUrl = process.env.DATABASE_URL;
-  let host = process.env.MYSQL_HOST || "127.0.0.1";
-  let port = Number(process.env.MYSQL_PORT || 3306);
-  let user = process.env.MYSQL_USER || "root";
-  let password = process.env.MYSQL_PASSWORD || "";
-  let database = process.env.MYSQL_DATABASE || "greenapplemovers";
+  const dbUrl = getEnvValue("DATABASE_URL");
+  let host = getEnvValue("MYSQL_HOST", "127.0.0.1") || "127.0.0.1";
+  let port = Number(getEnvValue("MYSQL_PORT", "3306") || 3306);
+  let user = getEnvValue("MYSQL_USER", "root") || "root";
+  let password = getEnvValue("MYSQL_PASSWORD", "");
+  let database = getEnvValue("MYSQL_DATABASE", "greenapplemovers") || "greenapplemovers";
 
   if (dbUrl) {
     const parsed = new URL(dbUrl);
@@ -31,11 +32,11 @@ function resolveDbConfig(): DbConfig {
     database = parsed.pathname.replace(/^\/+/, "") || "greenapplemovers";
   }
 
-  const useSsl = process.env.MYSQL_SSL === "true";
+  const useSsl = getEnvValue("MYSQL_SSL") === "true";
   const isLocalHost = host === "127.0.0.1" || host === "localhost" || host === "::1";
   const allowPublicKeyRetrieval =
-    process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL === "true" ||
-    (!useSsl && isLocalHost && process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL !== "false");
+    getEnvValue("MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL") === "true" ||
+    (!useSsl && isLocalHost && getEnvValue("MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL") !== "false");
 
   return {
     host,
@@ -45,7 +46,7 @@ function resolveDbConfig(): DbConfig {
     database,
     allowPublicKeyRetrieval,
     ssl: useSsl
-      ? { rejectUnauthorized: process.env.MYSQL_SSL_REJECT_UNAUTHORIZED !== "false" }
+      ? { rejectUnauthorized: getEnvValue("MYSQL_SSL_REJECT_UNAUTHORIZED") !== "false" }
       : undefined,
   };
 }

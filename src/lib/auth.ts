@@ -1,17 +1,21 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { getEnvValue } from "./env-file";
 
 const COOKIE_NAME = "gam_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 function getSecret(): string {
-  return process.env.ADMIN_SESSION_SECRET || "gam-cms-dev-secret-change-in-production-9f4c2a1b";
+  return (
+    getEnvValue("ADMIN_SESSION_SECRET") ||
+    "gam-cms-dev-secret-change-in-production-9f4c2a1b"
+  );
 }
 
 export function getAdminCredentials() {
   return {
-    username: process.env.ADMIN_USERNAME || "admin",
-    password: process.env.ADMIN_PASSWORD || "GreenApple@2026",
+    username: getEnvValue("ADMIN_USERNAME", "admin").trim() || "admin",
+    password: getEnvValue("ADMIN_PASSWORD") || "GreenApple@2026",
   };
 }
 
@@ -57,12 +61,13 @@ export function verifySessionToken(token: string | undefined | null): { user: st
 
 export function verifyCredentials(username: string, password: string): boolean {
   const expected = getAdminCredentials();
-  const uMatch =
-    username.length === expected.username.length &&
-    crypto.timingSafeEqual(Buffer.from(username), Buffer.from(expected.username));
-  const pMatch =
-    password.length === expected.password.length &&
-    crypto.timingSafeEqual(Buffer.from(password), Buffer.from(expected.password));
+  const uIn = Buffer.from(username, "utf8");
+  const uExp = Buffer.from(expected.username, "utf8");
+  const pIn = Buffer.from(password, "utf8");
+  const pExp = Buffer.from(expected.password, "utf8");
+
+  const uMatch = uIn.length === uExp.length && crypto.timingSafeEqual(uIn, uExp);
+  const pMatch = pIn.length === pExp.length && crypto.timingSafeEqual(pIn, pExp);
   return uMatch && pMatch;
 }
 

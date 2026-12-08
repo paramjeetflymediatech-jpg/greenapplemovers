@@ -2,6 +2,7 @@ import nodemailer from "nodemailer";
 import type { RowDataPacket } from "mysql2/promise";
 import type { LeadItem } from "./cms";
 import { ensureDb } from "./db";
+import { getEnvValue } from "./env-file";
 
 export interface EmailRecipientSettings {
   to: string[];
@@ -29,16 +30,16 @@ function escapeHtml(str: string): string {
 }
 
 function getSmtpConfig() {
-  const host = (process.env.SMTP_HOST || "").trim();
-  const port = Number(process.env.SMTP_PORT || 587);
-  const secure = process.env.SMTP_SECURE === "true" || port === 465;
-  const user = (process.env.SMTP_USER || "").trim();
-  const pass = (process.env.SMTP_PASS || "").trim();
-  const from = (process.env.SMTP_FROM || (user ? `Green Apple Movers <${user}>` : "")).trim();
-  const envTo = parseEmailList(process.env.SMTP_TO || "greenapplemoversltd@gmail.com");
-  const envCc = parseEmailList(process.env.SMTP_CC || "");
-  const envBcc = parseEmailList(process.env.SMTP_BCC || "");
-  const autoReply = process.env.SMTP_SEND_AUTOREPLY !== "false";
+  const host = getEnvValue("SMTP_HOST").trim();
+  const port = Number(getEnvValue("SMTP_PORT", "587") || 587);
+  const secure = getEnvValue("SMTP_SECURE") === "true" || port === 465;
+  const user = getEnvValue("SMTP_USER").trim();
+  const pass = getEnvValue("SMTP_PASS");
+  const from = (getEnvValue("SMTP_FROM") || (user ? `Green Apple Movers <${user}>` : "")).trim();
+  const envTo = parseEmailList(getEnvValue("SMTP_TO", "greenapplemoversltd@gmail.com") || "greenapplemoversltd@gmail.com");
+  const envCc = parseEmailList(getEnvValue("SMTP_CC"));
+  const envBcc = parseEmailList(getEnvValue("SMTP_BCC"));
+  const autoReply = getEnvValue("SMTP_SEND_AUTOREPLY") !== "false";
 
   return { host, port, secure, user, pass, from, envTo, envCc, envBcc, autoReply };
 }
