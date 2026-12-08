@@ -203,7 +203,7 @@ export default function AdminLoginPage() {
             color: "#64748b",
           }}
         >
-          <span>Configured via .env.local</span>
+          <span>Configured via .env</span>
           <Link href="/" style={{ color: "#00a859", fontWeight: 600, textDecoration: "none" }}>
             &larr; Back to Website
           </Link>

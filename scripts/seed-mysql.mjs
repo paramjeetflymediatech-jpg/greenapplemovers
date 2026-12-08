@@ -7,23 +7,31 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import mysql from "mysql2/promise";
 
-async function loadEnvLocal() {
-  const envPath = path.join(process.cwd(), ".env.local");
-  try {
-    const content = await fs.readFile(envPath, "utf-8");
-    for (const line of content.split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith("#")) continue;
-      const eq = trimmed.indexOf("=");
-      if (eq === -1) continue;
-      const key = trimmed.slice(0, eq).trim();
-      const val = trimmed.slice(eq + 1).trim();
-      if (!(key in process.env)) {
-        process.env[key] = val;
+async function loadEnv() {
+  for (const filename of [".env.local", ".env"]) {
+    const envPath = path.join(process.cwd(), filename);
+    try {
+      const content = await fs.readFile(envPath, "utf-8");
+      for (const line of content.split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith("#")) continue;
+        const eq = trimmed.indexOf("=");
+        if (eq === -1) continue;
+        const key = trimmed.slice(0, eq).trim();
+        let val = trimmed.slice(eq + 1).trim();
+        if (
+          (val.startsWith('"') && val.endsWith('"')) ||
+          (val.startsWith("'") && val.endsWith("'"))
+        ) {
+          val = val.slice(1, -1);
+        }
+        if (!(key in process.env)) {
+          process.env[key] = val;
+        }
       }
+    } catch {
+      // ignore missing env file
     }
-  } catch {
-    // ignore
   }
 }
 
@@ -37,7 +45,7 @@ async function readJson(file, fallback) {
 }
 
 async function main() {
-  await loadEnvLocal();
+  await loadEnv();
 
   let cfg;
   if (process.env.DATABASE_URL) {

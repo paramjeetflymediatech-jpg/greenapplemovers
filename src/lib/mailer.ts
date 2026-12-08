@@ -263,7 +263,7 @@ export async function sendTestEmail(toOverride?: string): Promise<{ ok: boolean;
   if (!isSmtpConfigured()) {
     return {
       ok: false,
-      message: "SMTP is not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS in .env.local.",
+      message: "SMTP is not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS in .env.",
     };
   }
   const cfg = getSmtpConfig();

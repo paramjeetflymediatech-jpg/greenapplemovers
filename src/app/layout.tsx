@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { DM_Sans, Lora } from "next/font/google";
-import { getBaseUrl, getRouteHeadData, getSettings } from "@/lib/cms";
+import { getBaseUrl, getGlobalScriptsConfig, getRouteHeadData, getSettings } from "@/lib/cms";
+import { GlobalScripts } from "@/components/GlobalScripts";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -36,9 +37,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const pathname = h.get("x-gam-pathname") || "/";
   const isAdmin = pathname.startsWith("/admin");
 
-  const [settings, headData] = isAdmin
-    ? [null, { jsonLd: [], stylesheets: [], inlineStyles: [] }]
-    : await Promise.all([getSettings(), getRouteHeadData(pathname)]);
+  const [settings, headData, globalScripts] = isAdmin
+    ? [null, { jsonLd: [], stylesheets: [], inlineStyles: [] }, null]
+    : await Promise.all([
+        getSettings(),
+        getRouteHeadData(pathname),
+        getGlobalScriptsConfig(),
+      ]);
 
   return (
     <html lang="en" className={`${dmSans.variable} ${lora.variable}`}>
@@ -68,6 +73,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }}
               />
             ))}
+            {globalScripts?.headerEnabled && globalScripts.headerScript.trim() && (
+              <GlobalScripts html={globalScripts.headerScript} position="header" />
+            )}
           </>
         )}
       </head>

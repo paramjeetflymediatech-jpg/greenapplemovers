@@ -1,15 +1,17 @@
 import React from "react";
 import Script from "next/script";
-import { getSettings } from "@/lib/cms";
+import { getGlobalScriptsConfig, getSettings } from "@/lib/cms";
 import { getPublicTurnstileConfig } from "@/lib/turnstile";
 import { LegacySiteRuntime } from "@/components/LegacySiteRuntime";
+import { GlobalScripts } from "@/components/GlobalScripts";
 
 export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [settings, turnstile] = await Promise.all([
+  const [settings, turnstile, globalScripts] = await Promise.all([
     getSettings(),
     getPublicTurnstileConfig(),
+    getGlobalScriptsConfig(),
   ]);
 
   return (
@@ -44,6 +46,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${settings.analytics.gtag}');`}
           </Script>
         </>
+      )}
+
+      {globalScripts.footerEnabled && globalScripts.footerScript.trim() && (
+        <GlobalScripts html={globalScripts.footerScript} position="footer" />
       )}
     </>
   );

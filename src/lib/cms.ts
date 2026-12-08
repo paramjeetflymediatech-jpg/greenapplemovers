@@ -835,6 +835,58 @@ export async function saveSeoFilesConfig(cfg: Partial<SeoFilesConfig>): Promise<
   return next;
 }
 
+export interface GlobalScriptsConfig {
+  headerEnabled: boolean;
+  headerScript: string;
+  footerEnabled: boolean;
+  footerScript: string;
+}
+
+const DEFAULT_GLOBAL_SCRIPTS_CONFIG: GlobalScriptsConfig = {
+  headerEnabled: false,
+  headerScript: "",
+  footerEnabled: false,
+  footerScript: "",
+};
+
+export async function getGlobalScriptsConfig(): Promise<GlobalScriptsConfig> {
+  const pool = await ensureDb();
+  const [rows] = await pool.query<RowDataPacket[]>(
+    "SELECT setting_value FROM site_settings WHERE setting_key = 'global_scripts' LIMIT 1"
+  );
+  if (!rows[0]?.setting_value) return DEFAULT_GLOBAL_SCRIPTS_CONFIG;
+  const raw = parseJsonField<Partial<GlobalScriptsConfig>>(rows[0].setting_value, {});
+  return {
+    headerEnabled: Boolean(raw.headerEnabled),
+    headerScript: typeof raw.headerScript === "string" ? raw.headerScript : "",
+    footerEnabled: Boolean(raw.footerEnabled),
+    footerScript: typeof raw.footerScript === "string" ? raw.footerScript : "",
+  };
+}
+
+export async function saveGlobalScriptsConfig(
+  cfg: Partial<GlobalScriptsConfig>
+): Promise<GlobalScriptsConfig> {
+  const current = await getGlobalScriptsConfig();
+  const next: GlobalScriptsConfig = {
+    headerEnabled:
+      typeof cfg.headerEnabled === "boolean" ? cfg.headerEnabled : current.headerEnabled,
+    headerScript:
+      typeof cfg.headerScript === "string" ? cfg.headerScript : current.headerScript,
+    footerEnabled:
+      typeof cfg.footerEnabled === "boolean" ? cfg.footerEnabled : current.footerEnabled,
+    footerScript:
+      typeof cfg.footerScript === "string" ? cfg.footerScript : current.footerScript,
+  };
+  const pool = await ensureDb();
+  await pool.query(
+    `INSERT INTO site_settings (setting_key, setting_value) VALUES ('global_scripts', ?)
+     ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)`,
+    [JSON.stringify(next)]
+  );
+  return next;
+}
+
 function rebaseJsonValue(val: unknown, baseUrl: string): unknown {
   if (typeof val === "string") {
     if (

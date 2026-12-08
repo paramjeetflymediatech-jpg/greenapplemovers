@@ -9,6 +9,7 @@ import {
   Bot,
   Check,
   CheckCircle2,
+  Code2,
   Copy,
   ExternalLink,
   Eye,
@@ -27,7 +28,7 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
-import type { BlogViewConfig, FaqItem, LeadItem, SeoEntry, SeoFilesConfig } from "@/lib/cms";
+import type { BlogViewConfig, FaqItem, GlobalScriptsConfig, LeadItem, SeoEntry, SeoFilesConfig } from "@/lib/cms";
 import { SeoEditorDialog } from "./SeoEditorDialog";
 import { BlogEditorDialog, type AdminBlogRecord } from "./BlogEditorDialog";
 import { FaqEditorDialog } from "./FaqEditorDialog";
@@ -43,6 +44,7 @@ export function AdminDashboardClient({
   initialFaqs,
   initialLeads,
   initialBlogViewConfig,
+  initialGlobalScripts,
 }: {
   adminUser: string;
   initialSeo: SeoEntry[];
@@ -50,6 +52,7 @@ export function AdminDashboardClient({
   initialFaqs: FaqItem[];
   initialLeads: LeadItem[];
   initialBlogViewConfig?: BlogViewConfig;
+  initialGlobalScripts?: GlobalScriptsConfig;
 }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
@@ -61,6 +64,16 @@ export function AdminDashboardClient({
     initialBlogViewConfig ?? { countViews: true, showViewsOnPage: true }
   );
   const [savingBlogViewCfg, setSavingBlogViewCfg] = useState(false);
+  const [globalScripts, setGlobalScripts] = useState<GlobalScriptsConfig>(
+    initialGlobalScripts ?? {
+      headerEnabled: false,
+      headerScript: "",
+      footerEnabled: false,
+      footerScript: "",
+    }
+  );
+  const [showGlobalScriptsPanel, setShowGlobalScriptsPanel] = useState(false);
+  const [savingGlobalScripts, setSavingGlobalScripts] = useState(false);
   const [faqs, setFaqs] = useState<FaqItem[]>(initialFaqs);
   const [leads, setLeads] = useState<LeadItem[]>(initialLeads);
   const [mediaFiles, setMediaFiles] = useState<MediaFileItem[]>([]);
@@ -527,6 +540,30 @@ export function AdminDashboardClient({
     }
   }
 
+  async function saveGlobalScripts(nextCfg: GlobalScriptsConfig) {
+    setSavingGlobalScripts(true);
+    try {
+      const res = await fetch("/api/admin/global-scripts", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nextCfg),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        config?: GlobalScriptsConfig;
+        error?: string;
+      };
+      if (!res.ok || !data.config) {
+        showToast(data.error || "Failed to save global scripts");
+        return;
+      }
+      setGlobalScripts(data.config);
+      showToast("Saved global header & footer scripts");
+    } finally {
+      setSavingGlobalScripts(false);
+    }
+  }
+
   async function handleSaveFaq(item: Partial<FaqItem>) {
     const res = await fetch("/api/admin/faqs", {
       method: "POST",
@@ -977,6 +1014,183 @@ export function AdminDashboardClient({
               >
                 <Plus size={16} /> Add Route SEO
               </button>
+            </div>
+
+            <div className="adm-card" style={{ marginBottom: 16, padding: "14px 18px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                  gap: 12,
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                  <Code2 size={18} color="#00a859" />
+                  <strong style={{ fontSize: "0.94rem", color: "#0f172a" }}>
+                    Global Header &amp; Footer Scripts
+                  </strong>
+                  <span
+                    className={`adm-badge ${
+                      globalScripts.headerEnabled && globalScripts.headerScript.trim()
+                        ? "adm-badge-green"
+                        : "adm-badge-slate"
+                    }`}
+                  >
+                    Header (&lt;head&gt;):{" "}
+                    {globalScripts.headerEnabled && globalScripts.headerScript.trim()
+                      ? "Active"
+                      : globalScripts.headerEnabled
+                      ? "Enabled (Empty)"
+                      : "Off"}
+                  </span>
+                  <span
+                    className={`adm-badge ${
+                      globalScripts.footerEnabled && globalScripts.footerScript.trim()
+                        ? "adm-badge-green"
+                        : "adm-badge-slate"
+                    }`}
+                  >
+                    Footer (&lt;/body&gt;):{" "}
+                    {globalScripts.footerEnabled && globalScripts.footerScript.trim()
+                      ? "Active"
+                      : globalScripts.footerEnabled
+                      ? "Enabled (Empty)"
+                      : "Off"}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="adm-btn adm-btn-sm"
+                  onClick={() => setShowGlobalScriptsPanel((v) => !v)}
+                >
+                  <Code2 size={14} />{" "}
+                  {showGlobalScriptsPanel ? "Hide Global Scripts" : "Configure Global Scripts"}
+                </button>
+              </div>
+
+              {showGlobalScriptsPanel && (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void saveGlobalScripts(globalScripts);
+                  }}
+                  style={{
+                    marginTop: 16,
+                    paddingTop: 16,
+                    borderTop: "1px solid #e2e8f0",
+                  }}
+                >
+                  <div className="adm-grid-2">
+                    <div className="adm-field" style={{ marginBottom: 12 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: 8,
+                          marginBottom: 8,
+                        }}
+                      >
+                        <label htmlFor="global-header-script" className="adm-label" style={{ marginBottom: 0 }}>
+                          Header Script (&lt;head&gt;)
+                        </label>
+                        <label
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 6,
+                            fontSize: "0.82rem",
+                            fontWeight: 600,
+                            cursor: "pointer",
+                          }}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={globalScripts.headerEnabled}
+                            onChange={(e) =>
+                              setGlobalScripts({ ...globalScripts, headerEnabled: e.target.checked })
+                            }
+                          />
+                          Show in Header
+                        </label>
+                      </div>
+                      <textarea
+                        id="global-header-script"
+                        rows={6}
+                        className="adm-textarea"
+                        style={{ fontFamily: "ui-monospace, monospace", fontSize: "0.82rem" }}
+                        value={globalScripts.headerScript}
+                        onChange={(e) =>
+                          setGlobalScripts({ ...globalScripts, headerScript: e.target.value })
+                        }
+                        placeholder={'<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script>\n<meta name="google-site-verification" content="..." />'}
+                      />
+                    </div>
+
+                    <div className="adm-field" style={{ marginBottom: 12 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: 8,
+                          marginBottom: 8,
+                        }}
+                      >
+                        <label htmlFor="global-footer-script" className="adm-label" style={{ marginBottom: 0 }}>
+                          Footer Script (Before &lt;/body&gt;)
+                        </label>
+                        <label
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 6,
+                            fontSize: "0.82rem",
+                            fontWeight: 600,
+                            cursor: "pointer",
+                          }}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={globalScripts.footerEnabled}
+                            onChange={(e) =>
+                              setGlobalScripts({ ...globalScripts, footerEnabled: e.target.checked })
+                            }
+                          />
+                          Show in Footer
+                        </label>
+                      </div>
+                      <textarea
+                        id="global-footer-script"
+                        rows={6}
+                        className="adm-textarea"
+                        style={{ fontFamily: "ui-monospace, monospace", fontSize: "0.82rem" }}
+                        value={globalScripts.footerScript}
+                        onChange={(e) =>
+                          setGlobalScripts({ ...globalScripts, footerScript: e.target.value })
+                        }
+                        placeholder={'<script>\n  // Custom footer tracking or chat script\n</script>'}
+                      />
+                    </div>
+                  </div>
+
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+                    <span style={{ fontSize: "0.78rem", color: "#64748b" }}>
+                      Injected globally across all public pages when enabled (excluded from /admin).
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={savingGlobalScripts}
+                      className="adm-btn adm-btn-sm adm-btn-primary"
+                    >
+                      <Check size={14} />
+                      {savingGlobalScripts ? "Saving..." : "Save Global Scripts"}
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
 
             <div className="adm-toolbar">
@@ -1813,7 +2027,7 @@ export function AdminDashboardClient({
                     <Mail size={12} />
                     {smtpStatus.configured
                       ? `SMTP Ready (${smtpStatus.host}:${smtpStatus.port} → ${smtpStatus.to})`
-                      : "SMTP Not Configured (.env.local)"}
+                      : "SMTP Not Configured (.env)"}
                   </span>
                 )}
                 <button
