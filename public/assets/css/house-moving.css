@@ -3123,6 +3123,20 @@ main.service-detail-page {
   box-shadow: 0 8px 22px rgba(0, 168, 89, 0.32);
 }
 
+@media (max-width: 540px) {
+  .hm-feature-grid,
+  .hm-service-feature-grid,
+  .hm-service-highlight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hm-feature-card,
+  .hm-service-feature-grid .hm-feature-card,
+  .hm-service-highlight-grid .hm-feature-card {
+    min-height: 0;
+  }
+}
+
 
 
 

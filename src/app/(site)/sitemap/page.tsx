@@ -135,7 +135,7 @@ export default async function HtmlSitemapPage() {
           margin: "36px auto 0",
           padding: "0 20px",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
           gap: 24,
         }}
       >

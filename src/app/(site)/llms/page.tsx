@@ -23,7 +23,7 @@ export default async function LlmsViewerPage() {
             background: "#FFFFFF",
             border: "1px solid #E2E8F0",
             borderRadius: 18,
-            padding: "28px 30px",
+            padding: "clamp(18px, 4vw, 28px) clamp(18px, 4vw, 30px)",
             boxShadow: "0 4px 20px rgba(15, 23, 42, 0.04)",
           }}
         >
@@ -49,7 +49,7 @@ export default async function LlmsViewerPage() {
               </h1>
             </div>
 
-            <div style={{ display: "flex", gap: 10 }}>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <a
                 href="/llms.txt"
                 target="_blank"
