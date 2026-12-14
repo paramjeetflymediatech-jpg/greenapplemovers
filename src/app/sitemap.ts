@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if ((item.robots || "").toLowerCase().includes("noindex")) continue;
     if (item.category === "blog" && !publishedBlogRoutes.has(item.route)) continue;
 
-    const url = `${baseUrl}${item.route === "/" ? "/" : `${item.route}/`}`;
+    const url = `${baseUrl}${item.route === "/" ? "/" : item.route}`;
     entries.push({
       url,
       lastModified: item.updatedAt ? new Date(item.updatedAt) : new Date(),

@@ -285,6 +285,21 @@ export async function getBaseUrl(): Promise<string> {
   return DEFAULT_SETTINGS.baseUrl;
 }
 
+export function normalizeCanonicalUrl(url: string, baseUrl: string): string {
+  const rebased = rebaseUrl(url, baseUrl);
+  if (!rebased) return "";
+  try {
+    const parsed = new URL(rebased);
+    if (parsed.pathname !== "/") {
+      parsed.pathname = parsed.pathname.replace(/\/+$/, "") || "/";
+    }
+    return parsed.toString();
+  } catch {
+    if (rebased === "/") return "/";
+    return rebased.replace(/\/+$/, "");
+  }
+}
+
 export function rebaseUrl(url: string, baseUrl: string): string {
   if (!url) return "";
   const cleanBase = baseUrl.replace(/\/+$/, "");
@@ -495,7 +510,9 @@ export async function saveBlogPost(
     robots:
       seoOverride?.robots ??
       (post.status === "published" ? existingSeo?.robots || "index, follow" : "noindex, nofollow"),
-    canonical: seoOverride?.canonical ?? `${baseUrl}${route}/`,
+    canonical: seoOverride?.canonical
+      ? normalizeCanonicalUrl(seoOverride.canonical, baseUrl)
+      : `${baseUrl}${route === "/" ? "/" : route}`,
     ogTitle: seoOverride?.ogTitle ?? seoOverride?.title ?? existingSeo?.ogTitle ?? post.title,
     ogDescription:
       seoOverride?.ogDescription ?? seoOverride?.description ?? existingSeo?.ogDescription ?? post.excerpt,
@@ -749,8 +766,9 @@ export async function buildNextMetadata(
 
   const title = seo?.title || fallback?.title || settings.siteName;
   const description = seo?.description || fallback?.description || "";
-  const rawCanonical = seo?.canonical || `${baseUrl}${norm === "/" ? "/" : `${norm}/`}`;
-  const canonical = rebaseUrl(rawCanonical, baseUrl);
+  const defaultCanonical = norm === "/" ? `${baseUrl}/` : `${baseUrl}${norm}`;
+  const rawCanonical = seo?.canonical || defaultCanonical;
+  const canonical = normalizeCanonicalUrl(rawCanonical, baseUrl);
   const rawImg = seo?.ogImage || fallback?.image || settings.defaultOgImage;
   const ogImg = rebaseUrl(rawImg, baseUrl);
   const rawTwImg = seo?.twitterImage || rawImg;
@@ -1043,7 +1061,7 @@ export async function buildLlmsTxt(): Promise<{ content: string; config: SeoFile
   const locations = entries.filter((s) => s.category === "location");
 
   const fmtLink = (s: SeoEntry) => {
-    const url = `${baseUrl}${s.route === "/" ? "/" : `${s.route}/`}`;
+    const url = `${baseUrl}${s.route === "/" ? "/" : s.route}`;
     const label = (s.title || s.route).split("|")[0].split(" - ")[0].trim();
     return `- [${label}](${url})${s.description ? `: ${s.description.slice(0, 140)}` : ""}`;
   };
@@ -1069,7 +1087,7 @@ export async function buildLlmsTxt(): Promise<{ content: string; config: SeoFile
   if (config.includeBlogsInLlms && blogs.length > 0) {
     lines.push("## Moving Guides & Relocation Blog");
     blogs.forEach((b) => {
-      lines.push(`- [${b.title}](${baseUrl}/${b.slug}/): ${b.excerpt}`);
+      lines.push(`- [${b.title}](${baseUrl}/${b.slug}): ${b.excerpt}`);
     });
     lines.push("");
   }

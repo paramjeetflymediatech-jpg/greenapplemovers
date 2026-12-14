@@ -2665,6 +2665,11 @@ main.service-detail-page {
   line-height: 1.7;
 }
 
+.hm-accordion-item[style*="background: #ffffff"] .hm-accordion-content,
+.hm-accordion-item[style*="background: #ffffff"] .hm-accordion-content p {
+  color: #475569 !important;
+}
+
 /* Optional Scoped Dark FAQ Accordion */
 .loc-faq-accordion .hm-accordion-item {
   background: rgba(255, 255, 255, 0.08) !important;

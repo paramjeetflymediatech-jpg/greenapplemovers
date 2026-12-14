@@ -12,7 +12,13 @@ function escapeHtml(str: string): string {
 function formatAnswerHtml(answer: string): string {
   const trimmed = answer.trim();
   if (!trimmed) return "";
-  return trimmed.startsWith("<") ? trimmed : `<p>${escapeHtml(trimmed)}</p>`;
+  if (/^<(?:p|div|ul|ol|blockquote|h[1-6]|section|article|table)\b/i.test(trimmed)) {
+    return trimmed;
+  }
+  if (/<\/?(?:p|div|ul|ol|li|strong|b|em|i|a|br|span|u|h[1-6])\b[^>]*>/i.test(trimmed)) {
+    return `<p>${trimmed}</p>`;
+  }
+  return `<p>${escapeHtml(trimmed)}</p>`;
 }
 
 /**
@@ -143,10 +149,37 @@ export function injectDynamicPageFaqs(
   }
 
   // 4. Location pages (.hm-accordion)
-  if (/<div\s+class="hm-accordion"[^>]*>/i.test(mainHtml)) {
+  if (/<div\s+class="[^"]*\bhm-accordion\b[^"]*"[^>]*>/i.test(mainHtml)) {
+    const isDarkLocFaq = /class="[^"]*\bloc-faq-accordion\b/i.test(mainHtml);
     const itemsHtml = faqs
-      .map(
-        (faq, idx) => `
+      .map((faq, idx) => {
+        const answerHtml = formatAnswerHtml(faq.answer);
+        if (isDarkLocFaq) {
+          const styledAnswer = answerHtml.replace(
+            /<p(\s|>)/gi,
+            '<p style="color: #f8fafc !important; font-size: 0.91rem !important; line-height: 1.65 !important; margin: 0 !important;"$1'
+          );
+          return `
+          <details class="hm-accordion-item"${idx === 0 ? " open" : ""} style="margin-bottom: 10px; background: rgba(255,255,255,0.08) !important; border: 1px solid rgba(255,255,255,0.18) !important; border-radius: 12px !important;">
+            <summary class="hm-accordion-trigger" style="color: #ffffff !important; padding: 13px 18px !important; font-weight: 700 !important;">
+              <span style="color: #ffffff !important; font-size: 0.95rem !important;">${escapeHtml(faq.question)}</span>
+              <span class="hm-accordion-icon" aria-hidden="true" style="color: #34d399 !important; background: rgba(255,255,255,0.14) !important;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </summary>
+            <div class="hm-accordion-body" style="border-top: 1px solid rgba(255,255,255,0.12) !important; padding: 12px 18px 16px !important;">
+              <div class="hm-accordion-content" style="color: #f8fafc !important;">
+                ${styledAnswer}
+              </div>
+            </div>
+          </details>`;
+        }
+
+        const styledAnswer = answerHtml.replace(
+          /<p(\s|>)/gi,
+          '<p style="color: #475569 !important; margin: 14px 0 0 !important;"$1'
+        );
+        return `
           <details class="hm-accordion-item"${idx === 0 ? " open" : ""} style="margin-bottom: 12px; background: #ffffff !important; border: 1px solid rgba(15,23,42,0.1) !important; border-radius: 12px;">
             <summary class="hm-accordion-trigger" style="color: #0d1f1a !important; font-weight: 700 !important;">
               <span style="color: #0d1f1a !important;">${escapeHtml(faq.question)}</span>
@@ -154,16 +187,16 @@ export function injectDynamicPageFaqs(
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </span>
             </summary>
-            <div class="hm-accordion-body">
-              <div class="hm-accordion-content">
-                ${formatAnswerHtml(faq.answer)}
+            <div class="hm-accordion-body" style="border-top: 1px solid rgba(15,23,42,0.06) !important;">
+              <div class="hm-accordion-content" style="color: #475569 !important;">
+                ${styledAnswer}
               </div>
             </div>
-          </details>`
-      )
+          </details>`;
+      })
       .join("\n");
 
-    const updated = replaceDivInnerByMarker(mainHtml, /<div\s+class="hm-accordion"[^>]*>/i, itemsHtml);
+    const updated = replaceDivInnerByMarker(mainHtml, /<div\s+class="[^"]*\bhm-accordion\b[^"]*"[^>]*>/i, itemsHtml);
     if (updated) return { html: updated, jsonLd };
   }
 
