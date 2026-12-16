@@ -5,6 +5,18 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [
+        {
+          source: "/assets/images/:path*",
+          destination: "/api/media/:path*",
+        },
+      ],
+    };
+  },
   async redirects() {
     return [
       {

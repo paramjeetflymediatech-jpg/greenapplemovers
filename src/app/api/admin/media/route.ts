@@ -32,10 +32,15 @@ async function listImagesRecursive(dir: string, relBase = "/assets/images"): Pro
       const ext = path.extname(entry.name).toLowerCase();
       if (IMAGE_EXTS.has(ext)) {
         const st = await fs.stat(full);
+        const folder = relBase.replace("/assets/images", "") || "/";
+        const publicUrl =
+          folder === "/uploads" || folder === "/blog"
+            ? `/api/media${folder}/${entry.name}`
+            : urlPath;
         items.push({
-          url: urlPath,
+          url: publicUrl,
           name: entry.name,
-          folder: relBase.replace("/assets/images", "") || "/",
+          folder,
           size: st.size,
         });
       }
@@ -46,8 +51,14 @@ async function listImagesRecursive(dir: string, relBase = "/assets/images"): Pro
 
 function resolveSafeImagePath(urlPath: string): string | null {
   const clean = urlPath.split("?")[0].trim();
-  if (!clean.startsWith("/assets/images/")) return null;
-  const rel = clean.slice("/assets/images/".length);
+  let rel = "";
+  if (clean.startsWith("/assets/images/")) {
+    rel = clean.slice("/assets/images/".length);
+  } else if (clean.startsWith("/api/media/")) {
+    rel = clean.slice("/api/media/".length);
+  } else {
+    return null;
+  }
   if (!rel || rel.includes("\0")) return null;
   const resolved = path.resolve(IMAGES_DIR, rel);
   if (!resolved.startsWith(IMAGES_DIR + path.sep)) return null;
@@ -109,7 +120,7 @@ export async function POST(req: NextRequest) {
       const bytes = Buffer.from(await file.arrayBuffer());
       await fs.writeFile(path.join(destDir, filename), bytes);
       uploaded.push({
-        url: `/assets/images/${targetFolder}/${filename}`,
+        url: `/api/media/${targetFolder}/${filename}`,
         name: filename,
         folder: `/${targetFolder}`,
         size: bytes.length,

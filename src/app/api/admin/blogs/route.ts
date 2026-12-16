@@ -13,6 +13,14 @@ import {
   slugify,
 } from "@/lib/cms";
 
+function normalizeFeaturedImage(raw?: string): string {
+  const trimmed = (raw || "").trim();
+  if (!trimmed) return "/assets/images/about-canada-boxes.png";
+  if (/^(?:https?:)?\/\//i.test(trimmed) || trimmed.startsWith("data:")) return trimmed;
+  const withoutPublic = trimmed.replace(/^\/?public\//i, "/");
+  return withoutPublic.startsWith("/") ? withoutPublic : `/${withoutPublic}`;
+}
+
 export async function GET() {
   const session = await getAdminSession();
   if (!session) {
@@ -65,7 +73,7 @@ export async function POST(req: NextRequest) {
           body.readTime ||
           `${Math.max(2, Math.round((body.contentHtml || "").replace(/<[^>]+>/g, " ").split(/\s+/).length / 200))} min read`,
         excerpt: body.excerpt?.trim() || plainExcerpt,
-        featuredImage: body.featuredImage?.trim() || "/assets/images/about-canada-boxes.png",
+        featuredImage: normalizeFeaturedImage(body.featuredImage),
         contentHtml: body.contentHtml || "",
         faqs: Array.isArray(body.faqs) ? body.faqs : [],
         status: body.status === "draft" ? "draft" : "published",
