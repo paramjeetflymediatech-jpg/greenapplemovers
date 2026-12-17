@@ -906,6 +906,67 @@ export async function saveGlobalScriptsConfig(
   return next;
 }
 
+export type SiteThemeMode = "default" | "christmas";
+
+export interface SiteThemeConfig {
+  theme: SiteThemeMode;
+  snowfall: boolean;
+  lightsGarland: boolean;
+  bannerEnabled: boolean;
+  bannerText: string;
+}
+
+const DEFAULT_SITE_THEME_CONFIG: SiteThemeConfig = {
+  theme: "christmas",
+  snowfall: true,
+  lightsGarland: true,
+  bannerEnabled: true,
+  bannerText:
+    "Merry Christmas from Green Apple Movers! 24/7 Holiday Moving & Stress-Free Dispatch Across Regina & Canada.",
+};
+
+export async function getSiteThemeConfig(): Promise<SiteThemeConfig> {
+  const pool = await ensureDb();
+  const [rows] = await pool.query<RowDataPacket[]>(
+    "SELECT setting_value FROM site_settings WHERE setting_key = 'site_theme' LIMIT 1"
+  );
+  if (!rows[0]?.setting_value) return DEFAULT_SITE_THEME_CONFIG;
+  const raw = parseJsonField<Partial<SiteThemeConfig>>(rows[0].setting_value, {});
+  return {
+    theme: raw.theme === "default" ? "default" : "christmas",
+    snowfall: raw.snowfall !== false,
+    lightsGarland: raw.lightsGarland !== false,
+    bannerEnabled: raw.bannerEnabled !== false,
+    bannerText:
+      typeof raw.bannerText === "string" && raw.bannerText.trim()
+        ? raw.bannerText
+        : DEFAULT_SITE_THEME_CONFIG.bannerText,
+  };
+}
+
+export async function saveSiteThemeConfig(
+  cfg: Partial<SiteThemeConfig>
+): Promise<SiteThemeConfig> {
+  const current = await getSiteThemeConfig();
+  const next: SiteThemeConfig = {
+    theme: cfg.theme === "default" || cfg.theme === "christmas" ? cfg.theme : current.theme,
+    snowfall: typeof cfg.snowfall === "boolean" ? cfg.snowfall : current.snowfall,
+    lightsGarland:
+      typeof cfg.lightsGarland === "boolean" ? cfg.lightsGarland : current.lightsGarland,
+    bannerEnabled:
+      typeof cfg.bannerEnabled === "boolean" ? cfg.bannerEnabled : current.bannerEnabled,
+    bannerText:
+      typeof cfg.bannerText === "string" ? cfg.bannerText.trim() : current.bannerText,
+  };
+  const pool = await ensureDb();
+  await pool.query(
+    `INSERT INTO site_settings (setting_key, setting_value) VALUES ('site_theme', ?)
+     ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)`,
+    [JSON.stringify(next)]
+  );
+  return next;
+}
+
 function rebaseJsonValue(val: unknown, baseUrl: string): unknown {
   if (typeof val === "string") {
     if (

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { DM_Sans, Lora } from "next/font/google";
-import { getBaseUrl, getGlobalScriptsConfig, getRouteHeadData, getSettings } from "@/lib/cms";
+import { getBaseUrl, getGlobalScriptsConfig, getRouteHeadData, getSettings, getSiteThemeConfig } from "@/lib/cms";
 import { GlobalScripts } from "@/components/GlobalScripts";
 
 const dmSans = DM_Sans({
@@ -37,13 +37,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const pathname = h.get("x-gam-pathname") || "/";
   const isAdmin = pathname.startsWith("/admin");
 
-  const [settings, headData, globalScripts] = isAdmin
-    ? [null, { jsonLd: [], stylesheets: [], inlineStyles: [] }, null]
+  const [settings, headData, globalScripts, siteTheme] = isAdmin
+    ? [null, { jsonLd: [], stylesheets: [], inlineStyles: [] }, null, null]
     : await Promise.all([
         getSettings(),
         getRouteHeadData(pathname),
         getGlobalScriptsConfig(),
+        getSiteThemeConfig(),
       ]);
+  const isXmas = !isAdmin && siteTheme?.theme === "christmas";
 
   return (
     <html lang="en" className={`${dmSans.variable} ${lora.variable}`}>
@@ -76,10 +78,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {globalScripts?.headerEnabled && globalScripts.headerScript.trim() && (
               <GlobalScripts html={globalScripts.headerScript} position="header" />
             )}
+            {isXmas && (
+              <link rel="stylesheet" href="/assets/css/christmas-theme.css" data-gam-theme="christmas" />
+            )}
           </>
         )}
       </head>
       <body
+        className={isXmas ? "gam-xmas-theme" : undefined}
         style={
           {
             "--font-body": "var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif",

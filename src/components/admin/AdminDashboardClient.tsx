@@ -25,10 +25,11 @@ import {
   Plus,
   Search,
   ShieldCheck,
+  Sparkles,
   Trash2,
   Upload,
 } from "lucide-react";
-import type { BlogViewConfig, FaqItem, GlobalScriptsConfig, LeadItem, SeoEntry, SeoFilesConfig } from "@/lib/cms";
+import type { BlogViewConfig, FaqItem, GlobalScriptsConfig, LeadItem, SeoEntry, SeoFilesConfig, SiteThemeConfig } from "@/lib/cms";
 import { SeoEditorDialog } from "./SeoEditorDialog";
 import { BlogEditorDialog, type AdminBlogRecord } from "./BlogEditorDialog";
 import { FaqEditorDialog } from "./FaqEditorDialog";
@@ -45,6 +46,7 @@ export function AdminDashboardClient({
   initialLeads,
   initialBlogViewConfig,
   initialGlobalScripts,
+  initialSiteTheme,
 }: {
   adminUser: string;
   initialSeo: SeoEntry[];
@@ -53,6 +55,7 @@ export function AdminDashboardClient({
   initialLeads: LeadItem[];
   initialBlogViewConfig?: BlogViewConfig;
   initialGlobalScripts?: GlobalScriptsConfig;
+  initialSiteTheme?: SiteThemeConfig;
 }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
@@ -74,6 +77,17 @@ export function AdminDashboardClient({
   );
   const [showGlobalScriptsPanel, setShowGlobalScriptsPanel] = useState(false);
   const [savingGlobalScripts, setSavingGlobalScripts] = useState(false);
+  const [siteTheme, setSiteTheme] = useState<SiteThemeConfig>(
+    initialSiteTheme ?? {
+      theme: "christmas",
+      snowfall: true,
+      lightsGarland: true,
+      bannerEnabled: true,
+      bannerText:
+        "Merry Christmas from Green Apple Movers! 24/7 Holiday Moving & Stress-Free Dispatch Across Regina & Canada.",
+    }
+  );
+  const [savingSiteTheme, setSavingSiteTheme] = useState(false);
   const [faqs, setFaqs] = useState<FaqItem[]>(initialFaqs);
   const [leads, setLeads] = useState<LeadItem[]>(initialLeads);
   const [mediaFiles, setMediaFiles] = useState<MediaFileItem[]>([]);
@@ -564,6 +578,34 @@ export function AdminDashboardClient({
     }
   }
 
+  async function saveSiteTheme(nextTheme: SiteThemeConfig) {
+    setSavingSiteTheme(true);
+    try {
+      const res = await fetch("/api/admin/theme", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nextTheme),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        config?: SiteThemeConfig;
+        error?: string;
+      };
+      if (!res.ok || !data.config) {
+        showToast(data.error || "Failed to save website theme");
+        return;
+      }
+      setSiteTheme(data.config);
+      showToast(
+        data.config.theme === "christmas"
+          ? "Christmas Day Theme activated across website"
+          : "Switched to Default Green Apple Theme"
+      );
+    } finally {
+      setSavingSiteTheme(false);
+    }
+  }
+
   async function handleSaveFaq(item: Partial<FaqItem>) {
     const res = await fetch("/api/admin/faqs", {
       method: "POST",
@@ -854,6 +896,116 @@ export function AdminDashboardClient({
                 <div className="adm-kpi-foot">{newLeadsCount} awaiting follow-up</div>
               </div>
             </div>
+
+            <form
+              className="adm-card"
+              style={{ marginBottom: 20 }}
+              onSubmit={(e) => {
+                e.preventDefault();
+                void saveSiteTheme(siteTheme);
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 12,
+                  marginBottom: 14,
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                  <Sparkles size={18} color={siteTheme.theme === "christmas" ? "#b91c1c" : "#00a859"} />
+                  <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "1.12rem", margin: 0 }}>
+                    Full-Website Seasonal Theme
+                  </h2>
+                  <span
+                    className={`adm-badge ${
+                      siteTheme.theme === "christmas" ? "adm-badge-red" : "adm-badge-green"
+                    }`}
+                  >
+                    {siteTheme.theme === "christmas"
+                      ? "Christmas Day Theme Active"
+                      : "Default Green Apple Theme"}
+                  </span>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                  <select
+                    aria-label="Website theme mode"
+                    className="adm-select"
+                    style={{ width: "auto", minWidth: 210 }}
+                    value={siteTheme.theme}
+                    onChange={(e) =>
+                      setSiteTheme({
+                        ...siteTheme,
+                        theme: e.target.value as "default" | "christmas",
+                      })
+                    }
+                  >
+                    <option value="christmas">Christmas Day Theme (Full Website)</option>
+                    <option value="default">Default Green Apple Theme</option>
+                  </select>
+                  <button
+                    type="submit"
+                    disabled={savingSiteTheme}
+                    className="adm-btn adm-btn-sm adm-btn-primary"
+                  >
+                    <Check size={14} /> {savingSiteTheme ? "Saving..." : "Save Theme"}
+                  </button>
+                </div>
+              </div>
+
+              {siteTheme.theme === "christmas" && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
+                    <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.86rem", fontWeight: 600 }}>
+                      <input
+                        type="checkbox"
+                        checked={siteTheme.bannerEnabled}
+                        onChange={(e) =>
+                          setSiteTheme({ ...siteTheme, bannerEnabled: e.target.checked })
+                        }
+                      />
+                      Show Christmas Announcement Ribbon
+                    </label>
+                    <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.86rem", fontWeight: 600 }}>
+                      <input
+                        type="checkbox"
+                        checked={siteTheme.lightsGarland}
+                        onChange={(e) =>
+                          setSiteTheme({ ...siteTheme, lightsGarland: e.target.checked })
+                        }
+                      />
+                      Show Twinkling Holiday Lights
+                    </label>
+                    <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.86rem", fontWeight: 600 }}>
+                      <input
+                        type="checkbox"
+                        checked={siteTheme.snowfall}
+                        onChange={(e) =>
+                          setSiteTheme({ ...siteTheme, snowfall: e.target.checked })
+                        }
+                      />
+                      Ambient Snowfall Effect
+                    </label>
+                  </div>
+                  <div className="adm-field" style={{ marginBottom: 0 }}>
+                    <label htmlFor="xmas-banner-text" className="adm-label">
+                      Christmas Header Greeting Text
+                    </label>
+                    <input
+                      id="xmas-banner-text"
+                      className="adm-input"
+                      value={siteTheme.bannerText}
+                      onChange={(e) =>
+                        setSiteTheme({ ...siteTheme, bannerText: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+              )}
+            </form>
 
             <div className="adm-grid-2">
               <div className="adm-card">

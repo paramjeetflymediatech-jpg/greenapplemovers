@@ -1,21 +1,25 @@
 import React from "react";
 import Script from "next/script";
-import { getGlobalScriptsConfig, getSettings } from "@/lib/cms";
+import { getGlobalScriptsConfig, getSettings, getSiteThemeConfig } from "@/lib/cms";
 import { getPublicTurnstileConfig } from "@/lib/turnstile";
 import { LegacySiteRuntime } from "@/components/LegacySiteRuntime";
 import { GlobalScripts } from "@/components/GlobalScripts";
+import { ChristmasThemeEffects } from "@/components/ChristmasThemeEffects";
 
 export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [settings, turnstile, globalScripts] = await Promise.all([
+  const [settings, turnstile, globalScripts, siteTheme] = await Promise.all([
     getSettings(),
     getPublicTurnstileConfig(),
     getGlobalScriptsConfig(),
+    getSiteThemeConfig(),
   ]);
 
   return (
     <>
+      {siteTheme.theme === "christmas" && <ChristmasThemeEffects config={siteTheme} />}
+
       {/* Top Utility Ribbon */}
       <div dangerouslySetInnerHTML={{ __html: settings.topBarHtml }} />
 
